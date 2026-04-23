@@ -4,12 +4,7 @@
 package com.turtlehoarder.cobblemonchallenge.common.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
-import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
 import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
 import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.gui.MatchmakeMenuProvider;
@@ -25,15 +20,38 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
 public class MatchmakeCommand {
+    private static final int FIXED_MATCH_LEVEL = 50;
+    private static final boolean FIXED_MATCH_PREVIEW = false;
+
     private MatchmakeCommand() {
     }
 
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
-        dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"matchmake").executes(c -> MatchmakeCommand.openMenu((ServerCommandSource)c.getSource(), CobblemonChallenge.DEFAULT_CHALLENGE_LEVEL, true))).then(CommandManager.literal((String)"nopreview").executes(c -> MatchmakeCommand.openMenu((ServerCommandSource)c.getSource(), CobblemonChallenge.DEFAULT_CHALLENGE_LEVEL, false)))).then(CommandManager.literal((String)"level").then(((RequiredArgumentBuilder)CommandManager.argument((String)"setLevelTo", (ArgumentType)IntegerArgumentType.integer((int)1, (int)100)).executes(c -> MatchmakeCommand.openMenu((ServerCommandSource)c.getSource(), IntegerArgumentType.getInteger((CommandContext)c, (String)"setLevelTo"), true))).then(CommandManager.literal((String)"nopreview").executes(c -> MatchmakeCommand.openMenu((ServerCommandSource)c.getSource(), IntegerArgumentType.getInteger((CommandContext)c, (String)"setLevelTo"), false)))))).then(CommandManager.literal((String)"leave").executes(c -> MatchmakeCommand.leaveQueue((ServerCommandSource)c.getSource())))).then(CommandManager.literal((String)"cancel").executes(c -> MatchmakeCommand.leaveQueue((ServerCommandSource)c.getSource())))).then(CommandManager.literal((String)"status").executes(c -> MatchmakeCommand.status((ServerCommandSource)c.getSource())))).then(((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"arena").requires(source -> source.hasPermissionLevel(2))).then(CommandManager.literal((String)"set1").executes(c -> MatchmakeCommand.setArenaPosition((ServerCommandSource)c.getSource(), 1)))).then(CommandManager.literal((String)"set2").executes(c -> MatchmakeCommand.setArenaPosition((ServerCommandSource)c.getSource(), 2)))).then(CommandManager.literal((String)"test1").executes(c -> MatchmakeCommand.testArenaTeleport((ServerCommandSource)c.getSource(), 1)))).then(CommandManager.literal((String)"test2").executes(c -> MatchmakeCommand.testArenaTeleport((ServerCommandSource)c.getSource(), 2)))).then(CommandManager.literal((String)"testback").executes(c -> MatchmakeCommand.testArenaBack((ServerCommandSource)c.getSource())))).then(CommandManager.literal((String)"show").executes(c -> MatchmakeCommand.showArenaConfig((ServerCommandSource)c.getSource())))).then(CommandManager.literal((String)"reload").executes(c -> MatchmakeCommand.reloadArenaConfig((ServerCommandSource)c.getSource()))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"leadtest").requires(source -> source.hasPermissionLevel(2))).then(((RequiredArgumentBuilder)CommandManager.argument((String)"player", (ArgumentType)EntityArgumentType.player()).then(CommandManager.literal((String)"solo6v6").executes(c -> MatchmakeCommand.leadTest((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player"), ChallengeFormat.STANDARD_6V6)))).then(CommandManager.literal((String)"duo4v4").executes(c -> MatchmakeCommand.leadTest((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player"), ChallengeFormat.STANDARD_DOUBLES_4v4))))));
-        dispatcher.register((LiteralArgumentBuilder)CommandManager.literal((String)"cancelmatchmake").executes(c -> MatchmakeCommand.leaveQueue((ServerCommandSource)c.getSource())));
+        LiteralArgumentBuilder<ServerCommandSource> arenaBuilder = CommandManager.literal((String)"arena")
+            .requires(source -> source.hasPermissionLevel(2))
+            .then(CommandManager.literal((String)"set1").executes(c -> MatchmakeCommand.setArenaPosition((ServerCommandSource)c.getSource(), 1)))
+            .then(CommandManager.literal((String)"set2").executes(c -> MatchmakeCommand.setArenaPosition((ServerCommandSource)c.getSource(), 2)))
+            .then(CommandManager.literal((String)"test1").executes(c -> MatchmakeCommand.testArenaTeleport((ServerCommandSource)c.getSource(), 1)))
+            .then(CommandManager.literal((String)"test2").executes(c -> MatchmakeCommand.testArenaTeleport((ServerCommandSource)c.getSource(), 2)))
+            .then(CommandManager.literal((String)"testback").executes(c -> MatchmakeCommand.testArenaBack((ServerCommandSource)c.getSource())))
+            .then(CommandManager.literal((String)"show").executes(c -> MatchmakeCommand.showArenaConfig((ServerCommandSource)c.getSource())))
+            .then(CommandManager.literal((String)"reload").executes(c -> MatchmakeCommand.reloadArenaConfig((ServerCommandSource)c.getSource())));
+        LiteralArgumentBuilder<ServerCommandSource> leadTestBuilder = CommandManager.literal((String)"leadtest")
+            .requires(source -> source.hasPermissionLevel(2))
+            .then(CommandManager.argument((String)"player", EntityArgumentType.player())
+                .then(CommandManager.literal((String)"solo6v6").executes(c -> MatchmakeCommand.leadTest((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer(c, (String)"player"), ChallengeFormat.STANDARD_6V6)))
+                .then(CommandManager.literal((String)"duo4v4").executes(c -> MatchmakeCommand.leadTest((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer(c, (String)"player"), ChallengeFormat.STANDARD_DOUBLES_4v4))));
+        dispatcher.register(CommandManager.literal((String)"matchmake")
+            .executes(c -> MatchmakeCommand.openMenu((ServerCommandSource)c.getSource()))
+            .then(CommandManager.literal((String)"leave").executes(c -> MatchmakeCommand.leaveQueue((ServerCommandSource)c.getSource())))
+            .then(CommandManager.literal((String)"cancel").executes(c -> MatchmakeCommand.leaveQueue((ServerCommandSource)c.getSource())))
+            .then(CommandManager.literal((String)"status").executes(c -> MatchmakeCommand.status((ServerCommandSource)c.getSource())))
+            .then(arenaBuilder)
+            .then(leadTestBuilder));
+        dispatcher.register(CommandManager.literal((String)"cancelmatchmake").executes(c -> MatchmakeCommand.leaveQueue((ServerCommandSource)c.getSource())));
     }
 
-    private static int openMenu(ServerCommandSource source, int level, boolean preview) {
+    private static int openMenu(ServerCommandSource source) {
         ServerPlayerEntity player = source.getPlayer();
         if (player == null) {
             source.sendError((Text)Text.literal((String)"Only players can use matchmaking."));
@@ -44,12 +62,8 @@ public class MatchmakeCommand {
             player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.AQUA) + "You are already in queue. Opened queue status menu.")), false);
             return 1;
         }
-        if (!MatchmakeCommand.isAllowedBattleLevel(level)) {
-            source.sendError((Text)Text.literal((String)"Only level 50 or 100 is allowed."));
-            return 0;
-        }
-        player.openHandledScreen((NamedScreenHandlerFactory)new MatchmakeMenuProvider(player, level, preview));
-        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Matchmake setup opened: set Preview + Level, then choose Ranked or Unranked.")), false);
+        player.openHandledScreen((NamedScreenHandlerFactory)new MatchmakeMenuProvider(player, FIXED_MATCH_LEVEL, FIXED_MATCH_PREVIEW));
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Matchmake setup opened: all queues are fixed to Level 50 and NoPreview.")), false);
         return 1;
     }
 
@@ -156,7 +170,7 @@ public class MatchmakeCommand {
             source.sendError((Text)Text.literal((String)"Cannot run lead test against yourself."));
             return 0;
         }
-        boolean started = ChallengeCommand.startLeadSelectionFlow(challenger, target, CobblemonChallenge.DEFAULT_CHALLENGE_LEVEL, true, format, BattleQueueType.UNRANKED);
+        boolean started = ChallengeCommand.startLeadSelectionFlow(challenger, target, FIXED_MATCH_LEVEL, FIXED_MATCH_PREVIEW, format, BattleQueueType.UNRANKED);
         if (!started) {
             source.sendError((Text)Text.literal((String)"Lead selection test failed to start."));
             return 0;
@@ -164,9 +178,4 @@ public class MatchmakeCommand {
         source.sendFeedback(() -> Text.literal((String)("Lead selection test started for " + format.getTitle() + ".")), false);
         return 1;
     }
-
-    private static boolean isAllowedBattleLevel(int level) {
-        return level == 50 || level == 100;
-    }
 }
-

@@ -30,6 +30,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class MatchmakeMenuProvider
 implements NamedScreenHandlerFactory {
+    private static final int FIXED_MATCH_LEVEL = 50;
+    private static final boolean FIXED_MATCH_PREVIEW = false;
     private static final int INFO_SLOT = 4;
     private static final int RANK_SLOT = 12;
     private static final int UNRANK_SLOT = 14;
@@ -55,8 +57,8 @@ implements NamedScreenHandlerFactory {
 
     public static MatchmakeMenuProvider queuedStatus(ServerPlayerEntity player) {
         MatchmakingManager.QueueState queueState = MatchmakingManager.INSTANCE.getQueueState(player.getUuid());
-        int level = 100;
-        boolean preview = true;
+        int level = FIXED_MATCH_LEVEL;
+        boolean preview = FIXED_MATCH_PREVIEW;
         if (queueState.queued() && queueState.queue() != null) {
             level = queueState.queue().level();
             preview = queueState.queue().preview();
@@ -67,7 +69,7 @@ implements NamedScreenHandlerFactory {
     private MatchmakeMenuProvider(ServerPlayerEntity player, int battleLevel, boolean previewEnabled, MenuStage stage, ModeCategory selectedCategory) {
         this.player = player;
         this.battleLevel = this.normalizeBattleLevel(battleLevel);
-        this.previewEnabled = previewEnabled;
+        this.previewEnabled = FIXED_MATCH_PREVIEW;
         this.stage = stage;
         this.selectedCategory = selectedCategory;
     }
@@ -124,30 +126,30 @@ implements NamedScreenHandlerFactory {
     private void fillSettingsMenu(MatchmakeMenu menu) {
         ItemStack info = new ItemStack((ItemConvertible)Items.COMPASS);
         ArrayList<Text> lore = new ArrayList<Text>();
-        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Preview Mode: " + String.valueOf(Formatting.WHITE) + (this.previewEnabled ? "Preview" : "NoPreview"))));
-        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Battle Level: " + String.valueOf(Formatting.WHITE) + this.battleLevel)));
-        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.GRAY) + "1) Set Preview + Level")));
-        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.GRAY) + "2) Choose Ranked or Unranked")));
+        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Preview Mode: " + String.valueOf(Formatting.WHITE) + "NoPreview")));
+        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Battle Level: " + String.valueOf(Formatting.WHITE) + FIXED_MATCH_LEVEL)));
+        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.GRAY) + "Ranked and Unranked are locked to fixed settings.")));
+        lore.add((Text)Text.literal((String)(String.valueOf(Formatting.GRAY) + "Choose Ranked or Unranked to join queue.")));
         this.appendQueueStatusLore(lore);
         info.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.GOLD) + String.valueOf(Formatting.BOLD) + "Matchmaking Info")));
         info.set(DataComponentTypes.LORE, new LoreComponent(lore));
-        menu.setStackInSlot(4, menu.getRevision(), info);
+        menu.setStackInSlot(INFO_SLOT, menu.getRevision(), info);
         ItemStack rank = new ItemStack((ItemConvertible)Items.NETHERITE_SWORD);
         rank.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.LIGHT_PURPLE) + String.valueOf(Formatting.BOLD) + "Ranked")));
         rank.set(DataComponentTypes.LORE, new LoreComponent(List.of(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Open Ranked mode menu")), Text.literal((String)(String.valueOf(Formatting.GRAY) + "Only Solo 6v6 and Duo 4v4")))));
-        menu.setStackInSlot(12, menu.getRevision(), rank);
+        menu.setStackInSlot(RANK_SLOT, menu.getRevision(), rank);
         ItemStack unrank = new ItemStack((ItemConvertible)Items.IRON_SWORD);
         unrank.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.GREEN) + String.valueOf(Formatting.BOLD) + "Unranked")));
         unrank.set(DataComponentTypes.LORE, new LoreComponent(List.of(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Open Unranked mode menu")), Text.literal((String)(String.valueOf(Formatting.GRAY) + "All original solo/duo formats")))));
-        menu.setStackInSlot(14, menu.getRevision(), unrank);
-        ItemStack previewSwitch = new ItemStack((ItemConvertible)(this.previewEnabled ? Items.LIME_DYE : Items.GRAY_DYE));
-        previewSwitch.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.AQUA) + "Preview Toggle: " + (this.previewEnabled ? String.valueOf(Formatting.GREEN) + "Preview" : String.valueOf(Formatting.RED) + "NoPreview"))));
-        previewSwitch.set(DataComponentTypes.LORE, new LoreComponent(List.of(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Click to switch Preview / NoPreview")))));
-        menu.setStackInSlot(20, menu.getRevision(), previewSwitch);
-        ItemStack levelSwitch = new ItemStack((ItemConvertible)(this.battleLevel == 50 ? Items.REDSTONE : Items.EMERALD));
-        levelSwitch.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.GOLD) + "Level Switch: " + String.valueOf(Formatting.WHITE) + this.battleLevel)));
-        levelSwitch.set(DataComponentTypes.LORE, new LoreComponent(List.of(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Click to switch 50 / 100")))));
-        menu.setStackInSlot(24, menu.getRevision(), levelSwitch);
+        menu.setStackInSlot(UNRANK_SLOT, menu.getRevision(), unrank);
+        ItemStack previewLock = new ItemStack((ItemConvertible)Items.BARRIER);
+        previewLock.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + "Preview Locked: " + String.valueOf(Formatting.WHITE) + "NoPreview")));
+        previewLock.set(DataComponentTypes.LORE, new LoreComponent(List.of(Text.literal((String)(String.valueOf(Formatting.GRAY) + "This matchmaking setting cannot be changed.")))));
+        menu.setStackInSlot(PREVIEW_TOGGLE_SLOT, menu.getRevision(), previewLock);
+        ItemStack levelLock = new ItemStack((ItemConvertible)Items.BARRIER);
+        levelLock.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + "Level Locked: " + String.valueOf(Formatting.WHITE) + FIXED_MATCH_LEVEL)));
+        levelLock.set(DataComponentTypes.LORE, new LoreComponent(List.of(Text.literal((String)(String.valueOf(Formatting.GRAY) + "This matchmaking setting cannot be changed.")))));
+        menu.setStackInSlot(LEVEL_TOGGLE_SLOT, menu.getRevision(), levelLock);
     }
 
     private void fillRankedModeMenu(MatchmakeMenu menu) {
@@ -317,20 +319,15 @@ implements NamedScreenHandlerFactory {
     }
 
     private void handleSettingsClick(ServerPlayerEntity player, int slotId) {
-        if (slotId == 20) {
-            player.openHandledScreen((NamedScreenHandlerFactory)new MatchmakeMenuProvider(player, this.battleLevel, !this.previewEnabled));
+        if (slotId == PREVIEW_TOGGLE_SLOT || slotId == LEVEL_TOGGLE_SLOT) {
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Matchmaking is locked to Level 50 and NoPreview.")), true);
             return;
         }
-        if (slotId == 24) {
-            int switchedLevel = this.battleLevel == 50 ? 100 : 50;
-            player.openHandledScreen((NamedScreenHandlerFactory)new MatchmakeMenuProvider(player, switchedLevel, this.previewEnabled));
-            return;
-        }
-        if (slotId == 12) {
+        if (slotId == RANK_SLOT) {
             player.openHandledScreen((NamedScreenHandlerFactory)new MatchmakeMenuProvider(player, this.battleLevel, this.previewEnabled, MenuStage.RANKED_FORMAT, null));
             return;
         }
-        if (slotId == 14) {
+        if (slotId == UNRANK_SLOT) {
             player.openHandledScreen((NamedScreenHandlerFactory)new MatchmakeMenuProvider(player, this.battleLevel, this.previewEnabled, MenuStage.UNRANKED_MODE, null));
         }
     }
@@ -421,7 +418,7 @@ implements NamedScreenHandlerFactory {
     }
 
     private int normalizeBattleLevel(int rawLevel) {
-        return rawLevel == 50 || rawLevel == 100 ? rawLevel : 100;
+        return FIXED_MATCH_LEVEL;
     }
 
     private static enum MenuStage {
@@ -439,4 +436,3 @@ implements NamedScreenHandlerFactory {
 
     }
 }
-
