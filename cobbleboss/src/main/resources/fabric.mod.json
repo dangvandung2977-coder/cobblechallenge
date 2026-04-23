@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleboss",
+  "version": "${version}",
+  "name": "Cobblemon Alpha Boss",
+  "description": "An MVP Alpha Boss system for Cobblemon",
+  "authors": [
+    "Me"
+  ],
+  "contact": {
+    "homepage": "",
+    "sources": ""
+  },
+  "license": "MIT",
+  "icon": "assets/cobbleboss/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "com.example.cobbleboss.CobbleBossMod"
+      }
+    ]
+  },
+  "mixins": [
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-language-kotlin": "*",
+    "cobblemon": ">=1.7.3"
+  }
+}

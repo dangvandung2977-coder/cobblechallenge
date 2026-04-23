@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        maven {
+            url = uri("https://maven.fabricmc.net/")
+        }
+        maven {
+            url = uri("https://maven.terraformersmc.com/releases/")
+        }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = "cobbleboss"

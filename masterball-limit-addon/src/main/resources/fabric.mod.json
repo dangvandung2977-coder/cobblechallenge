@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "masterballlimit",
+  "version": "${version}",
+  "name": "Master Ball Limit Addon",
+  "description": "Giới hạn số lần bắt Pokémon bằng Master Ball cho Cobblemon server.",
+  "authors": ["OpenAI"],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.example.masterballlimit.MasterBallLimitMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "1.21.1",
+    "fabric-api": "*",
+    "cobblemon": ">=1.7.3"
+  }
+}
