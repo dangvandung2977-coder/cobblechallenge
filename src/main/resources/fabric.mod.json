@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblemonchallenge",
+  "version": "${version}",
+
+  "name": "Cobblemon Rank",
+  "description": "Ranked battles, arena teleports, and challenge tools for Cobblemon",
+  "authors": [
+    "TurtleHoarder"
+  ],
+  "contact": {
+    "homepage": "https://github.com/dangvandung2977-coder/cobblechallenge",
+    "sources": "https://github.com/dangvandung2977-coder/cobblechallenge"
+  },
+
+  "mixins": [
+    "mixins.cobblemon-challenge-common.json"
+  ],
+
+
+  "license": "MIT",
+  "icon": "icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.turtlehoarder.cobblemonchallenge.fabric.CobblemonChallengeFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "fabric-api": ">=0.116.6+1.21.1",
+    "minecraft": "~1.21.1",
+    "architectury": ">=13.0.6",
+    "cobblemon": ">=1.7.3+1.21.1",
+    "java": ">=21"
+  }
+}

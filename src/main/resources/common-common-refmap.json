@@ -1,0 +1,14 @@
+{
+  "mappings": {
+    "com/turtlehoarder/cobblemonchallenge/common/mixins/battles/SecondCallerMixin": {
+      "com/cobblemon/mod/common/pokemon/Pokemon.sendOutWithAnimation$default(Lcom/cobblemon/mod/common/pokemon/Pokemon;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Ljava/util/UUID;ZLcom/cobblemon/mod/common/entity/pokemon/effects/IllusionEffect;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;": "Lcom/cobblemon/mod/common/pokemon/Pokemon;sendOutWithAnimation$default(Lcom/cobblemon/mod/common/pokemon/Pokemon;Lnet/minecraft/class_1309;Lnet/minecraft/class_3218;Lnet/minecraft/class_243;Ljava/util/UUID;ZLcom/cobblemon/mod/common/entity/pokemon/effects/IllusionEffect;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "com/turtlehoarder/cobblemonchallenge/common/mixins/battles/SecondCallerMixin": {
+        "com/cobblemon/mod/common/pokemon/Pokemon.sendOutWithAnimation$default(Lcom/cobblemon/mod/common/pokemon/Pokemon;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Ljava/util/UUID;ZLcom/cobblemon/mod/common/entity/pokemon/effects/IllusionEffect;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;": "Lcom/cobblemon/mod/common/pokemon/Pokemon;sendOutWithAnimation$default(Lcom/cobblemon/mod/common/pokemon/Pokemon;Lnet/minecraft/class_1309;Lnet/minecraft/class_3218;Lnet/minecraft/class_243;Ljava/util/UUID;ZLcom/cobblemon/mod/common/entity/pokemon/effects/IllusionEffect;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;"
+      }
+    }
+  }
+}
