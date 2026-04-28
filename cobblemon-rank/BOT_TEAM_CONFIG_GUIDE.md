@@ -93,9 +93,47 @@ Kiem tra team:
 /cobblerank team picktest GOLD STANDARD_DOUBLES_6V6 NORMAL
 ```
 
-Namespace chuan moi la `/cobblerank`. Cac lenh cu `/combatrank` va `/rankbot` van duoc giu nhu alias de khong pha server cu. `/matchmake` van giu rieng cho queue/menu.
+Vao tran voi AI ngay lap tuc de test:
 
-## 4. Cau truc team khuyen dung
+```text
+/cobblerank bot test PLATINUM STANDARD_6V6
+/cobblerank bot test PLATINUM STANDARD_DOUBLES_4v4
+```
+
+Namespace chuan moi la `/cobblerank`. Cac lenh cu `/combatrank` va `/rankbot` van duoc giu nhu alias de khong pha server cu. `/matchmake` van giu rieng cho queue/menu.
+Bot fallback tu dong chi chay khi queue `Ranked`; `Unranked` la PvP-only.
+
+## 4. Config team pool
+
+File config:
+
+```text
+config/cobblemonchallenge/rank-bots/config.json
+```
+
+Gimmick flags:
+
+```json
+{
+  "rankBots": {
+    "teams": {
+      "enableTera": false,
+      "enableMega": false,
+      "enableZMove": false
+    }
+  }
+}
+```
+
+Y nghia:
+
+- `enableTera`: planner moi uu tien metadata Tera khi field nay bat.
+- `enableMega`: planner moi uu tien metadata Mega Evolution khi field nay bat.
+- `enableZMove`: planner moi uu tien metadata Z-Move khi field nay bat.
+- Neu server/modpack khong co addon ho tro mechanic do, cu de `false`.
+- Neu field JSON van ton tai khi config dang `false`, loader van luu metadata va validate co ban, nhung battle startup se bo qua.
+
+## 5. Cau truc team khuyen dung
 
 ```json
 {
@@ -159,7 +197,7 @@ Namespace chuan moi la `/cobblerank`. Cac lenh cu `/combatrank` va `/rankbot` va
 }
 ```
 
-## 5. Team fields
+## 6. Team fields
 
 `id`
 : Ten duy nhat cua team. Nen co rank + style + so thu tu.
@@ -194,7 +232,7 @@ Namespace chuan moi la `/cobblerank`. Cac lenh cu `/combatrank` va `/rankbot` va
 `aiPlan`
 : Thiet ke nao rieng cua team. Field nay da duoc load va dang duoc planner doc cho opener. Cac rule move/switch la schema chuan cho custom BattleAI turn-by-turn.
 
-## 6. Pokemon fields
+## 7. Pokemon fields
 
 Moi Pokemon nen co:
 
@@ -208,6 +246,14 @@ Moi Pokemon nen co:
   "role": "tailwind_lead",
   "tags": ["fire", "flying", "tailwind", "speed_control", "lead", "priority"],
   "moves": ["tailwind", "bravebird", "flareblitz", "protect"],
+  "teraType": "flying",
+  "canTerastallize": true,
+  "zMove": "supersonicskystrike",
+  "zCrystal": "flyiniumz",
+  "canUseZMove": true,
+  "megaStone": "",
+  "canMegaEvolve": false,
+  "gimmickPriority": 75,
   "evs": { "hp": 4, "atk": 252, "def": 0, "spa": 0, "spd": 0, "spe": 252 },
   "ivs": { "hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31 }
 }
@@ -222,7 +268,41 @@ Quan trong:
 - Moi IV tu 0 den 31.
 - `role` va `tags` nen viet ro vi planner doc hai field nay.
 
-## 7. `aiPlan` design
+### Optional gimmick fields
+
+Cac field nay khong bat buoc. Team khong co Tera/Z-Move/Mega van hop le.
+
+`teraType`
+: Loai Tera mong muon, vi du `fire`, `water`, `ground`, `fairy`, `stellar`.
+
+`canTerastallize`
+: `true` neu Pokemon nay la ung vien Tera cua team. Neu `true` thi nen co `teraType`.
+
+`zMove`
+: Ten Z-Move metadata, vi du `supersonicskystrike`, `tectonicrage`.
+
+`zCrystal`
+: Crystal metadata, vi du `flyiniumz`, `groundiumz`.
+
+`canUseZMove`
+: `true` neu Pokemon nay la ung vien dung Z-Move. Neu `true` thi nen co `zMove` hoac `zCrystal`.
+
+`megaStone`
+: Mega stone metadata, vi du `lucarionite`, `garchompite`.
+
+`canMegaEvolve`
+: `true` neu Pokemon nay la ung vien Mega Evolution. Neu `true` thi nen co `megaStone`.
+
+`gimmickPriority`
+: So 0-1000. Planner dung so nay de uu tien Pokemon co gimmick lam win condition khi mechanic tuong ung duoc bat trong config.
+
+Luu y quan trong:
+
+- Neu `enableTera`, `enableMega`, hoac `enableZMove` dang `false`, cac field nay van duoc load va validate co ban nhung khong anh huong battle startup.
+- Neu Cobblemon/server addon khong ho tro mechanic do, he thong chi luu metadata va bo qua khi spawn battle.
+- Neu addon yeu cau item that de Mega/Z-Move, admin van nen set `item` dung voi addon, vi `megaStone` va `zCrystal` trong he thong nay la metadata cho bot/team planner.
+
+## 8. `aiPlan` design
 
 ### `archetype`
 
@@ -396,7 +476,7 @@ Y nghia:
 - Protect de cau turn Tailwind/Trick Room.
 - Protect neu co kha nang bi double-target.
 
-## 8. Tag nen dung
+## 9. Tag nen dung
 
 Singles:
 
@@ -460,7 +540,7 @@ dazzlinggleam
 heatwave
 ```
 
-## 9. Cach planner hien tai dung strategy
+## 10. Cach planner hien tai dung strategy
 
 Hien tai bot co "chien thuat truoc tran":
 
@@ -471,6 +551,7 @@ Hien tai bot co "chien thuat truoc tran":
 - Doubles Tailwind uu tien Tailwind setter + attacker/spread partner.
 - Doubles Trick Room uu tien Trick Room setter + slow/bulky partner.
 - `aiPlan.openerTags`, `aiPlan.archetype`, priorities va move rule tags da duoc doc de nhan dien archetype.
+- Neu `enableTera`, `enableMega`, hoac `enableZMove` duoc bat, planner cong diem cho Pokemon co metadata gimmick va `gimmickPriority` cao, dac biet neu role/tag la `win_condition`, `setup`, `sweeper`, `cleanup`, hoac `late_game`.
 
 Hien tai bot chua co "custom nao tung turn":
 
@@ -478,10 +559,11 @@ Hien tai bot chua co "custom nao tung turn":
 - Chua bat buoc Fake Out dung target.
 - Chua tu tinh damage/switch theo board state rieng.
 - Chua override `StrongBattleAI.choose(...)`.
+- Chua kich hoat Tera/Mega/Z-Move truc tiep neu addon yeu cau API rieng.
 
 Schema `aiPlan` duoc thiet ke de buoc custom BattleAI sau nay co the dung truc tiep.
 
-## 10. Mau VGC Tailwind Balance hoan chinh
+## 11. Mau VGC Tailwind Balance hoan chinh
 
 Dat file:
 
@@ -557,6 +639,12 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "role": "tailwind_lead",
       "tags": ["fire", "flying", "tailwind", "speed_control", "lead", "priority"],
       "moves": ["tailwind", "bravebird", "flareblitz", "protect"],
+      "teraType": "flying",
+      "canTerastallize": true,
+      "zMove": "supersonicskystrike",
+      "zCrystal": "flyiniumz",
+      "canUseZMove": true,
+      "gimmickPriority": 70,
       "evs": { "hp": 4, "atk": 252, "def": 0, "spa": 0, "spd": 0, "spe": 252 },
       "ivs": { "hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31 }
     },
@@ -569,6 +657,9 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "role": "spread_attacker",
       "tags": ["ground", "dragon", "spread", "attacker", "tailwind_partner"],
       "moves": ["earthquake", "dragonclaw", "rockslide", "protect"],
+      "teraType": "ground",
+      "canTerastallize": true,
+      "gimmickPriority": 85,
       "evs": { "hp": 0, "atk": 252, "def": 0, "spa": 0, "spd": 4, "spe": 252 },
       "ivs": { "hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31 }
     },
@@ -605,6 +696,9 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "role": "fakeout_pressure",
       "tags": ["steel", "fighting", "fakeout", "priority", "lead", "attacker"],
       "moves": ["fakeout", "closecombat", "meteormash", "protect"],
+      "megaStone": "lucarionite",
+      "canMegaEvolve": true,
+      "gimmickPriority": 90,
       "evs": { "hp": 0, "atk": 252, "def": 0, "spa": 0, "spd": 4, "spe": 252 },
       "ivs": { "hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31 }
     },
@@ -624,7 +718,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
 }
 ```
 
-## 11. Mau Trick Room nhanh
+## 12. Mau Trick Room nhanh
 
 Core y tuong:
 
@@ -660,7 +754,7 @@ Pokemon nen co:
 - Support: tag `fakeout` hoac `redirection`.
 - Attacker: tag `slow`, `bulky`, `spread`, EV speed thap.
 
-## 12. Loi thuong gap
+## 13. Loi thuong gap
 
 - Sai JSON: thua dau phay cuoi object/list.
 - Sai rank: dung `LEGEND`, khong phai `LEGENDARY`.
@@ -673,4 +767,8 @@ Pokemon nen co:
 - IV nam ngoai 0 den 31.
 - `estimatedStrength` nam ngoai 0 den 100.
 - `difficultyWeight` <= 0.
+- `teraType` sai type, vi du `wind` khong hop le.
+- `canMegaEvolve` la `true` nhung thieu `megaStone`.
+- `canUseZMove` la `true` nhung thieu ca `zMove` va `zCrystal`.
+- `gimmickPriority` nam ngoai 0 den 1000.
 - Move/tag viet khong dong nhat, vi du luc thi `trick_room`, luc thi `trickroom`. Planner co normalize co ban, nhung admin nen thong nhat.

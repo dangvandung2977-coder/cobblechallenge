@@ -51,13 +51,20 @@ public class BotTeamExampleGenerator {
             new ExampleTeam("legend-brutal-001", CombatRank.LEGEND, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "brutal_balance", 95, 120, List.of("balance", "pivot", "setup", "priority")),
             new ExampleTeam("legend-brutal-002", CombatRank.LEGEND, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "brutal_offense", 97, 130, List.of("lead", "wall_break", "setup", "priority")),
             new ExampleTeam("bronze-tailwind-001", CombatRank.BRONZE, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind", 42, 45, List.of("doubles", "tailwind", "spread", "protect")),
+            new ExampleTeam("bronze-tailwind-4v4-001", CombatRank.BRONZE, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "tailwind", 42, 45, List.of("doubles", "tailwind", "spread", "protect")),
             new ExampleTeam("bronze-trickroom-001", CombatRank.BRONZE, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "trickroom", 43, 50, List.of("doubles", "trick_room", "bulk", "protect")),
             new ExampleTeam("silver-tailwind-001", CombatRank.SILVER, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind", 54, 60, List.of("doubles", "tailwind", "spread", "protect")),
+            new ExampleTeam("silver-tailwind-4v4-001", CombatRank.SILVER, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "tailwind", 54, 60, List.of("doubles", "tailwind", "spread", "protect")),
             new ExampleTeam("silver-trickroom-001", CombatRank.SILVER, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "trickroom", 55, 65, List.of("doubles", "trick_room", "bulk", "protect")),
             new ExampleTeam("gold-tailwind-001", CombatRank.GOLD, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind", 68, 70, List.of("doubles", "tailwind", "spread", "protect")),
+            new ExampleTeam("gold-tailwind-4v4-001", CombatRank.GOLD, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "tailwind", 68, 70, List.of("doubles", "tailwind", "spread", "protect")),
             new ExampleTeam("gold-trickroom-002", CombatRank.GOLD, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "trickroom", 69, 75, List.of("doubles", "trick_room", "bulk", "protect")),
+            new ExampleTeam("platinum-tailwind-4v4-001", CombatRank.PLATINUM, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "tailwind", 74, 80, List.of("doubles", "tailwind", "spread", "protect")),
             new ExampleTeam("diamond-tailwind-001", CombatRank.DIAMOND, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind_pressure", 84, 95, List.of("doubles", "tailwind", "spread", "priority")),
-            new ExampleTeam("legend-brutal-doubles-001", CombatRank.LEGEND, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "brutal_doubles", 96, 125, List.of("doubles", "speed_control", "spread", "protect"))
+            new ExampleTeam("diamond-tailwind-4v4-001", CombatRank.DIAMOND, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "tailwind_pressure", 84, 95, List.of("doubles", "tailwind", "spread", "priority")),
+            new ExampleTeam("master-tailwind-4v4-001", CombatRank.MASTER, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "tailwind_pressure", 90, 110, List.of("doubles", "tailwind", "spread", "priority")),
+            new ExampleTeam("legend-brutal-doubles-001", CombatRank.LEGEND, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "brutal_doubles", 96, 125, List.of("doubles", "speed_control", "spread", "protect")),
+            new ExampleTeam("legend-brutal-doubles-4v4-001", CombatRank.LEGEND, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_4v4", "brutal_doubles", 96, 125, List.of("doubles", "speed_control", "spread", "protect"))
         );
     }
 
@@ -149,8 +156,9 @@ public class BotTeamExampleGenerator {
         }
 
         private List<Map<String, Object>> pokemon() {
+            List<Map<String, Object>> pokemon;
             if (this.style.contains("hyper") || this.style.contains("offense")) {
-                return List.of(
+                pokemon = List.of(
                     mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "protect"), ev(0, 252, 0, 0, 4, 252)),
                     mon("lucario", "innerfocus", "jolly", "lifeorb", "setup_sweeper", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
                     mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
@@ -158,15 +166,17 @@ public class BotTeamExampleGenerator {
                     mon("weavile", "pressure", "jolly", "focussash", "revenge_killer", List.of("iciclecrash", "nightslash", "iceshard", "swordsdance"), ev(0, 252, 0, 0, 4, 252)),
                     mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "protect"), ev(252, 0, 80, 0, 176, 0))
                 );
+            } else {
+                pokemon = List.of(
+                    mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "protect"), ev(0, 252, 0, 0, 4, 252)),
+                    mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "protect"), ev(252, 0, 80, 0, 176, 0)),
+                    mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
+                    mon("lucario", "innerfocus", "jolly", "lifeorb", "priority_cleanup", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
+                    mon("spiritomb", "pressure", "careful", "sitrusberry", "utility", List.of("shadowball", "darkpulse", "willowisp", "protect"), ev(252, 0, 80, 0, 176, 0)),
+                    mon("rotomwash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0))
+                );
             }
-            return List.of(
-                mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "protect"), ev(0, 252, 0, 0, 4, 252)),
-                mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "protect"), ev(252, 0, 80, 0, 176, 0)),
-                mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
-                mon("lucario", "innerfocus", "jolly", "lifeorb", "priority_cleanup", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
-                mon("spiritomb", "pressure", "careful", "sitrusberry", "utility", List.of("shadowball", "darkpulse", "willowisp", "protect"), ev(252, 0, 80, 0, 176, 0)),
-                mon("rotomwash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0))
-            );
+            return this.format.contains("_4v4") ? pokemon.subList(0, 4) : pokemon;
         }
 
         private static Map<String, Object> mon(String species, String ability, String nature, String item, String role, List<String> moves, Map<String, Integer> evs) {
@@ -181,6 +191,22 @@ public class BotTeamExampleGenerator {
             mon.put("moves", moves);
             mon.put("evs", evs);
             mon.put("ivs", iv(31, 31, 31, 31, 31, 31));
+            if (role.contains("sweeper") || role.contains("win_condition")) {
+                mon.put("canTerastallize", true);
+                mon.put("teraType", species.equals("garchomp") ? "ground" : "steel");
+                mon.put("gimmickPriority", 80);
+            }
+            if (species.equals("lucario")) {
+                mon.put("canMegaEvolve", true);
+                mon.put("megaStone", "lucarionite");
+                mon.put("gimmickPriority", 90);
+            }
+            if (species.equals("togekiss")) {
+                mon.put("canUseZMove", true);
+                mon.put("zCrystal", "flyiniumz");
+                mon.put("zMove", "supersonicskystrike");
+                mon.put("gimmickPriority", 55);
+            }
             return mon;
         }
 

@@ -34,9 +34,12 @@ Admins can add, edit, or remove team JSON files while the server is running, the
 /cobblerank team list LEGEND
 /cobblerank team info legend-brutal-001
 /cobblerank team picktest LEGEND STANDARD_6V6 ALWAYS_HARD
+/cobblerank bot test PLATINUM STANDARD_6V6
 ```
 
 `/cobblerank` is the main command namespace for rank, rewards, admin rank tools, and bot team tools. Legacy `/combatrank` and `/rankbot` commands remain as aliases, while `/matchmake` stays separate for queue/menu actions.
+
+`/cobblerank bot test <rank> <format>` starts a ranked bot trainer immediately for admins, bypassing matchmaking wait time. Normal bot fallback still only runs for Ranked queues; Unranked queues are PvP only.
 
 Each team file uses one team object. Put singles formats like `STANDARD_6V6` under `singles/<rank>/`, and doubles formats like `STANDARD_DOUBLES_6V6` under `doubles/<rank>/`. Files placed in the wrong group are skipped with a warning. Important fields:
 
@@ -67,6 +70,14 @@ Each team file uses one team object. Put singles formats like `STANDARD_6V6` und
       "role": "physical_sweeper",
       "tags": ["ground", "dragon", "setup", "win_condition"],
       "moves": ["earthquake", "dragonclaw", "swordsdance", "protect"],
+      "teraType": "ground",
+      "canTerastallize": true,
+      "megaStone": "garchompite",
+      "canMegaEvolve": true,
+      "zMove": "tectonicrage",
+      "zCrystal": "groundiumz",
+      "canUseZMove": true,
+      "gimmickPriority": 90,
       "evs": { "hp": 0, "atk": 252, "def": 0, "spa": 0, "spd": 4, "spe": 252 },
       "ivs": { "hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31 }
     }
@@ -76,9 +87,11 @@ Each team file uses one team object. Put singles formats like `STANDARD_6V6` und
 
 `estimatedStrength` is a 0-100 admin estimate used as a minimum quality filter for each rank. Defaults are BRONZE 40, SILVER 50, GOLD 65, PLATINUM 72, DIAMOND 80, MASTER 88, LEGEND 92. `difficultyWeight` controls preference after filtering: higher weight teams are more likely to be selected from the top candidate pool.
 
-Before a bot battle starts, the team is reordered by a lightweight strategy planner. Singles teams prefer Pokemon tagged as `lead`, `pivot`, hazard users, or early pressure roles. Doubles teams prefer proper opener pairs: Tailwind teams lead with a Tailwind or speed-control user plus an attacker, while Trick Room teams lead with a Trick Room setter plus a slow or bulky partner. This uses `strategyTags`, `preferredLeadTags`, Pokemon `role`, Pokemon `tags`, moves, and EV spread. Move and switch choices after the battle starts are still handled by Cobblemon's NPC battle AI.
+Optional gimmick metadata can be configured per Pokemon with `teraType`, `canTerastallize`, `zMove`, `zCrystal`, `canUseZMove`, `megaStone`, `canMegaEvolve`, and `gimmickPriority`. Toggle planner support in `config/cobblemonchallenge/rank-bots/config.json` with `enableTera`, `enableMega`, and `enableZMove`. If the server/modpack does not support a mechanic, leave the flag off; the loader keeps the metadata but battle startup ignores it.
 
-Validation skips bad files without crashing the server. Rules include: non-empty team id, valid rank, valid format, matching singles/doubles folder, at least one Pokemon, full team size unless partial teams are enabled, non-empty species and moves, EV total <= 510, each EV between 0 and 252, each IV between 0 and 31, estimatedStrength from 0 to 100, and positive difficultyWeight. If Cobblemon registry validation is not available, the loader uses basic field validation and logs a warning.
+Before a bot battle starts, the team is reordered by a lightweight strategy planner. Singles teams prefer Pokemon tagged as `lead`, `pivot`, hazard users, or early pressure roles. Doubles teams prefer proper opener pairs: Tailwind teams lead with a Tailwind or speed-control user plus an attacker, while Trick Room teams lead with a Trick Room setter plus a slow or bulky partner. This uses `strategyTags`, `preferredLeadTags`, Pokemon `role`, Pokemon `tags`, moves, EV spread, and enabled gimmick metadata. Move and switch choices after the battle starts are still handled by Cobblemon's NPC battle AI.
+
+Validation skips bad files without crashing the server. Rules include: non-empty team id, valid rank, valid format, matching singles/doubles folder, at least one Pokemon, full team size unless partial teams are enabled, non-empty species and moves, EV total <= 510, each EV between 0 and 252, each IV between 0 and 31, estimatedStrength from 0 to 100, positive difficultyWeight, known `teraType` values, non-empty required gimmick ids when a gimmick is marked usable, and `gimmickPriority` from 0 to 1000. If Cobblemon registry validation is not available, the loader uses basic field validation and logs a warning.
 
 Common mistakes:
 

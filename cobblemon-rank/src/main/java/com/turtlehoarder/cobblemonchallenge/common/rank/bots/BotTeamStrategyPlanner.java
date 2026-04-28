@@ -212,6 +212,31 @@ public class BotTeamStrategyPlanner {
         if (this.hasAnyMove(mon, "protect")) {
             score += 10;
         }
+        score += this.gimmickScore(mon);
+        return score;
+    }
+
+    private int gimmickScore(BotPokemonSpec mon) {
+        BotTeamService.TeamPoolConfig config = BotTeamService.INSTANCE.getConfig();
+        boolean tera = config.enableTera() && mon.hasTeraMetadata();
+        boolean mega = config.enableMega() && mon.hasMegaMetadata();
+        boolean zMove = config.enableZMove() && mon.hasZMoveMetadata();
+        if (!tera && !mega && !zMove) {
+            return 0;
+        }
+        int score = 25 + Math.min(100, Math.max(0, mon.getGimmickPriority()));
+        if (mega) {
+            score += 35;
+        }
+        if (zMove) {
+            score += 30;
+        }
+        if (tera) {
+            score += 25;
+        }
+        if (this.hasTagOrRole(mon, "win_condition", "setup", "sweeper", "cleanup", "late_game")) {
+            score += 25;
+        }
         return score;
     }
 
@@ -237,11 +262,35 @@ public class BotTeamStrategyPlanner {
             if (normalize(mon.getRole()).contains(tag)) {
                 return true;
             }
+            if (this.gimmickMatches(mon, tag)) {
+                return true;
+            }
             for (String monTag : mon.getTags()) {
                 if (normalize(monTag).contains(tag)) {
                     return true;
                 }
             }
+        }
+        return false;
+    }
+
+    private boolean gimmickMatches(BotPokemonSpec mon, String tag) {
+        BotTeamService.TeamPoolConfig config = BotTeamService.INSTANCE.getConfig();
+        if (tag.equals("gimmick")) {
+            return (config.enableTera() && mon.hasTeraMetadata()) || (config.enableMega() && mon.hasMegaMetadata()) || (config.enableZMove() && mon.hasZMoveMetadata());
+        }
+        if ((tag.equals("tera") || tag.equals("terastallize") || tag.equals("terastal")) && config.enableTera()) {
+            return mon.hasTeraMetadata();
+        }
+        if ((tag.equals("mega") || tag.equals("megaevolve") || tag.equals("megaevolution")) && config.enableMega()) {
+            return mon.hasMegaMetadata();
+        }
+        if ((tag.equals("zmove") || tag.equals("zcrystal")) && config.enableZMove()) {
+            return mon.hasZMoveMetadata();
+        }
+        String teraType = normalize(mon.getTeraType());
+        if (config.enableTera() && !teraType.isBlank() && (tag.equals("tera" + teraType) || tag.equals(teraType + "tera"))) {
+            return true;
         }
         return false;
     }

@@ -234,6 +234,9 @@ public class BotTeamService {
         private boolean strictValidation = true;
         private boolean competitiveOnlyByDefault = true;
         private boolean fallbackToLowerRank = true;
+        private boolean enableTera;
+        private boolean enableMega;
+        private boolean enableZMove;
         private Map<String, Integer> minStrength = defaultMinStrength();
 
         public static TeamPoolConfig defaults() {
@@ -277,6 +280,18 @@ public class BotTeamService {
 
         public boolean fallbackToLowerRank() {
             return this.fallbackToLowerRank;
+        }
+
+        public boolean enableTera() {
+            return this.enableTera;
+        }
+
+        public boolean enableMega() {
+            return this.enableMega;
+        }
+
+        public boolean enableZMove() {
+            return this.enableZMove;
         }
 
         public int minStrength(CombatRank rank) {
