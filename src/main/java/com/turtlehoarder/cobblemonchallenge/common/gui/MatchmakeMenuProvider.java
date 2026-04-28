@@ -385,6 +385,11 @@ implements NamedScreenHandlerFactory {
         MutableText message = Text.literal((String)(String.valueOf(Formatting.AQUA) + "Joined queue: " + joinedLabel));
         player.sendMessage((Text)message, false);
         player.sendMessage((Text)message);
+        if (!queueType.isRanked()) {
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Unranked queues are PvP only. Ranked bot fallback only runs in Ranked queues.")), false);
+        } else {
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "If no same-rank player is found, a ranked bot trainer can start after the fallback wait.")), false);
+        }
         player.closeHandledScreen();
     }
 

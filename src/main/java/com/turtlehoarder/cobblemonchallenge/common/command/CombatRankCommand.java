@@ -8,8 +8,10 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
 import com.turtlehoarder.cobblemonchallenge.common.gui.CombatRankMenuProvider;
 import com.turtlehoarder.cobblemonchallenge.common.gui.CombatRewardMenuProvider;
+import com.turtlehoarder.cobblemonchallenge.common.matchmaking.RankedBotMatchManager;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankManager;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankPlayerData;
@@ -30,6 +32,7 @@ public class CombatRankCommand {
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
         dispatcher.register(CombatRankCommand.buildRankCommand("combatrank"));
         dispatcher.register(CombatRankCommand.buildRankCommand("cobblerank")
+            .then(CombatRankCommand.buildBotCommand())
             .then(BotTeamReloadCommand.buildTeamCommand()));
     }
 
@@ -69,6 +72,15 @@ public class CombatRankCommand {
             .then(CommandManager.literal("reload")
                 .requires(source -> source.hasPermissionLevel(2))
                 .executes(c -> CombatRankCommand.reload(c.getSource())));
+    }
+
+    private static LiteralArgumentBuilder<ServerCommandSource> buildBotCommand() {
+        return CommandManager.literal("bot")
+            .requires(source -> source.hasPermissionLevel(2))
+            .then(CommandManager.literal("test")
+                .then(CommandManager.argument("rank", StringArgumentType.word())
+                    .then(CommandManager.argument("format", StringArgumentType.word())
+                        .executes(c -> CombatRankCommand.startBotTest(c.getSource(), StringArgumentType.getString(c, "rank"), StringArgumentType.getString(c, "format"))))));
     }
 
     private static int showSelf(ServerCommandSource source) {
@@ -206,6 +218,52 @@ public class CombatRankCommand {
         }
         source.sendFeedback(() -> Text.literal((String)("Ranked up " + targetPlayer.getGameProfile().getName() + " to ")).formatted(Formatting.WHITE).append(CombatRankManager.INSTANCE.getDisplayRankComponent(newRank)).append((Text)Text.literal((String)(" (Solo " + playerData.getSoloElo() + ", Duo " + playerData.getDuoElo() + ")")).formatted(Formatting.WHITE)), true);
         return 1;
+    }
+
+    private static int startBotTest(ServerCommandSource source, String rankValue, String formatValue) {
+        ServerPlayerEntity player = source.getPlayer();
+        if (player == null) {
+            source.sendError((Text)Text.literal((String)"Only players can start bot tests."));
+            return 0;
+        }
+        CombatRank rank = CombatRankCommand.parseRank(rankValue);
+        if (rank == null) {
+            source.sendError((Text)Text.literal((String)"Invalid rank. Use: BRONZE, SILVER, GOLD, PLATINUM, DIAMOND, MASTER, LEGEND"));
+            return 0;
+        }
+        ChallengeFormat format = CombatRankCommand.parseFormat(formatValue);
+        if (format == null) {
+            source.sendError((Text)Text.literal((String)"Invalid format. Examples: STANDARD_6V6, STANDARD_DOUBLES_4v4, STANDARD_DOUBLES_6V6"));
+            return 0;
+        }
+        RankedBotMatchManager.BotStartResult result = RankedBotMatchManager.INSTANCE.startDirectBotBattle(player, rank, format, 50, false);
+        if (!result.success()) {
+            source.sendError((Text)Text.literal((String)("Bot test failed: " + result.message())));
+            return 0;
+        }
+        source.sendFeedback(() -> Text.literal((String)("Bot test started. " + result.message())), true);
+        return 1;
+    }
+
+    private static CombatRank parseRank(String rankValue) {
+        try {
+            return CombatRank.valueOf(rankValue.toUpperCase(Locale.ROOT));
+        }
+        catch (IllegalArgumentException exception) {
+            return null;
+        }
+    }
+
+    private static ChallengeFormat parseFormat(String formatValue) {
+        if (formatValue == null || formatValue.isBlank()) {
+            return null;
+        }
+        for (ChallengeFormat format : ChallengeFormat.values()) {
+            if (format.name().equals(formatValue) || format.name().equalsIgnoreCase(formatValue)) {
+                return format;
+            }
+        }
+        return null;
     }
 
     private static int reload(ServerCommandSource source) {

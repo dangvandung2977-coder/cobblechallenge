@@ -14,6 +14,14 @@ public class BotPokemonSpec {
     private List<String> moves = List.of();
     private EVs evs = new EVs();
     private IVs ivs = IVs.perfect();
+    private String teraType;
+    private boolean canTerastallize;
+    private String zMove;
+    private String zCrystal;
+    private boolean canUseZMove;
+    private String megaStone;
+    private boolean canMegaEvolve;
+    private int gimmickPriority;
 
     public String getSpecies() {
         return this.species;
@@ -55,6 +63,50 @@ public class BotPokemonSpec {
         return this.ivs == null ? IVs.perfect() : this.ivs;
     }
 
+    public String getTeraType() {
+        return this.teraType;
+    }
+
+    public boolean canTerastallize() {
+        return this.canTerastallize;
+    }
+
+    public String getZMove() {
+        return this.zMove;
+    }
+
+    public String getZCrystal() {
+        return this.zCrystal;
+    }
+
+    public boolean canUseZMove() {
+        return this.canUseZMove;
+    }
+
+    public String getMegaStone() {
+        return this.megaStone;
+    }
+
+    public boolean canMegaEvolve() {
+        return this.canMegaEvolve;
+    }
+
+    public int getGimmickPriority() {
+        return this.gimmickPriority;
+    }
+
+    public boolean hasTeraMetadata() {
+        return this.canTerastallize || isPresent(this.teraType);
+    }
+
+    public boolean hasZMoveMetadata() {
+        return this.canUseZMove || isPresent(this.zMove) || isPresent(this.zCrystal);
+    }
+
+    public boolean hasMegaMetadata() {
+        return this.canMegaEvolve || isPresent(this.megaStone);
+    }
+
     public String toPokemonPropertiesString(int fallbackLevel) {
         StringJoiner joiner = new StringJoiner(" ");
         joiner.add(clean(this.species));
@@ -90,6 +142,10 @@ public class BotPokemonSpec {
 
     private static String clean(String value) {
         return value == null ? "" : value.trim();
+    }
+
+    private static boolean isPresent(String value) {
+        return value != null && !value.isBlank();
     }
 
     public static class EVs {

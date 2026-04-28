@@ -48,6 +48,69 @@ public class RankedBotMatchManager {
     private RankedBotMatchManager() {
     }
 
+    public BotStartResult startDirectBotBattle(ServerPlayerEntity player, CombatRank rank, ChallengeFormat format, int level, boolean preview) {
+        if (player == null) {
+            return BotStartResult.failure("Only players can start a ranked bot test.");
+        }
+        if (format == null) {
+            return BotStartResult.failure("Missing battle format.");
+        }
+        if (ChallengeUtil.isPlayerInAnyBattle(player)) {
+            return BotStartResult.failure("Cannot start bot test while in battle.");
+        }
+        CombatRank safeRank = rank == null ? CombatRankManager.INSTANCE.getRankForQueue(player, format) : rank;
+        CombatRankConfig rankConfig = CombatRankManager.INSTANCE.getConfig();
+        if (rankConfig == null || !rankConfig.isEnabled()) {
+            return BotStartResult.failure("Combat Rank is disabled or not initialized.");
+        }
+        CombatRankConfig.BotFallbackConfig botConfig = rankConfig.getBotFallbackConfig();
+        BotTeamService.TeamPoolConfig teamConfig = BotTeamService.INSTANCE.getConfig();
+        BotTeamSelectionResult selection = BotTeamService.INSTANCE.selectTeam(new BotTeamSelectionContext(
+            safeRank,
+            format.name(),
+            "ALWAYS_HARD",
+            teamConfig.competitiveOnlyByDefault(),
+            teamConfig.minStrength(safeRank),
+            List.of()
+        ));
+        if (!selection.success()) {
+            this.warnMissingTeam(safeRank, format);
+            return BotStartResult.failure(selection.reason());
+        }
+        BotTeam team = selection.team();
+        if (team.getPokemon().size() < format.getTotalPokemonSelected()) {
+            this.warnMissingTeam(safeRank, format);
+            return BotStartResult.failure("Selected bot team does not contain enough Pokemon for " + format.name() + ".");
+        }
+        BotChallengeRequest request = new BotChallengeRequest(
+            UUID.randomUUID().toString().replace("-", ""),
+            player,
+            Math.max(1, level),
+            preview,
+            format,
+            BattleQueueType.RANKED,
+            safeRank,
+            CombatRankManager.INSTANCE.getEloForQueue(player, format),
+            team.getDisplayName(),
+            team,
+            botConfig.getAiSkill(safeRank),
+            botConfig.getEloWinMultiplier(),
+            botConfig.getEloLossMultiplier(),
+            System.currentTimeMillis()
+        );
+        if (!this.prepareBotEntity(request, (ServerWorld)player.getWorld())) {
+            return BotStartResult.failure("Could not prepare bot entity or bot party. Check bot team species/moves/items.");
+        }
+        MatchmakingManager.INSTANCE.removeFromQueue(player.getUuid());
+        boolean scheduled = ArenaMatchManager.INSTANCE.scheduleBotMatch(request);
+        if (!scheduled) {
+            this.discardBot(request);
+            return BotStartResult.failure("Unable to schedule bot battle. Check arena/server state.");
+        }
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Starting ranked bot test: " + String.valueOf(Formatting.AQUA) + request.botName() + String.valueOf(Formatting.GRAY) + " (" + safeRank.name() + " " + format.name() + ")")), false);
+        return BotStartResult.success(team.getId());
+    }
+
     public boolean tryStartBotFallback(ServerPlayerEntity player, MatchmakingManager.QueueKey queue, long nowMillis) {
         if (player == null || queue == null || !queue.queueType().isRanked()) {
             return false;
@@ -316,6 +379,16 @@ public class RankedBotMatchManager {
             CobblemonChallenge.LOGGER.warn("Ranked bot team {} does not contain enough valid Pokemon for {}", request.botName(), request.format());
         } else {
             CobblemonChallenge.LOGGER.warn("Failed to prepare ranked bot team {} for {}", request.botName(), request.format(), exception);
+        }
+    }
+
+    public record BotStartResult(boolean success, String message) {
+        private static BotStartResult success(String teamId) {
+            return new BotStartResult(true, "Selected team " + teamId + ".");
+        }
+
+        private static BotStartResult failure(String message) {
+            return new BotStartResult(false, message == null || message.isBlank() ? "Unable to start bot battle." : message);
         }
     }
 
