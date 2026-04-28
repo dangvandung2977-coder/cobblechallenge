@@ -12,6 +12,7 @@ import com.cobblemon.mod.common.item.PokemonItem;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.gui.LeadPokemonMenu;
+import com.turtlehoarder.cobblemonchallenge.common.gui.LeadPokemonSelectionController;
 import com.turtlehoarder.cobblemonchallenge.common.gui.LeadPokemonSelectionSession;
 import com.turtlehoarder.cobblemonchallenge.common.gui.LeadPokemonStaticMappings;
 import com.turtlehoarder.cobblemonchallenge.common.util.ChallengeUtil;
@@ -45,9 +46,11 @@ implements NamedScreenHandlerFactory {
     private static final int RIVAL_STATUS_SLOT = 4;
     private final ServerPlayerEntity selector;
     private final ServerPlayerEntity rival;
+    private final PartyStore botRivalParty;
+    private final String botRivalName;
     private PartyStore p1Party;
     private int rivalSelectedPokemon = 0;
-    private final LeadPokemonSelectionSession selectionSession;
+    private final LeadPokemonSelectionController selectionSession;
     private boolean guiModifierFlag = false;
     private MenuState menuState = MenuState.WAITING_FOR_BOTH;
     private LeadPokemonMenu openedMenu;
@@ -59,6 +62,17 @@ implements NamedScreenHandlerFactory {
     public LeadPokemonMenuProvider(LeadPokemonSelectionSession wrapper, ServerPlayerEntity selector, ServerPlayerEntity rivalPlayer, ChallengeCommand.ChallengeRequest request) {
         this.selector = selector;
         this.rival = rivalPlayer;
+        this.botRivalParty = null;
+        this.botRivalName = "";
+        this.selectionSession = wrapper;
+        this.request = request;
+    }
+
+    public LeadPokemonMenuProvider(LeadPokemonSelectionController wrapper, ServerPlayerEntity selector, String rivalName, PartyStore rivalParty, ChallengeCommand.ChallengeRequest request) {
+        this.selector = selector;
+        this.rival = null;
+        this.botRivalParty = rivalParty;
+        this.botRivalName = rivalName == null || rivalName.isBlank() ? "Ranked Bot" : rivalName;
         this.selectionSession = wrapper;
         this.request = request;
     }
@@ -66,6 +80,22 @@ implements NamedScreenHandlerFactory {
     private static Text getPokemonDisplayName(Pokemon pokemon) {
         // Rebuilt compatibility patch: Cobblemon 1.7.x removed the Java no-arg getDisplayName().
         return pokemon.getDisplayName(false);
+    }
+
+    private boolean isBotRival() {
+        return this.rival == null;
+    }
+
+    private String getRivalDisplayName() {
+        return this.isBotRival() ? this.botRivalName : this.rival.getDisplayName().getString();
+    }
+
+    private String getRivalProfileName() {
+        return this.isBotRival() ? this.botRivalName : this.rival.getGameProfile().getName();
+    }
+
+    private PartyStore getRivalParty() {
+        return this.isBotRival() ? this.botRivalParty : Cobblemon.INSTANCE.getStorage().getParty(this.rival);
     }
 
     @NotNull
@@ -89,7 +119,7 @@ implements NamedScreenHandlerFactory {
         int itemSlot;
         int x;
         this.p1Party = Cobblemon.INSTANCE.getStorage().getParty(this.selector);
-        PlayerPartyStore p2Party = Cobblemon.INSTANCE.getStorage().getParty(this.rival);
+        PartyStore p2Party = this.getRivalParty();
         this.setupGlassFiller(leadPokemonMenu);
         for (x = 0; x < this.p1Party.size(); ++x) {
             itemSlot = x * 9;
@@ -103,20 +133,20 @@ implements NamedScreenHandlerFactory {
             pokemonItem.set(DataComponentTypes.LORE, pokemonLoreTag);
             leadPokemonMenu.setStackInSlot(itemSlot, leadPokemonMenu.getRevision(), pokemonItem);
         }
-        for (x = 0; x < p2Party.size(); ++x) {
+        for (x = 0; p2Party != null && x < p2Party.size(); ++x) {
             ItemStack pokemonItem;
             itemSlot = x * 9 + 8;
             pokemon = p2Party.get(x);
             if (pokemon == null) continue;
             if (this.selectionSession.teamPreviewOn()) {
                 pokemonItem = PokemonItem.from((Pokemon)pokemon, (int)1);
-                pokemonItem.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s's %s (lvl%d)", this.rival.getDisplayName().getString(), LeadPokemonMenuProvider.getPokemonDisplayName(pokemon).getString(), this.request.level()))));
+                pokemonItem.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s's %s (lvl%d)", this.getRivalDisplayName(), LeadPokemonMenuProvider.getPokemonDisplayName(pokemon).getString(), this.request.level()))));
                 leadPokemonMenu.setStackInSlot(itemSlot, leadPokemonMenu.getRevision(), pokemonItem);
                 continue;
             }
             pokemonItem = new ItemStack((ItemConvertible)CobblemonItems.POKE_BALL);
             pokemonItem.set(DataComponentTypes.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
-            pokemonItem.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s's Pokemon", this.rival.getDisplayName().getString()))));
+            pokemonItem.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s's Pokemon", this.getRivalDisplayName()))));
             leadPokemonMenu.setStackInSlot(itemSlot, leadPokemonMenu.getRevision(), pokemonItem);
         }
         this.setupReadyControls(leadPokemonMenu);
@@ -130,13 +160,13 @@ implements NamedScreenHandlerFactory {
 
     private LoreComponent generateLoreTagForGlass(ItemStack s) {
         ArrayList<Text> components = new ArrayList<Text>();
-        MutableText additionalInformation = this.menuState == MenuState.WAITING_FOR_RIVAL ? Text.literal((String)(String.valueOf(Formatting.WHITE) + String.format("Waiting on %s...", this.rival.getDisplayName().getString()))) : (this.menuState == MenuState.WAITING_FOR_PLAYER ? (this.request.format().getTotalPokemonSelected() == 1 ? Text.literal((String)(String.valueOf(Formatting.WHITE) + "Waiting on you to select Lead...")) : Text.literal((String)(String.valueOf(Formatting.WHITE) + "Waiting on you to select %d pokemon...".formatted(this.request.format().getTotalPokemonSelected())))) : Text.literal((String)(String.valueOf(Formatting.WHITE) + "Waiting on both players to select leads...")));
+        MutableText additionalInformation = this.menuState == MenuState.WAITING_FOR_RIVAL ? Text.literal((String)(String.valueOf(Formatting.WHITE) + String.format("Waiting on %s...", this.getRivalDisplayName()))) : (this.menuState == MenuState.WAITING_FOR_PLAYER ? (this.request.format().getTotalPokemonSelected() == 1 ? Text.literal((String)(String.valueOf(Formatting.WHITE) + "Waiting on you to select Lead...")) : Text.literal((String)(String.valueOf(Formatting.WHITE) + "Waiting on you to select %d pokemon...".formatted(this.request.format().getTotalPokemonSelected())))) : Text.literal((String)(String.valueOf(Formatting.WHITE) + "Waiting on both players to select leads...")));
         components.add(additionalInformation);
         return new LoreComponent(components);
     }
 
     private void setupGlassFiller(LeadPokemonMenu leadPokemonMenu) {
-        int timeLeft = (int)Math.ceil((float)(this.selectionSession.creationTime + (long)LeadPokemonSelectionSession.LEAD_TIMEOUT_MILLIS - System.currentTimeMillis()) / 1000.0f);
+        int timeLeft = (int)Math.ceil((float)(this.selectionSession.getCreationTimeMillis() + (long)LeadPokemonSelectionSession.LEAD_TIMEOUT_MILLIS - System.currentTimeMillis()) / 1000.0f);
         for (int column = 1; column <= 7; ++column) {
             for (int row = 0; row < 6; ++row) {
                 int itemSlot = row * 9 + column;
@@ -148,7 +178,7 @@ implements NamedScreenHandlerFactory {
     }
 
     private void setupPokemonSelection(LeadPokemonMenu leadPokemonMenu) {
-        int timeLeft = (int)Math.ceil((float)(this.selectionSession.creationTime + (long)LeadPokemonSelectionSession.LEAD_TIMEOUT_MILLIS - System.currentTimeMillis()) / 1000.0f);
+        int timeLeft = (int)Math.ceil((float)(this.selectionSession.getCreationTimeMillis() + (long)LeadPokemonSelectionSession.LEAD_TIMEOUT_MILLIS - System.currentTimeMillis()) / 1000.0f);
         if (this.request.format().getTotalPokemonSelected() == 1) {
             if (!this.selectedSlots.isEmpty()) {
                 Pokemon selectedPokemon = this.p1Party.get(this.selectedSlots.getFirst().intValue());
@@ -165,7 +195,7 @@ implements NamedScreenHandlerFactory {
                 leadPokemonMenu.setItemSlotMulti(glassFiller, 23, 13, 31);
                 ItemStack pokeballFiller = new ItemStack((ItemConvertible)CobblemonItems.POKE_BALL);
                 pokeballFiller.set(DataComponentTypes.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
-                pokeballFiller.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s has selected their lead", this.rival.getDisplayName().getString()))));
+                pokeballFiller.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s has selected their lead", this.getRivalDisplayName()))));
                 leadPokemonMenu.setStackInSlot(22, leadPokemonMenu.getRevision(), pokeballFiller);
             }
         } else {
@@ -174,7 +204,7 @@ implements NamedScreenHandlerFactory {
             for (int rivalSelectedNumber = 0; rivalSelectedNumber < this.rivalSelectedPokemon; ++rivalSelectedNumber) {
                 ItemStack pokeballFiller = new ItemStack((ItemConvertible)CobblemonItems.POKE_BALL);
                 pokeballFiller.set(DataComponentTypes.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
-                pokeballFiller.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s has selected Pokemon #" + (rivalSelectedNumber + 1), this.rival.getDisplayName().getString()))));
+                pokeballFiller.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.RED) + String.format("%s has selected Pokemon #" + (rivalSelectedNumber + 1), this.getRivalDisplayName()))));
                 leadPokemonMenu.setStackInSlot(rivalSlotMap.get(rivalSelectedNumber + 1), leadPokemonMenu.getRevision(), pokeballFiller);
             }
             for (int selectedNumber = 0; selectedNumber < this.selectedSlots.size(); ++selectedNumber) {
@@ -364,7 +394,7 @@ implements NamedScreenHandlerFactory {
         leadPokemonMenu.setStackInSlot(49, leadPokemonMenu.getRevision(), readyButton);
         ItemStack rivalStatus = new ItemStack((ItemConvertible)(this.rivalReady ? Items.EMERALD : Items.REDSTONE));
         ArrayList<Text> rivalLore = new ArrayList<Text>();
-        rivalLore.add(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Opponent: " + String.valueOf(Formatting.AQUA) + this.rival.getGameProfile().getName())));
+        rivalLore.add(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Opponent: " + String.valueOf(Formatting.AQUA) + this.getRivalProfileName())));
         rivalLore.add(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Selected: " + String.valueOf(Formatting.AQUA) + this.rivalSelectedPokemon + "/" + this.request.format().getTotalPokemonSelected())));
         rivalLore.add(Text.literal((String)(String.valueOf(Formatting.WHITE) + "Ready: " + (this.rivalReady ? String.valueOf(Formatting.GREEN) + "YES" : String.valueOf(Formatting.RED) + "NO"))));
         rivalStatus.set(DataComponentTypes.CUSTOM_NAME, Text.literal((String)(String.valueOf(Formatting.LIGHT_PURPLE) + String.valueOf(Formatting.BOLD) + "Opponent Status")));

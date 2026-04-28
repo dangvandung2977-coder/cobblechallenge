@@ -3,7 +3,12 @@
  */
 package com.turtlehoarder.cobblemonchallenge.common.rank;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallengeCommonInterface;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankItemReward;
 import java.util.ArrayList;
@@ -17,6 +22,7 @@ import java.util.regex.Pattern;
 import net.minecraft.util.Formatting;
 
 public class CombatRankConfig {
+    private static final Gson GSON = new Gson();
     private static final Pattern HEX_CHAR_COLOR_PATTERN = Pattern.compile("(?i)&#([0-9a-f]{6})");
     private boolean enabled;
     private int defaultElo;
@@ -35,6 +41,7 @@ public class CombatRankConfig {
     private Map<CombatRank, Formatting> rankColors;
     private Map<CombatRank, List<Integer>> rankGradients;
     private Map<CombatRank, String> broadcastMessages;
+    private BotFallbackConfig botFallbackConfig;
 
     public static CombatRankConfig from(CobblemonChallengeCommonInterface implementation) {
         CombatRankConfig config = new CombatRankConfig();
@@ -59,6 +66,7 @@ public class CombatRankConfig {
         config.rankColors = CombatRankConfig.parseColorMap(implementation.getStringConfig("combatRankColors"), Map.of(CombatRank.BRONZE, Formatting.GOLD, CombatRank.SILVER, Formatting.GRAY, CombatRank.GOLD, Formatting.YELLOW, CombatRank.PLATINUM, Formatting.BLUE, CombatRank.DIAMOND, Formatting.AQUA, CombatRank.MASTER, Formatting.DARK_RED, CombatRank.LEGEND, Formatting.LIGHT_PURPLE));
         config.rankGradients = CombatRankConfig.parseGradientMap(implementation.getStringConfig("combatRankGradients"), Map.of(CombatRank.BRONZE, List.of(Integer.valueOf(0x2C2C2C), Integer.valueOf(16758861), Integer.valueOf(0xFFAA00)), CombatRank.SILVER, List.of(Integer.valueOf(6317419), Integer.valueOf(12634063), Integer.valueOf(15922681)), CombatRank.GOLD, List.of(Integer.valueOf(12089344), Integer.valueOf(16765005), Integer.valueOf(16773754)), CombatRank.PLATINUM, List.of(Integer.valueOf(2837630), Integer.valueOf(4947911), Integer.valueOf(9422079)), CombatRank.DIAMOND, List.of(Integer.valueOf(3007206), Integer.valueOf(5213183), Integer.valueOf(11923199)), CombatRank.MASTER, List.of(Integer.valueOf(0x6B0000), Integer.valueOf(0xB22222), Integer.valueOf(0xFF6A6A)), CombatRank.LEGEND, List.of(Integer.valueOf(9055202), Integer.valueOf(16731558), Integer.valueOf(16757575))));
         config.broadcastMessages = CombatRankConfig.parseStringMap(implementation.getStringConfig("combatRankBroadcastMessages"), Map.of(CombatRank.BRONZE, "%player% reached %rank% rank!", CombatRank.SILVER, "%player% reached %rank% rank!", CombatRank.GOLD, "%player% reached %rank% rank!", CombatRank.PLATINUM, "%player% reached %rank% rank!", CombatRank.DIAMOND, "%player% reached %rank% rank!", CombatRank.MASTER, "%player% reached %rank% rank!", CombatRank.LEGEND, "%player% reached %rank% rank!"), ";");
+        config.botFallbackConfig = BotFallbackConfig.from(implementation);
         return config;
     }
 
@@ -273,6 +281,101 @@ public class CombatRankConfig {
         return format.getColorValue();
     }
 
+    private static double parseDouble(String rawValue, double fallback) {
+        if (rawValue == null || rawValue.isBlank()) {
+            return fallback;
+        }
+        try {
+            return Double.parseDouble(rawValue.trim());
+        }
+        catch (NumberFormatException ignored) {
+            return fallback;
+        }
+    }
+
+    private static Map<CombatRank, Map<String, List<BotTeamPreset>>> parseBotTeams(String rawJson) {
+        EnumMap<CombatRank, Map<String, List<BotTeamPreset>>> parsed = new EnumMap<CombatRank, Map<String, List<BotTeamPreset>>>(CombatRank.class);
+        if (rawJson == null || rawJson.isBlank()) {
+            return parsed;
+        }
+        try {
+            JsonObject root = GSON.fromJson(rawJson, JsonObject.class);
+            if (root == null) {
+                return parsed;
+            }
+            for (CombatRank rank : CombatRank.values()) {
+                JsonElement rankElement = root.get(rank.name());
+                if (rankElement == null) {
+                    rankElement = root.get(rank.name().toLowerCase(Locale.ROOT));
+                }
+                if (rankElement == null || rankElement.isJsonNull()) {
+                    continue;
+                }
+                Map<String, List<BotTeamPreset>> formatTeams = new java.util.LinkedHashMap<String, List<BotTeamPreset>>();
+                if (rankElement.isJsonArray()) {
+                    List<BotTeamPreset> teams = CombatRankConfig.parseBotTeamArray(rankElement.getAsJsonArray());
+                    if (!teams.isEmpty()) {
+                        formatTeams.put("DEFAULT", teams);
+                    }
+                } else if (rankElement.isJsonObject()) {
+                    JsonObject rankObject = rankElement.getAsJsonObject();
+                    for (Map.Entry<String, JsonElement> entry : rankObject.entrySet()) {
+                        String formatName = entry.getKey() == null ? "DEFAULT" : entry.getKey().trim().toUpperCase(Locale.ROOT);
+                        if (formatName.isBlank()) {
+                            formatName = "DEFAULT";
+                        }
+                        JsonElement formatElement = entry.getValue();
+                        if (formatElement == null || !formatElement.isJsonArray()) {
+                            continue;
+                        }
+                        List<BotTeamPreset> teams = CombatRankConfig.parseBotTeamArray(formatElement.getAsJsonArray());
+                        if (!teams.isEmpty()) {
+                            formatTeams.put(formatName, teams);
+                        }
+                    }
+                }
+                if (!formatTeams.isEmpty()) {
+                    parsed.put(rank, formatTeams);
+                }
+            }
+        }
+        catch (Exception ignored) {
+            return parsed;
+        }
+        return parsed;
+    }
+
+    private static List<BotTeamPreset> parseBotTeamArray(JsonArray teamArray) {
+        ArrayList<BotTeamPreset> presets = new ArrayList<BotTeamPreset>();
+        if (teamArray == null) {
+            return presets;
+        }
+        for (JsonElement teamElement : teamArray) {
+            if (teamElement == null || !teamElement.isJsonObject()) {
+                continue;
+            }
+            JsonObject teamObject = teamElement.getAsJsonObject();
+            String name = teamObject.has("name") ? teamObject.get("name").getAsString().trim() : "Ranked Bot";
+            JsonArray pokemonArray = teamObject.has("pokemon") && teamObject.get("pokemon").isJsonArray() ? teamObject.get("pokemon").getAsJsonArray() : null;
+            ArrayList<String> pokemon = new ArrayList<String>();
+            if (pokemonArray != null) {
+                for (JsonElement pokemonElement : pokemonArray) {
+                    if (pokemonElement == null || pokemonElement.isJsonNull()) {
+                        continue;
+                    }
+                    String pokemonSpec = pokemonElement.getAsString().trim();
+                    if (!pokemonSpec.isBlank()) {
+                        pokemon.add(pokemonSpec);
+                    }
+                }
+            }
+            if (!pokemon.isEmpty()) {
+                presets.add(new BotTeamPreset(name.isBlank() ? "Ranked Bot" : name, pokemon));
+            }
+        }
+        return presets;
+    }
+
     public CombatRank resolveRank(int elo) {
         CombatRank resolvedRank = CombatRank.BRONZE;
         for (CombatRank rank : CombatRank.values()) {
@@ -365,5 +468,108 @@ public class CombatRankConfig {
     public String getBroadcastMessage(CombatRank rank) {
         return this.broadcastMessages.getOrDefault(rank, "%player% reached %rank% rank!");
     }
-}
 
+    public BotFallbackConfig getBotFallbackConfig() {
+        return this.botFallbackConfig == null ? BotFallbackConfig.disabled() : this.botFallbackConfig;
+    }
+
+    public static final class BotFallbackConfig {
+        private final boolean enabled;
+        private final int waitMinSeconds;
+        private final int waitMaxSeconds;
+        private final double eloWinMultiplier;
+        private final double eloLossMultiplier;
+        private final int dailyCountedWins;
+        private final Map<CombatRank, Integer> rankAiSkill;
+        private final Map<CombatRank, Map<String, List<BotTeamPreset>>> teams;
+
+        private BotFallbackConfig(boolean enabled, int waitMinSeconds, int waitMaxSeconds, double eloWinMultiplier, double eloLossMultiplier, int dailyCountedWins, Map<CombatRank, Integer> rankAiSkill, Map<CombatRank, Map<String, List<BotTeamPreset>>> teams) {
+            this.enabled = enabled;
+            this.waitMinSeconds = Math.max(0, waitMinSeconds);
+            this.waitMaxSeconds = Math.max(this.waitMinSeconds, waitMaxSeconds);
+            this.eloWinMultiplier = Math.max(0.0, eloWinMultiplier);
+            this.eloLossMultiplier = Math.max(0.0, eloLossMultiplier);
+            this.dailyCountedWins = Math.max(0, dailyCountedWins);
+            this.rankAiSkill = rankAiSkill == null ? new EnumMap<CombatRank, Integer>(CombatRank.class) : rankAiSkill;
+            this.teams = teams == null ? new EnumMap<CombatRank, Map<String, List<BotTeamPreset>>>(CombatRank.class) : teams;
+        }
+
+        private static BotFallbackConfig from(CobblemonChallengeCommonInterface implementation) {
+            Map<CombatRank, Integer> skills = CombatRankConfig.parseIntegerMap(implementation.getStringConfig("combatRankBotFallbackRankAiSkill"), Map.of(CombatRank.BRONZE, 1, CombatRank.SILVER, 2, CombatRank.GOLD, 3, CombatRank.PLATINUM, 4, CombatRank.DIAMOND, 5, CombatRank.MASTER, 6, CombatRank.LEGEND, 7));
+            return new BotFallbackConfig(
+                implementation.getBooleanConfig("combatRankBotFallbackEnabled"),
+                implementation.getIntConfig("combatRankBotFallbackWaitMinSeconds"),
+                implementation.getIntConfig("combatRankBotFallbackWaitMaxSeconds"),
+                CombatRankConfig.parseDouble(implementation.getStringConfig("combatRankBotFallbackEloWinMultiplier"), 0.35),
+                CombatRankConfig.parseDouble(implementation.getStringConfig("combatRankBotFallbackEloLossMultiplier"), 0.2),
+                implementation.getIntConfig("combatRankBotFallbackDailyCountedWins"),
+                skills,
+                CombatRankConfig.parseBotTeams(implementation.getStringConfig("combatRankBotFallbackTeams"))
+            );
+        }
+
+        private static BotFallbackConfig disabled() {
+            return new BotFallbackConfig(false, 60, 120, 0.35, 0.2, 3, Map.of(), Map.of());
+        }
+
+        public boolean isEnabled() {
+            return this.enabled;
+        }
+
+        public int getWaitMinSeconds() {
+            return this.waitMinSeconds;
+        }
+
+        public int getWaitMaxSeconds() {
+            return this.waitMaxSeconds;
+        }
+
+        public double getEloWinMultiplier() {
+            return this.eloWinMultiplier;
+        }
+
+        public double getEloLossMultiplier() {
+            return this.eloLossMultiplier;
+        }
+
+        public int getDailyCountedWins() {
+            return this.dailyCountedWins;
+        }
+
+        public int getAiSkill(CombatRank rank) {
+            return Math.max(1, this.rankAiSkill.getOrDefault(rank == null ? CombatRank.BRONZE : rank, 1));
+        }
+
+        public List<BotTeamPreset> getTeamPresets(CombatRank rank, ChallengeFormat format) {
+            Map<String, List<BotTeamPreset>> byFormat = this.teams.get(rank == null ? CombatRank.BRONZE : rank);
+            if (byFormat == null || byFormat.isEmpty()) {
+                return List.of();
+            }
+            String formatName = format == null ? "DEFAULT" : format.name().toUpperCase(Locale.ROOT);
+            List<BotTeamPreset> exact = byFormat.get(formatName);
+            if (exact != null && !exact.isEmpty()) {
+                return exact;
+            }
+            List<BotTeamPreset> defaults = byFormat.get("DEFAULT");
+            return defaults == null ? List.of() : defaults;
+        }
+    }
+
+    public static final class BotTeamPreset {
+        private final String name;
+        private final List<String> pokemon;
+
+        public BotTeamPreset(String name, List<String> pokemon) {
+            this.name = name == null || name.isBlank() ? "Ranked Bot" : name;
+            this.pokemon = pokemon == null ? List.of() : List.copyOf(pokemon);
+        }
+
+        public String getName() {
+            return this.name;
+        }
+
+        public List<String> getPokemon() {
+            return this.pokemon;
+        }
+    }
+}

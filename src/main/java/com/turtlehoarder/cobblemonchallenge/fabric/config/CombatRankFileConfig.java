@@ -43,6 +43,9 @@ public final class CombatRankFileConfig {
             case "combatRankEloLossBase" -> data.eloLossBase;
             case "combatRankAntiAbuseMinBattleSeconds" -> data.antiAbuse.minBattleSeconds;
             case "combatRankAntiAbuseSameOpponentCooldownSeconds" -> data.antiAbuse.sameOpponentCooldownSeconds;
+            case "combatRankBotFallbackWaitMinSeconds" -> data.botFallback.waitMinSeconds;
+            case "combatRankBotFallbackWaitMaxSeconds" -> data.botFallback.waitMaxSeconds;
+            case "combatRankBotFallbackDailyCountedWins" -> data.botFallback.dailyCountedWins;
             default -> fallback;
         };
     }
@@ -52,6 +55,7 @@ public final class CombatRankFileConfig {
         return switch (key) {
             case "combatRankEnabled" -> data.enabled;
             case "combatRankAntiAbuseEnabled" -> data.antiAbuse.enabled;
+            case "combatRankBotFallbackEnabled" -> data.botFallback.enabled;
             default -> fallback;
         };
     }
@@ -69,6 +73,10 @@ public final class CombatRankFileConfig {
             case "combatRankGradients" -> CombatRankFileConfig.toRankStringMap(data.rankGradients, ",");
             case "combatRankBroadcastMessages" -> CombatRankFileConfig.toRankStringMap(data.broadcastMessages, ";");
             case "combatRankCobbleDollarsRewardCommand" -> data.cobbleDollarsRewardCommand;
+            case "combatRankBotFallbackEloWinMultiplier" -> String.valueOf(data.botFallback.eloWinMultiplier);
+            case "combatRankBotFallbackEloLossMultiplier" -> String.valueOf(data.botFallback.eloLossMultiplier);
+            case "combatRankBotFallbackRankAiSkill" -> CombatRankFileConfig.toRankIntMap(data.botFallback.rankAiSkill);
+            case "combatRankBotFallbackTeams" -> GSON.toJson(data.botFallback.teams);
             default -> fallback;
         };
     }
@@ -190,8 +198,42 @@ public final class CombatRankFileConfig {
         data.antiAbuse.enabled = true;
         data.antiAbuse.minBattleSeconds = 45;
         data.antiAbuse.sameOpponentCooldownSeconds = 300;
+        data.botFallback = CombatRankFileConfig.defaultBotFallback();
         data.cobbleDollarsRewardCommand = "cobbledollars add %player% %amount%";
         return data;
+    }
+
+    private static BotFallback defaultBotFallback() {
+        BotFallback botFallback = new BotFallback();
+        botFallback.enabled = true;
+        botFallback.waitMinSeconds = 60;
+        botFallback.waitMaxSeconds = 120;
+        botFallback.eloWinMultiplier = 0.35;
+        botFallback.eloLossMultiplier = 0.2;
+        botFallback.dailyCountedWins = 3;
+        botFallback.rankAiSkill = new LinkedHashMap<String, Integer>();
+        botFallback.rankAiSkill.put("BRONZE", 1);
+        botFallback.rankAiSkill.put("SILVER", 2);
+        botFallback.rankAiSkill.put("GOLD", 3);
+        botFallback.rankAiSkill.put("PLATINUM", 4);
+        botFallback.rankAiSkill.put("DIAMOND", 5);
+        botFallback.rankAiSkill.put("MASTER", 6);
+        botFallback.rankAiSkill.put("LEGEND", 7);
+        botFallback.teams = new LinkedHashMap<String, Map<String, List<BotTeamPreset>>>();
+        botFallback.teams.put("BRONZE", CombatRankFileConfig.defaultTeams("Bronze Circuit", List.of("weedle level=50", "caterpie level=50", "wurmple level=50", "kakuna level=50", "metapod level=50", "silcoon level=50")));
+        botFallback.teams.put("SILVER", CombatRankFileConfig.defaultTeams("Silver Circuit", List.of("beedrill level=50", "butterfree level=50", "dustox level=50", "kakuna level=50", "metapod level=50", "silcoon level=50")));
+        botFallback.teams.put("GOLD", CombatRankFileConfig.defaultTeams("Gold Circuit", List.of("spiritomb level=50", "porygonz level=50", "togekiss level=50", "lucario level=50", "milotic level=50", "garchomp level=50")));
+        botFallback.teams.put("PLATINUM", CombatRankFileConfig.defaultTeams("Platinum Circuit", List.of("spiritomb level=50", "porygonz level=50", "togekiss level=50", "lucario level=50", "milotic level=50", "garchomp level=50")));
+        botFallback.teams.put("DIAMOND", CombatRankFileConfig.defaultTeams("Diamond Circuit", List.of("spiritomb level=50", "porygonz level=50", "togekiss level=50", "lucario level=50", "milotic level=50", "garchomp level=50")));
+        botFallback.teams.put("MASTER", CombatRankFileConfig.defaultTeams("Master Circuit", List.of("spiritomb level=50", "porygonz level=50", "togekiss level=50", "lucario level=50", "milotic level=50", "garchomp level=50")));
+        botFallback.teams.put("LEGEND", CombatRankFileConfig.defaultTeams("Legend Circuit", List.of("spiritomb level=50", "porygonz level=50", "togekiss level=50", "lucario level=50", "milotic level=50", "garchomp level=50")));
+        return botFallback;
+    }
+
+    private static Map<String, List<BotTeamPreset>> defaultTeams(String name, List<String> pokemon) {
+        LinkedHashMap<String, List<BotTeamPreset>> byFormat = new LinkedHashMap<String, List<BotTeamPreset>>();
+        byFormat.put("DEFAULT", List.of(new BotTeamPreset(name, pokemon)));
+        return byFormat;
     }
 
     private static void sanitize(ConfigData data) {
@@ -222,6 +264,15 @@ public final class CombatRankFileConfig {
         if (data.antiAbuse == null) {
             data.antiAbuse = new AntiAbuse();
         }
+        if (data.botFallback == null) {
+            data.botFallback = CombatRankFileConfig.defaultBotFallback();
+        }
+        if (data.botFallback.rankAiSkill == null) {
+            data.botFallback.rankAiSkill = new LinkedHashMap<String, Integer>();
+        }
+        if (data.botFallback.teams == null) {
+            data.botFallback.teams = new LinkedHashMap<String, Map<String, List<BotTeamPreset>>>();
+        }
         if (data.cobbleDollarsRewardCommand == null || data.cobbleDollarsRewardCommand.isBlank()) {
             data.cobbleDollarsRewardCommand = "cobbledollars add %player% %amount%";
         }
@@ -239,8 +290,15 @@ public final class CombatRankFileConfig {
             data.rankGradients.putIfAbsent(rank, defaults.rankGradients.get(rank));
             data.broadcastMessages.putIfAbsent(rank, defaults.broadcastMessages.get(rank));
             data.rewardItems.put(rank, CombatRankFileConfig.normalizeRewardItems(data.rewardItems.get(rank)));
+            data.botFallback.rankAiSkill.putIfAbsent(rank, defaults.botFallback.rankAiSkill.get(rank));
+            data.botFallback.teams.putIfAbsent(rank, defaults.botFallback.teams.get(rank));
         }
         data.eloThresholds.put("BRONZE", defaults.eloThresholds.get("BRONZE"));
+        data.botFallback.waitMinSeconds = Math.max(0, data.botFallback.waitMinSeconds);
+        data.botFallback.waitMaxSeconds = Math.max(data.botFallback.waitMinSeconds, data.botFallback.waitMaxSeconds);
+        data.botFallback.eloWinMultiplier = Math.max(0.0, data.botFallback.eloWinMultiplier);
+        data.botFallback.eloLossMultiplier = Math.max(0.0, data.botFallback.eloLossMultiplier);
+        data.botFallback.dailyCountedWins = Math.max(0, data.botFallback.dailyCountedWins);
     }
 
     private static List<String> normalizeRewardItems(List<String> rawItems) {
@@ -308,6 +366,7 @@ public final class CombatRankFileConfig {
         private Map<String, String> rankGradients;
         private Map<String, String> broadcastMessages;
         private AntiAbuse antiAbuse;
+        private BotFallback botFallback;
         private String cobbleDollarsRewardCommand;
 
         private ConfigData() {
@@ -320,6 +379,30 @@ public final class CombatRankFileConfig {
         private int sameOpponentCooldownSeconds;
 
         private AntiAbuse() {
+        }
+    }
+
+    private static final class BotFallback {
+        private boolean enabled;
+        private int waitMinSeconds;
+        private int waitMaxSeconds;
+        private double eloWinMultiplier;
+        private double eloLossMultiplier;
+        private int dailyCountedWins;
+        private Map<String, Integer> rankAiSkill;
+        private Map<String, Map<String, List<BotTeamPreset>>> teams;
+
+        private BotFallback() {
+        }
+    }
+
+    private static final class BotTeamPreset {
+        private String name;
+        private List<String> pokemon;
+
+        private BotTeamPreset(String name, List<String> pokemon) {
+            this.name = name;
+            this.pokemon = new ArrayList<String>(pokemon);
         }
     }
 }

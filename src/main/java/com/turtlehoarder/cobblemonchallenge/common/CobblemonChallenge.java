@@ -5,6 +5,7 @@ package com.turtlehoarder.cobblemonchallenge.common;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallengeCommonInterface;
+import com.turtlehoarder.cobblemonchallenge.common.command.BotTeamReloadCommand;
 import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.command.CombatRankCommand;
 import com.turtlehoarder.cobblemonchallenge.common.command.MatchmakeCommand;
@@ -66,6 +67,7 @@ public class CobblemonChallenge {
             ChallengeCommand.register((CommandDispatcher<ServerCommandSource>)commandDispatcher);
             CombatRankCommand.register((CommandDispatcher<ServerCommandSource>)commandDispatcher);
             MatchmakeCommand.register((CommandDispatcher<ServerCommandSource>)commandDispatcher);
+            BotTeamReloadCommand.register((CommandDispatcher<ServerCommandSource>)commandDispatcher);
         });
     }
 
@@ -73,4 +75,3 @@ public class CobblemonChallenge {
         return implementation;
     }
 }
-

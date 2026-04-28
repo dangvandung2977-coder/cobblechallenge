@@ -5,6 +5,7 @@ package com.turtlehoarder.cobblemonchallenge.common.rank;
 
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallengeCommonInterface;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
 import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.economy.CobbleDollarsEconomyService;
 import com.turtlehoarder.cobblemonchallenge.common.economy.EconomyService;
@@ -18,6 +19,8 @@ import com.turtlehoarder.cobblemonchallenge.common.rank.RankedBattleOutcome;
 import com.turtlehoarder.cobblemonchallenge.common.rank.RankedBattleResult;
 import com.turtlehoarder.cobblemonchallenge.common.rank.SeasonStats;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -89,6 +92,24 @@ public class CombatRankManager {
         return this.config;
     }
 
+    public CombatRank getRankForQueue(ServerPlayerEntity player, ChallengeFormat format) {
+        if (player == null || this.config == null) {
+            return CombatRank.BRONZE;
+        }
+        CombatRankPlayerData playerData = this.storage.getOrCreate(player.getUuid(), this.config);
+        playerData.initializeModes(this.config.getDefaultElo(), this.config.resolveRank(this.config.getDefaultElo()));
+        return this.config.resolveRank(playerData.getModeElo(this.isDuoFormat(format)));
+    }
+
+    public int getEloForQueue(ServerPlayerEntity player, ChallengeFormat format) {
+        if (player == null || this.config == null) {
+            return 0;
+        }
+        CombatRankPlayerData playerData = this.storage.getOrCreate(player.getUuid(), this.config);
+        playerData.initializeModes(this.config.getDefaultElo(), this.config.resolveRank(this.config.getDefaultElo()));
+        return playerData.getModeElo(this.isDuoFormat(format));
+    }
+
     public CombatRankPlayerData getPlayerData(UUID playerId) {
         if (this.config == null) {
             return null;
@@ -152,6 +173,13 @@ public class CombatRankManager {
         this.battleContexts.put(battleId, new RankedBattleContext(battleId, request.challengerPlayer().getUuid(), request.challengedPlayer().getUuid(), request.queueType(), request.format().name(), System.currentTimeMillis()));
     }
 
+    public void registerBotBattleContext(UUID battleId, UUID playerId, BattleQueueType queueType, String formatName, CombatRank botRank, int botElo, String botName, double winMultiplier, double lossMultiplier) {
+        if (battleId == null || playerId == null || queueType == null || formatName == null) {
+            return;
+        }
+        this.battleContexts.put(battleId, new RankedBattleContext(battleId, playerId, null, queueType, formatName, System.currentTimeMillis(), RankedOpponentType.BOT, botName == null ? "Ranked Bot" : botName, botRank == null ? CombatRank.BRONZE : botRank, Math.max(0, botElo), Math.max(0.0, winMultiplier), Math.max(0.0, lossMultiplier)));
+    }
+
     public RankedBattleContext removeBattleContext(UUID battleId) {
         return this.battleContexts.remove(battleId);
     }
@@ -168,6 +196,56 @@ public class CombatRankManager {
             return null;
         }
         return this.applyRankedResultInternal(winner, loser, context, true);
+    }
+
+    public RankedBattleResult applyRankedBotResult(ServerPlayerEntity player, boolean won, RankedBattleContext context) {
+        if (player == null || context == null || this.config == null || !context.isRanked() || !context.isBotBattle()) {
+            return null;
+        }
+        boolean duoLadder = this.isDuoLadder(context);
+        String ladderName = duoLadder ? "Duo Bot" : "Solo Bot";
+        CombatRankPlayerData playerData = this.storage.getOrCreate(player.getUuid(), this.config);
+        playerData.initializeModes(this.config.getDefaultElo(), this.config.resolveRank(this.config.getDefaultElo()));
+        CombatRank oldOverallRank = this.config.resolveRank(playerData.getElo());
+        int oldElo = playerData.getModeElo(duoLadder);
+        CombatRank oldRank = this.config.resolveRank(oldElo);
+        String antiAbuseReason = this.validateRankedBotBattle(context, playerData, duoLadder, won);
+        if (antiAbuseReason != null) {
+            return new RankedBattleResult(ladderName, 0, oldElo, oldElo, oldRank, oldRank, 0L, 0, false, antiAbuseReason);
+        }
+        int opponentElo = context.botElo() > 0 ? context.botElo() : oldElo;
+        int rawDelta = this.calculateEloDelta(oldElo, opponentElo, won);
+        double multiplier = won ? context.botWinMultiplier() : context.botLossMultiplier();
+        int delta = (int)Math.round((double)rawDelta * multiplier);
+        if (won && delta < 1) {
+            delta = 1;
+        }
+        if (!won && delta > -1) {
+            delta = -1;
+        }
+        playerData.setModeElo(duoLadder, oldElo + delta);
+        if (won) {
+            playerData.incrementModeWins(duoLadder);
+            playerData.incrementBotDailyWins(this.getBotDailyWinKey(duoLadder));
+            playerData.getSeasonStats(this.config.getSeasonId()).onWin(delta);
+        } else {
+            playerData.incrementModeLosses(duoLadder);
+            playerData.getSeasonStats(this.config.getSeasonId()).onLoss(delta);
+        }
+        int newElo = playerData.getModeElo(duoLadder);
+        CombatRank newRank = this.config.resolveRank(newElo);
+        playerData.setModeCurrentRank(duoLadder, newRank);
+        if (playerData.getModeHighestRank(duoLadder).ordinal() < newRank.ordinal()) {
+            playerData.setModeHighestRank(duoLadder, newRank);
+        }
+        CombatRank newOverallRank = this.config.resolveRank(playerData.getElo());
+        RewardGrantResult reward = won ? this.grantRankRewards(player, playerData, oldOverallRank, newOverallRank) : new RewardGrantResult(0L, 0, true);
+        if (newOverallRank.ordinal() > oldOverallRank.ordinal()) {
+            this.broadcastRankUp(player, newOverallRank);
+        }
+        this.applyChatPrefix(player, playerData.getCurrentRankEnum());
+        this.save();
+        return new RankedBattleResult(ladderName, delta, oldElo, newElo, oldRank, newRank, reward.money(), reward.items(), true, "");
     }
 
     public CombatRankPlayerData setElo(ServerPlayerEntity player, int eloValue) {
@@ -423,6 +501,10 @@ public class CombatRankManager {
         return context.formatName().startsWith("STANDARD_DOUBLES");
     }
 
+    private boolean isDuoFormat(ChallengeFormat format) {
+        return format != null && format.name().startsWith("STANDARD_DOUBLES");
+    }
+
     private int calculateEloDelta(int playerElo, int opponentElo, boolean isWinner) {
         double expected = 1.0 / (1.0 + Math.pow(10.0, (double)(opponentElo - playerElo) / 400.0));
         double actual = isWinner ? 1.0 : 0.0;
@@ -460,6 +542,43 @@ public class CombatRankManager {
         }
         this.lastRankedPairBattle.put(pairKey, now);
         return null;
+    }
+
+    private String validateRankedBotBattle(RankedBattleContext context, CombatRankPlayerData playerData, boolean duoLadder, boolean won) {
+        if (!context.isRanked()) {
+            return "Battle is not ranked.";
+        }
+        if (!this.config.isEnabled()) {
+            return "Combat Rank is disabled by config.";
+        }
+        if (this.config.isAntiAbuseEnabled()) {
+            long now = System.currentTimeMillis();
+            long battleDurationSeconds = Math.max(0L, (now - context.startedAtMillis()) / 1000L);
+            if (battleDurationSeconds < (long)this.config.getMinRankedBattleSeconds()) {
+                return "Ranked ELO ignored by anti-abuse (battle too short).";
+            }
+        }
+        if (won) {
+            CombatRankConfig.BotFallbackConfig botConfig = this.config.getBotFallbackConfig();
+            int dailyCap = botConfig.getDailyCountedWins();
+            if (dailyCap > 0) {
+                String dayPrefix = this.getBotDailyWinDayPrefix();
+                playerData.pruneBotDailyWins(dayPrefix);
+                int countedWins = playerData.getBotDailyWins(this.getBotDailyWinKey(duoLadder));
+                if (countedWins >= dailyCap) {
+                    return "Ranked ELO ignored by bot daily win cap.";
+                }
+            }
+        }
+        return null;
+    }
+
+    private String getBotDailyWinDayPrefix() {
+        return LocalDate.now(ZoneId.systemDefault()).toString() + "|";
+    }
+
+    private String getBotDailyWinKey(boolean duoLadder) {
+        return this.getBotDailyWinDayPrefix() + (duoLadder ? "duo" : "solo");
     }
 
     private String getPairKey(UUID playerA, UUID playerB) {
@@ -703,4 +822,3 @@ public class CombatRankManager {
 
     }
 }
-
