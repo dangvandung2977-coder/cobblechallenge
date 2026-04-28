@@ -99,7 +99,7 @@ public class ArenaMatchManager {
             return false;
         }
         if (!this.config.isEnabled() || !this.config.isConfigured()) {
-            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Arena is not configured. Starting ranked bot battle at current location.")), false);
+            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Arena is not configured. Starting " + this.getBotBattleLabel(request) + " at current location.")), false);
             RankedBotMatchManager.INSTANCE.beginLeadSelection(request);
             return true;
         }
@@ -187,7 +187,7 @@ public class ArenaMatchManager {
                 if (!playerTeleported || !botPlaced) {
                     int nextAttempt = pendingArenaMatch.teleportAttempts() + 1;
                     if (nextAttempt >= 3) {
-                        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Failed to prepare arena for ranked bot battle. Match cancelled.")), false);
+                        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Failed to prepare arena for " + this.getBotBattleLabel(request) + ". Match cancelled.")), false);
                         RankedBotMatchManager.INSTANCE.discardBot(request);
                         expiredMatches.add(entry.getKey());
                         continue;
@@ -198,7 +198,7 @@ public class ArenaMatchManager {
                 }
                 this.lockedPlayers.put(player.getUuid(), new LockedPlayerState(positionOne, pendingArenaMatch.returnState()));
                 this.applyCameraCommand(player, this.config.getThirdPersonOnCommand());
-                player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GREEN) + "Arena ready. Starting ranked bot battle...")), false);
+                player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GREEN) + "Arena ready. Starting " + this.getBotBattleLabel(request) + "...")), false);
                 RankedBotMatchManager.INSTANCE.beginLeadSelection(request);
                 expiredMatches.add(entry.getKey());
             }
@@ -645,6 +645,10 @@ public class ArenaMatchManager {
         if (secondsRemaining == Math.max(1, this.config.getCountdownSeconds()) || secondsRemaining <= 3) {
             player.sendMessage((Text)Text.literal((String)message));
         }
+    }
+
+    private String getBotBattleLabel(RankedBotMatchManager.BotChallengeRequest request) {
+        return request != null && request.queueType() != null && request.queueType().isRanked() ? "ranked bot battle" : "bot battle";
     }
 
     private String toUuidSelector(UUID uuid) {
