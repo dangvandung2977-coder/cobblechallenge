@@ -101,7 +101,7 @@ Vao tran voi AI ngay lap tuc de test:
 ```
 
 Namespace chuan moi la `/cobblerank`. Cac lenh cu `/combatrank` va `/rankbot` van duoc giu nhu alias de khong pha server cu. `/matchmake` van giu rieng cho queue/menu.
-Bot fallback tu dong chi chay khi queue `Ranked`; `Unranked` la PvP-only.
+Bot fallback tu dong co the chay cho ca queue `Ranked` va `Unranked` neu khong tim thay nguoi that sau thoi gian fallback. `Ranked` co ELO giam theo config, con `Unranked` khong cong/tru ELO.
 
 ## 4. Config team pool
 

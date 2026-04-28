@@ -39,7 +39,7 @@ Admins can add, edit, or remove team JSON files while the server is running, the
 
 `/cobblerank` is the main command namespace for rank, rewards, admin rank tools, and bot team tools. Legacy `/combatrank` and `/rankbot` commands remain as aliases, while `/matchmake` stays separate for queue/menu actions.
 
-`/cobblerank bot test <rank> <format>` starts a ranked bot trainer immediately for admins, bypassing matchmaking wait time. Normal bot fallback still only runs for Ranked queues; Unranked queues are PvP only.
+`/cobblerank bot test <rank> <format>` starts a ranked bot trainer immediately for admins, bypassing matchmaking wait time. Normal matchmaking still prioritizes PvP first; if no opponent is found, bot fallback can run for both Ranked and Unranked queues. Ranked bot battles use reduced ELO rules, while Unranked bot battles never change ELO.
 
 Each team file uses one team object. Put singles formats like `STANDARD_6V6` under `singles/<rank>/`, and doubles formats like `STANDARD_DOUBLES_6V6` under `doubles/<rank>/`. Files placed in the wrong group are skipped with a warning. Important fields:
 

@@ -112,7 +112,7 @@ public class RankedBotMatchManager {
     }
 
     public boolean tryStartBotFallback(ServerPlayerEntity player, MatchmakingManager.QueueKey queue, long nowMillis) {
-        if (player == null || queue == null || !queue.queueType().isRanked()) {
+        if (player == null || queue == null || queue.queueType() == null) {
             return false;
         }
         CombatRankConfig rankConfig = CombatRankManager.INSTANCE.getConfig();
@@ -168,10 +168,13 @@ public class RankedBotMatchManager {
         boolean scheduled = ArenaMatchManager.INSTANCE.scheduleBotMatch(request);
         if (!scheduled) {
             this.discardBot(request);
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Unable to start ranked bot match right now.")), false);
+            String matchLabel = queue.queueType().isRanked() ? "ranked bot match" : "bot match";
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Unable to start " + matchLabel + " right now.")), false);
             return false;
         }
-        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "No same-rank opponent found. Preparing ranked bot trainer: " + String.valueOf(Formatting.AQUA) + request.botName())), false);
+        String searchLabel = queue.queueType().isRanked() ? "same-rank opponent" : "opponent";
+        String trainerLabel = queue.queueType().isRanked() ? "ranked bot trainer" : "unranked bot trainer";
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "No " + searchLabel + " found. Preparing " + trainerLabel + ": " + String.valueOf(Formatting.AQUA) + request.botName())), false);
         return true;
     }
 

@@ -123,7 +123,7 @@ public class MatchmakingManager {
             }
             int waitingOpponents = this.getWaitingOpponents(queueKey);
             Long botReadyAt = this.botEligibleAt.get(playerId);
-            if (queueKey.queueType().isRanked() && botReadyAt != null && nowMillis >= botReadyAt && waitingOpponents == 0 && RankedBotMatchManager.INSTANCE.tryStartBotFallback(player, queueKey, nowMillis)) {
+            if (botReadyAt != null && nowMillis >= botReadyAt && waitingOpponents == 0 && RankedBotMatchManager.INSTANCE.tryStartBotFallback(player, queueKey, nowMillis)) {
                 continue;
             }
             String modeLabel = this.getModeLabel(queueKey.format());
@@ -140,7 +140,7 @@ public class MatchmakingManager {
     }
 
     private void trackBotEligibility(UUID playerId, BattleQueueType queueType) {
-        if (playerId == null || queueType == null || !queueType.isRanked()) {
+        if (playerId == null || queueType == null) {
             this.botEligibleAt.remove(playerId);
             return;
         }

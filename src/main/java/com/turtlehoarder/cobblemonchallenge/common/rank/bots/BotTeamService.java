@@ -3,6 +3,7 @@ package com.turtlehoarder.cobblemonchallenge.common.rank.bots;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -98,7 +99,7 @@ public class BotTeamService {
             if (requestedGroup != null && team.getBattleGroup() != requestedGroup) {
                 continue;
             }
-            if (format != null && !format.equals(normalize(team.getFormat()))) {
+            if (format != null && !isFormatCompatible(format, normalize(team.getFormat()))) {
                 continue;
             }
             if (context.competitiveOnly() && !team.isCompetitive()) {
@@ -189,6 +190,33 @@ public class BotTeamService {
             return null;
         }
         return normalizedFormat.contains("_DOUBLES_") ? BotTeam.BattleGroup.DOUBLES : BotTeam.BattleGroup.SINGLES;
+    }
+
+    private static boolean isFormatCompatible(String requestedFormat, String teamFormat) {
+        if (requestedFormat == null) {
+            return true;
+        }
+        if (requestedFormat.equals(teamFormat)) {
+            return true;
+        }
+        if (teamFormat == null || groupForFormat(requestedFormat) != groupForFormat(teamFormat)) {
+            return false;
+        }
+        ChallengeFormat requested = parseFormat(requestedFormat);
+        ChallengeFormat team = parseFormat(teamFormat);
+        return requested != null && team != null && team.getTotalPokemonSelected() >= requested.getTotalPokemonSelected();
+    }
+
+    private static ChallengeFormat parseFormat(String value) {
+        if (value == null) {
+            return null;
+        }
+        for (ChallengeFormat format : ChallengeFormat.values()) {
+            if (format.name().equalsIgnoreCase(value)) {
+                return format;
+            }
+        }
+        return null;
     }
 
     private static boolean difficultyAllows(String requested, String minRequired) {

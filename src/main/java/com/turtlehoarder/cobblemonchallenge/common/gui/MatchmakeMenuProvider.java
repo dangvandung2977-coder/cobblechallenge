@@ -386,7 +386,7 @@ implements NamedScreenHandlerFactory {
         player.sendMessage((Text)message, false);
         player.sendMessage((Text)message);
         if (!queueType.isRanked()) {
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Unranked queues are PvP only. Ranked bot fallback only runs in Ranked queues.")), false);
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "If no player is found, an unranked bot trainer can start after the fallback wait. No ELO is counted.")), false);
         } else {
             player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "If no same-rank player is found, a ranked bot trainer can start after the fallback wait.")), false);
         }
