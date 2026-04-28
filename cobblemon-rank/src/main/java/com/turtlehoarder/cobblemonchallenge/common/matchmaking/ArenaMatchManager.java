@@ -44,6 +44,7 @@ public class ArenaMatchManager {
     private static final Path CONFIG_PATH = Path.of("config", "cobblemonchallenge", "arena.json");
     private static final Path LEGACY_CONFIG_PATH = Path.of("config", "cobblemonchallenge-arena.json");
     private final Map<String, PendingArenaMatch> pendingMatches = new ConcurrentHashMap<String, PendingArenaMatch>();
+    private final Map<String, PendingBotArenaMatch> pendingBotMatches = new ConcurrentHashMap<String, PendingBotArenaMatch>();
     private final Map<UUID, ActiveArenaMatch> activeBattles = new ConcurrentHashMap<UUID, ActiveArenaMatch>();
     private final Map<UUID, LockedPlayerState> lockedPlayers = new ConcurrentHashMap<UUID, LockedPlayerState>();
     private final Map<UUID, PendingReturnTeleport> pendingReturns = new ConcurrentHashMap<UUID, PendingReturnTeleport>();
@@ -64,6 +65,7 @@ public class ArenaMatchManager {
 
     public void onServerStopping() {
         this.pendingMatches.clear();
+        this.pendingBotMatches.clear();
         this.activeBattles.clear();
         this.lockedPlayers.clear();
         this.pendingReturns.clear();
@@ -89,6 +91,24 @@ public class ArenaMatchManager {
         this.applyTransitionEffects(request.challengedPlayer(), preTeleportEffectTicks);
         this.sendCountdownMessage(request.challengerPlayer(), pendingArenaMatch.remainingSeconds());
         this.sendCountdownMessage(request.challengedPlayer(), pendingArenaMatch.remainingSeconds());
+        return true;
+    }
+
+    public synchronized boolean scheduleBotMatch(RankedBotMatchManager.BotChallengeRequest request) {
+        if (request == null || this.server == null) {
+            return false;
+        }
+        if (!this.config.isEnabled() || !this.config.isConfigured()) {
+            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Arena is not configured. Starting ranked bot battle at current location.")), false);
+            RankedBotMatchManager.INSTANCE.beginLeadSelection(request);
+            return true;
+        }
+        PlayerReturnState returnState = this.captureReturnState(request.player());
+        PendingBotArenaMatch pendingArenaMatch = new PendingBotArenaMatch(request, Math.max(1, this.config.getCountdownSeconds()), returnState, 0);
+        this.pendingBotMatches.put(request.id(), pendingArenaMatch);
+        int preTeleportEffectTicks = Math.max(40, pendingArenaMatch.remainingSeconds() * 20 + 20);
+        this.applyTransitionEffects(request.player(), preTeleportEffectTicks);
+        this.sendCountdownMessage(request.player(), pendingArenaMatch.remainingSeconds());
         return true;
     }
 
@@ -143,6 +163,47 @@ public class ArenaMatchManager {
             }
             expiredMatches.forEach(this.pendingMatches::remove);
         }
+        if (!this.pendingBotMatches.isEmpty()) {
+            ArrayList<String> expiredMatches = new ArrayList<String>();
+            for (Map.Entry<String, PendingBotArenaMatch> entry : this.pendingBotMatches.entrySet()) {
+                PendingBotArenaMatch pendingArenaMatch = entry.getValue();
+                RankedBotMatchManager.BotChallengeRequest request = pendingArenaMatch.request();
+                ServerPlayerEntity player = request == null || request.player().getServer() == null ? null : request.player().getServer().getPlayerManager().getPlayer(request.player().getUuid());
+                if (player == null) {
+                    RankedBotMatchManager.INSTANCE.discardBot(request);
+                    expiredMatches.add(entry.getKey());
+                    continue;
+                }
+                int newRemaining = pendingArenaMatch.remainingSeconds() - 1;
+                if (newRemaining > 0) {
+                    this.pendingBotMatches.put(entry.getKey(), pendingArenaMatch.withRemainingSeconds(newRemaining));
+                    this.sendCountdownMessage(player, newRemaining);
+                    continue;
+                }
+                ArenaMatchConfig.ArenaPosition positionOne = this.config.getPositionOne();
+                ArenaMatchConfig.ArenaPosition positionTwo = this.config.getPositionTwo();
+                boolean playerTeleported = this.teleportPlayer(player, positionOne);
+                boolean botPlaced = RankedBotMatchManager.INSTANCE.placeBotAt(request, positionTwo);
+                if (!playerTeleported || !botPlaced) {
+                    int nextAttempt = pendingArenaMatch.teleportAttempts() + 1;
+                    if (nextAttempt >= 3) {
+                        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Failed to prepare arena for ranked bot battle. Match cancelled.")), false);
+                        RankedBotMatchManager.INSTANCE.discardBot(request);
+                        expiredMatches.add(entry.getKey());
+                        continue;
+                    }
+                    this.pendingBotMatches.put(entry.getKey(), pendingArenaMatch.withRemainingSeconds(1).withTeleportAttempts(nextAttempt));
+                    player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "Bot arena retry " + nextAttempt + "/3...")), true);
+                    continue;
+                }
+                this.lockedPlayers.put(player.getUuid(), new LockedPlayerState(positionOne, pendingArenaMatch.returnState()));
+                this.applyCameraCommand(player, this.config.getThirdPersonOnCommand());
+                player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GREEN) + "Arena ready. Starting ranked bot battle...")), false);
+                RankedBotMatchManager.INSTANCE.beginLeadSelection(request);
+                expiredMatches.add(entry.getKey());
+            }
+            expiredMatches.forEach(this.pendingBotMatches::remove);
+        }
         this.cleanupStaleActiveBattles(minecraftServer);
         this.processPendingReturns(minecraftServer);
     }
@@ -175,6 +236,13 @@ public class ArenaMatchManager {
         this.activeBattles.put(battleId, new ActiveArenaMatch(request.challengerPlayer().getUuid(), request.challengedPlayer().getUuid(), System.currentTimeMillis()));
     }
 
+    public void onBotBattleStarted(UUID battleId, RankedBotMatchManager.BotChallengeRequest request) {
+        if (battleId == null || request == null || request.player() == null) {
+            return;
+        }
+        this.activeBattles.put(battleId, new ActiveArenaMatch(request.player().getUuid(), null, System.currentTimeMillis()));
+    }
+
     public void onBattleFinished(UUID battleId) {
         if (battleId == null) {
             return;
@@ -185,6 +253,7 @@ public class ArenaMatchManager {
         }
         this.scheduleReturn(activeArenaMatch.challengerId());
         this.scheduleReturn(activeArenaMatch.challengedId());
+        RankedBotMatchManager.INSTANCE.onBattleFinished(battleId);
     }
 
     public void onPlayerQuit(ServerPlayerEntity player) {
@@ -195,6 +264,14 @@ public class ArenaMatchManager {
         this.pendingMatches.entrySet().removeIf(entry -> {
             ChallengeCommand.ChallengeRequest request = ((PendingArenaMatch)entry.getValue()).request();
             return request.challengerPlayer().getUuid().equals(playerId) || request.challengedPlayer().getUuid().equals(playerId);
+        });
+        this.pendingBotMatches.entrySet().removeIf(entry -> {
+            RankedBotMatchManager.BotChallengeRequest request = ((PendingBotArenaMatch)entry.getValue()).request();
+            if (request != null && request.player().getUuid().equals(playerId)) {
+                RankedBotMatchManager.INSTANCE.discardBot(request);
+                return true;
+            }
+            return false;
         });
         this.lockedPlayers.remove(playerId);
         this.pendingReturns.remove(playerId);
@@ -207,6 +284,15 @@ public class ArenaMatchManager {
         this.pendingMatches.remove(request.id());
         this.returnLockedPlayer(request.challengerPlayer(), reasonMessage);
         this.returnLockedPlayer(request.challengedPlayer(), reasonMessage);
+    }
+
+    public void cancelBotSelectionAndReturn(RankedBotMatchManager.BotChallengeRequest request, String reasonMessage) {
+        if (request == null) {
+            return;
+        }
+        this.pendingBotMatches.remove(request.id());
+        RankedBotMatchManager.INSTANCE.discardBot(request);
+        this.returnLockedPlayer(request.player(), reasonMessage);
     }
 
     public synchronized boolean setArenaPositionFromPlayer(ServerPlayerEntity player, int slot) {
@@ -375,7 +461,7 @@ public class ArenaMatchManager {
             boolean challengedInBattle;
             ActiveArenaMatch activeArenaMatch = entry.getValue();
             ServerPlayerEntity challenger = minecraftServer.getPlayerManager().getPlayer(activeArenaMatch.challengerId());
-            ServerPlayerEntity challenged = minecraftServer.getPlayerManager().getPlayer(activeArenaMatch.challengedId());
+            ServerPlayerEntity challenged = activeArenaMatch.challengedId() == null ? null : minecraftServer.getPlayerManager().getPlayer(activeArenaMatch.challengedId());
             boolean challengerInBattle = challenger != null && ChallengeUtil.isPlayerInAnyBattle(challenger);
             boolean bl = challengedInBattle = challenged != null && ChallengeUtil.isPlayerInAnyBattle(challenged);
             if (challengerInBattle || challengedInBattle) {
@@ -635,6 +721,16 @@ public class ArenaMatchManager {
 
         private PendingArenaMatch withTeleportAttempts(int newTeleportAttempts) {
             return new PendingArenaMatch(this.request, this.remainingSeconds, this.challengerReturnState, this.challengedReturnState, newTeleportAttempts);
+        }
+    }
+
+    private record PendingBotArenaMatch(RankedBotMatchManager.BotChallengeRequest request, int remainingSeconds, PlayerReturnState returnState, int teleportAttempts) {
+        private PendingBotArenaMatch withRemainingSeconds(int newRemainingSeconds) {
+            return new PendingBotArenaMatch(this.request, newRemainingSeconds, this.returnState, this.teleportAttempts);
+        }
+
+        private PendingBotArenaMatch withTeleportAttempts(int newTeleportAttempts) {
+            return new PendingBotArenaMatch(this.request, this.remainingSeconds, this.returnState, newTeleportAttempts);
         }
     }
 

@@ -7,6 +7,9 @@ import com.cobblemon.mod.common.Cobblemon;
 import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
 import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.rank.BattleQueueType;
+import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
+import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankConfig;
+import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankManager;
 import com.turtlehoarder.cobblemonchallenge.common.util.ChallengeUtil;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -26,6 +29,7 @@ public class MatchmakingManager {
     private final Map<QueueKey, Deque<UUID>> queuedPlayers = new HashMap<QueueKey, Deque<UUID>>();
     private final Map<UUID, QueueKey> playerQueueStates = new HashMap<UUID, QueueKey>();
     private final Map<UUID, Long> queueJoinedAt = new HashMap<UUID, Long>();
+    private final Map<UUID, Long> botEligibleAt = new HashMap<UUID, Long>();
 
     private MatchmakingManager() {
     }
@@ -53,12 +57,14 @@ public class MatchmakingManager {
         this.queuedPlayers.computeIfAbsent(desiredQueue, ignored -> new ArrayDeque()).addLast(player.getUuid());
         this.playerQueueStates.put(player.getUuid(), desiredQueue);
         this.queueJoinedAt.put(player.getUuid(), System.currentTimeMillis());
+        this.trackBotEligibility(player.getUuid(), queueType);
         return QueueJoinResult.queued(desiredQueue);
     }
 
     public synchronized boolean removeFromQueue(UUID playerId) {
         QueueKey existingQueue = this.playerQueueStates.remove(playerId);
         this.queueJoinedAt.remove(playerId);
+        this.botEligibleAt.remove(playerId);
         if (existingQueue == null) {
             return false;
         }
@@ -116,6 +122,10 @@ public class MatchmakingManager {
                 continue;
             }
             int waitingOpponents = this.getWaitingOpponents(queueKey);
+            Long botReadyAt = this.botEligibleAt.get(playerId);
+            if (queueKey.queueType().isRanked() && botReadyAt != null && nowMillis >= botReadyAt && waitingOpponents == 0 && RankedBotMatchManager.INSTANCE.tryStartBotFallback(player, queueKey, nowMillis)) {
+                continue;
+            }
             String modeLabel = this.getModeLabel(queueKey.format());
             String formatLabel = this.getFormatLabel(queueKey.format());
             player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.AQUA) + "Queue: " + String.valueOf(Formatting.WHITE) + modeLabel + String.valueOf(Formatting.GRAY) + " | " + String.valueOf(Formatting.WHITE) + formatLabel + String.valueOf(Formatting.GRAY) + " | " + queueKey.queueType().getDisplayName() + String.valueOf(Formatting.GRAY) + " | waiting: " + waitingOpponents + String.valueOf(Formatting.GRAY) + " | left " + this.formatDuration(remainingMillis))), true);
@@ -126,6 +136,24 @@ public class MatchmakingManager {
         this.queuedPlayers.clear();
         this.playerQueueStates.clear();
         this.queueJoinedAt.clear();
+        this.botEligibleAt.clear();
+    }
+
+    private void trackBotEligibility(UUID playerId, BattleQueueType queueType) {
+        if (playerId == null || queueType == null || !queueType.isRanked()) {
+            this.botEligibleAt.remove(playerId);
+            return;
+        }
+        CombatRankConfig config = CombatRankManager.INSTANCE.getConfig();
+        if (config == null || !config.getBotFallbackConfig().isEnabled()) {
+            this.botEligibleAt.remove(playerId);
+            return;
+        }
+        CombatRankConfig.BotFallbackConfig botConfig = config.getBotFallbackConfig();
+        int minSeconds = Math.max(0, botConfig.getWaitMinSeconds());
+        int maxSeconds = Math.max(minSeconds, botConfig.getWaitMaxSeconds());
+        int waitSeconds = minSeconds == maxSeconds ? minSeconds : ThreadLocalRandom.current().nextInt(minSeconds, maxSeconds + 1);
+        this.botEligibleAt.put(playerId, System.currentTimeMillis() + (long)waitSeconds * 1000L);
     }
 
     private UUID pollRandomOpponent(UUID requesterId, QueueKey queueKey) {
@@ -148,6 +176,8 @@ public class MatchmakingManager {
         UUID selectedOpponent = (UUID)candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
         queue.remove(selectedOpponent);
         this.playerQueueStates.remove(selectedOpponent);
+        this.queueJoinedAt.remove(selectedOpponent);
+        this.botEligibleAt.remove(selectedOpponent);
         if (queue.isEmpty()) {
             this.queuedPlayers.remove(queueKey);
         }
@@ -228,9 +258,10 @@ public class MatchmakingManager {
         }
     }
 
-    public record QueueKey(ChallengeFormat format, BattleQueueType queueType, int level, boolean preview, String dimensionKey) {
+    public record QueueKey(ChallengeFormat format, BattleQueueType queueType, int level, boolean preview, String dimensionKey, CombatRank rankedMatchRank) {
         public static QueueKey from(ServerPlayerEntity player, ChallengeFormat format, BattleQueueType queueType, int level, boolean preview) {
-            return new QueueKey(format, queueType, level, preview, player.getWorld().getRegistryKey().getValue().toString());
+            CombatRank rankedMatchRank = queueType != null && queueType.isRanked() ? CombatRankManager.INSTANCE.getRankForQueue(player, format) : null;
+            return new QueueKey(format, queueType, level, preview, player.getWorld().getRegistryKey().getValue().toString(), rankedMatchRank);
         }
     }
 
@@ -244,4 +275,3 @@ public class MatchmakingManager {
         }
     }
 }
-

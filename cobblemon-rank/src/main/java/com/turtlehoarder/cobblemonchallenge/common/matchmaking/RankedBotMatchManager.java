@@ -1,0 +1,432 @@
+package com.turtlehoarder.cobblemonchallenge.common.matchmaking;
+
+import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
+import com.cobblemon.mod.common.api.npc.NPCClasses;
+import com.cobblemon.mod.common.api.storage.party.NPCPartyStore;
+import com.cobblemon.mod.common.entity.npc.NPCEntity;
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeBattleBuilder;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeBuilderException;
+import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
+import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
+import com.turtlehoarder.cobblemonchallenge.common.gui.BotLeadPokemonSelectionSession;
+import com.turtlehoarder.cobblemonchallenge.common.rank.BattleQueueType;
+import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
+import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankConfig;
+import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankManager;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotPokemonSpec;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeam;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamSelectionContext;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamSelectionResult;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamService;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamStrategyPlanner;
+import com.turtlehoarder.cobblemonchallenge.common.util.ChallengeUtil;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+
+public class RankedBotMatchManager {
+    public static final RankedBotMatchManager INSTANCE = new RankedBotMatchManager();
+    private final Map<UUID, BotLeadPokemonSelectionSession> activeSelections = new ConcurrentHashMap<UUID, BotLeadPokemonSelectionSession>();
+    private final Map<UUID, NPCEntity> activeBotEntities = new ConcurrentHashMap<UUID, NPCEntity>();
+    private final Set<String> missingTeamWarnings = ConcurrentHashMap.newKeySet();
+
+    private RankedBotMatchManager() {
+    }
+
+    public boolean tryStartBotFallback(ServerPlayerEntity player, MatchmakingManager.QueueKey queue, long nowMillis) {
+        if (player == null || queue == null || !queue.queueType().isRanked()) {
+            return false;
+        }
+        CombatRankConfig rankConfig = CombatRankManager.INSTANCE.getConfig();
+        if (rankConfig == null || !rankConfig.isEnabled()) {
+            return false;
+        }
+        CombatRankConfig.BotFallbackConfig botConfig = rankConfig.getBotFallbackConfig();
+        if (!botConfig.isEnabled()) {
+            return false;
+        }
+        if (ChallengeUtil.isPlayerInAnyBattle(player)) {
+            return false;
+        }
+        CombatRank rank = queue.rankedMatchRank() == null ? CombatRankManager.INSTANCE.getRankForQueue(player, queue.format()) : queue.rankedMatchRank();
+        BotTeamService.TeamPoolConfig teamConfig = BotTeamService.INSTANCE.getConfig();
+        BotTeamSelectionResult selection = BotTeamService.INSTANCE.selectTeam(new BotTeamSelectionContext(
+            rank,
+            queue.format().name(),
+            "ALWAYS_HARD",
+            teamConfig.competitiveOnlyByDefault(),
+            teamConfig.minStrength(rank),
+            List.of()
+        ));
+        if (!selection.success()) {
+            this.warnMissingTeam(rank, queue.format());
+            return false;
+        }
+        BotTeam team = selection.team();
+        if (team.getPokemon().size() < queue.format().getTotalPokemonSelected()) {
+            this.warnMissingTeam(rank, queue.format());
+            return false;
+        }
+        BotChallengeRequest request = new BotChallengeRequest(
+            UUID.randomUUID().toString().replace("-", ""),
+            player,
+            queue.level(),
+            queue.preview(),
+            queue.format(),
+            queue.queueType(),
+            rank,
+            CombatRankManager.INSTANCE.getEloForQueue(player, queue.format()),
+            team.getDisplayName(),
+            team,
+            botConfig.getAiSkill(rank),
+            botConfig.getEloWinMultiplier(),
+            botConfig.getEloLossMultiplier(),
+            nowMillis
+        );
+        if (!this.prepareBotEntity(request, (ServerWorld)player.getWorld())) {
+            return false;
+        }
+        MatchmakingManager.INSTANCE.removeFromQueue(player.getUuid());
+        boolean scheduled = ArenaMatchManager.INSTANCE.scheduleBotMatch(request);
+        if (!scheduled) {
+            this.discardBot(request);
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Unable to start ranked bot match right now.")), false);
+            return false;
+        }
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "No same-rank opponent found. Preparing ranked bot trainer: " + String.valueOf(Formatting.AQUA) + request.botName())), false);
+        return true;
+    }
+
+    public void beginLeadSelection(BotChallengeRequest request) {
+        if (request == null || request.player() == null) {
+            return;
+        }
+        if (!this.ensureBotSpawnedNearPlayer(request)) {
+            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Could not spawn ranked bot trainer.")), false);
+            return;
+        }
+        BotLeadPokemonSelectionSession session = new BotLeadPokemonSelectionSession(UUID.randomUUID(), System.currentTimeMillis(), request);
+        this.activeSelections.put(session.getUuid(), session);
+        session.openPlayerMenu();
+    }
+
+    public void tickSelections() {
+        if (this.activeSelections.isEmpty()) {
+            return;
+        }
+        Iterator<Map.Entry<UUID, BotLeadPokemonSelectionSession>> iterator = this.activeSelections.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<UUID, BotLeadPokemonSelectionSession> entry = iterator.next();
+            BotLeadPokemonSelectionSession session = entry.getValue();
+            session.doTick();
+            if (!session.isDone()) {
+                continue;
+            }
+            iterator.remove();
+        }
+    }
+
+    public void clearAll() {
+        this.activeSelections.clear();
+        for (NPCEntity npc : this.activeBotEntities.values()) {
+            if (npc != null) {
+                npc.discard();
+            }
+        }
+        this.activeBotEntities.clear();
+    }
+
+    public void beginBattle(BotChallengeRequest request, List<Integer> playerSelection) {
+        if (request == null || request.player() == null) {
+            return;
+        }
+        ServerPlayerEntity player = this.resolvePlayer(request.player());
+        if (player == null) {
+            this.discardBot(request);
+            return;
+        }
+        if (ChallengeUtil.isPlayerInAnyBattle(player)) {
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Bot battle cancelled because you entered another battle.")), false);
+            ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(request, "Bot battle cancelled.");
+            return;
+        }
+        try {
+            ChallengeBattleBuilder builder = new ChallengeBattleBuilder();
+            builder.lvlxpvbot(player, request.botEntity(), request.botParty(), request.level(), playerSelection, request.format(), request);
+        }
+        catch (ChallengeBuilderException exception) {
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "There was an error initializing the ranked bot battle.")), false);
+            ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(request, "Bot battle initialization failed.");
+        }
+    }
+
+    public boolean placeBotAt(BotChallengeRequest request, ArenaMatchConfig.ArenaPosition position) {
+        if (request == null || request.player() == null || position == null || !position.isValid()) {
+            return false;
+        }
+        ServerPlayerEntity player = this.resolvePlayer(request.player());
+        if (player == null || player.getServer() == null) {
+            return false;
+        }
+        ServerWorld world = this.resolveWorld(player.getServer(), position.getDimension());
+        if (world == null || !this.prepareBotEntity(request, world)) {
+            return false;
+        }
+        NPCEntity npc = request.botEntity();
+        npc.refreshPositionAndAngles(position.getX(), position.getY(), position.getZ(), position.getYaw(), position.getPitch());
+        if (npc.isRemoved() || npc.getWorld() != world) {
+            return false;
+        }
+        if (!npc.isAlive()) {
+            npc.setHealth(npc.getMaxHealth());
+        }
+        if (!world.getEntitiesByClass(NPCEntity.class, npc.getBoundingBox().expand(0.1), candidate -> candidate.getUuid().equals(npc.getUuid())).isEmpty()) {
+            return true;
+        }
+        return world.spawnEntity(npc);
+    }
+
+    public void onBattleStarted(UUID battleId, BotChallengeRequest request) {
+        if (battleId == null || request == null || request.botEntity() == null) {
+            return;
+        }
+        this.activeBotEntities.put(battleId, request.botEntity());
+    }
+
+    public void onBattleFinished(UUID battleId) {
+        if (battleId == null) {
+            return;
+        }
+        NPCEntity npc = this.activeBotEntities.remove(battleId);
+        if (npc != null) {
+            npc.discard();
+        }
+    }
+
+    public void discardBot(BotChallengeRequest request) {
+        if (request != null && request.botEntity() != null) {
+            request.botEntity().discard();
+        }
+    }
+
+    private boolean ensureBotSpawnedNearPlayer(BotChallengeRequest request) {
+        ServerPlayerEntity player = this.resolvePlayer(request.player());
+        if (player == null) {
+            return false;
+        }
+        ServerWorld world = (ServerWorld)player.getWorld();
+        if (!this.prepareBotEntity(request, world)) {
+            return false;
+        }
+        NPCEntity npc = request.botEntity();
+        Vec3d base = player.getPos().add(2.0, 0.0, 0.0);
+        npc.refreshPositionAndAngles(base.x, base.y, base.z, player.getYaw() + 180.0f, 0.0f);
+        if (!world.getEntitiesByClass(NPCEntity.class, npc.getBoundingBox().expand(0.1), candidate -> candidate.getUuid().equals(npc.getUuid())).isEmpty()) {
+            return true;
+        }
+        return world.spawnEntity(npc);
+    }
+
+    private boolean prepareBotEntity(BotChallengeRequest request, ServerWorld world) {
+        if (request == null || world == null || request.botEntity() != null && request.botEntity().getWorld() == world && !request.botEntity().isRemoved()) {
+            return request != null && request.botEntity() != null && request.botParty() != null;
+        }
+        try {
+            if (request.botEntity() != null) {
+                request.botEntity().discard();
+            }
+            NPCEntity npc = new NPCEntity(world);
+            npc.setNpc(NPCClasses.INSTANCE.dummy());
+            npc.setCustomName((Text)Text.literal((String)request.botName()));
+            npc.setCustomNameVisible(true);
+            npc.setSkill(Integer.valueOf(request.aiSkill()));
+            NPCPartyStore party = new NPCPartyStore(npc);
+            int index = 0;
+            for (BotPokemonSpec pokemonSpec : BotTeamStrategyPlanner.INSTANCE.orderForBattle(request.team(), request.format())) {
+                if (index >= 6) {
+                    break;
+                }
+                Pokemon pokemon = PokemonProperties.Companion.parse(pokemonSpec.toPokemonPropertiesString(request.level())).create(request.player());
+                pokemon.setLevel(request.level());
+                pokemon.heal();
+                party.set(index, pokemon);
+                ++index;
+            }
+            if (party.occupied() < request.format().getTotalPokemonSelected()) {
+                this.warnInvalidTeam(request, null);
+                return false;
+            }
+            npc.setParty(party);
+            request.setBotEntity(npc, party);
+            return true;
+        }
+        catch (Exception exception) {
+            this.warnInvalidTeam(request, exception);
+            return false;
+        }
+    }
+
+    private ServerPlayerEntity resolvePlayer(ServerPlayerEntity fallback) {
+        if (fallback == null || fallback.getServer() == null) {
+            return fallback;
+        }
+        ServerPlayerEntity online = fallback.getServer().getPlayerManager().getPlayer(fallback.getUuid());
+        return online == null ? fallback : online;
+    }
+
+    private ServerWorld resolveWorld(MinecraftServer server, String dimensionKey) {
+        if (server == null || dimensionKey == null || dimensionKey.isBlank()) {
+            return null;
+        }
+        Identifier dimensionId = Identifier.tryParse((String)dimensionKey);
+        if (dimensionId == null) {
+            return null;
+        }
+        return server.getWorld(RegistryKey.of((RegistryKey)RegistryKeys.WORLD, (Identifier)dimensionId));
+    }
+
+    private void warnMissingTeam(CombatRank rank, ChallengeFormat format) {
+        String key = (rank == null ? "UNKNOWN" : rank.name()) + "|" + (format == null ? "UNKNOWN" : format.name());
+        if (this.missingTeamWarnings.add(key)) {
+            CobblemonChallenge.LOGGER.warn("No valid ranked bot team configured for {} {}", rank, format);
+        }
+    }
+
+    private void warnInvalidTeam(BotChallengeRequest request, Exception exception) {
+        String key = "invalid|" + (request == null || request.botRank() == null ? "UNKNOWN" : request.botRank().name()) + "|" + (request == null || request.format() == null ? "UNKNOWN" : request.format().name());
+        if (!this.missingTeamWarnings.add(key)) {
+            return;
+        }
+        if (exception == null) {
+            CobblemonChallenge.LOGGER.warn("Ranked bot team {} does not contain enough valid Pokemon for {}", request.botName(), request.format());
+        } else {
+            CobblemonChallenge.LOGGER.warn("Failed to prepare ranked bot team {} for {}", request.botName(), request.format(), exception);
+        }
+    }
+
+    public static final class BotChallengeRequest {
+        private final String id;
+        private final ServerPlayerEntity player;
+        private final int level;
+        private final boolean preview;
+        private final ChallengeFormat format;
+        private final BattleQueueType queueType;
+        private final CombatRank botRank;
+        private final int virtualOpponentElo;
+        private final String botName;
+        private final BotTeam team;
+        private final int aiSkill;
+        private final double winMultiplier;
+        private final double lossMultiplier;
+        private final long createdAtMillis;
+        private final ChallengeCommand.ChallengeRequest menuRequest;
+        private NPCEntity botEntity;
+        private NPCPartyStore botParty;
+
+        private BotChallengeRequest(String id, ServerPlayerEntity player, int level, boolean preview, ChallengeFormat format, BattleQueueType queueType, CombatRank botRank, int virtualOpponentElo, String botName, BotTeam team, int aiSkill, double winMultiplier, double lossMultiplier, long createdAtMillis) {
+            this.id = id;
+            this.player = player;
+            this.level = level;
+            this.preview = preview;
+            this.format = format;
+            this.queueType = queueType;
+            this.botRank = botRank;
+            this.virtualOpponentElo = Math.max(0, virtualOpponentElo);
+            this.botName = botName == null || botName.isBlank() ? "Ranked Bot" : botName;
+            this.team = team;
+            this.aiSkill = Math.max(1, aiSkill);
+            this.winMultiplier = Math.max(0.0, winMultiplier);
+            this.lossMultiplier = Math.max(0.0, lossMultiplier);
+            this.createdAtMillis = createdAtMillis;
+            this.menuRequest = new ChallengeCommand.ChallengeRequest(this.id, player, player, level, preview, createdAtMillis, format, queueType);
+        }
+
+        public String id() {
+            return this.id;
+        }
+
+        public ServerPlayerEntity player() {
+            return this.player;
+        }
+
+        public int level() {
+            return this.level;
+        }
+
+        public boolean preview() {
+            return this.preview;
+        }
+
+        public ChallengeFormat format() {
+            return this.format;
+        }
+
+        public BattleQueueType queueType() {
+            return this.queueType;
+        }
+
+        public CombatRank botRank() {
+            return this.botRank;
+        }
+
+        public int virtualOpponentElo() {
+            return this.virtualOpponentElo;
+        }
+
+        public String botName() {
+            return this.botName;
+        }
+
+        public BotTeam team() {
+            return this.team;
+        }
+
+        public int aiSkill() {
+            return this.aiSkill;
+        }
+
+        public double winMultiplier() {
+            return this.winMultiplier;
+        }
+
+        public double lossMultiplier() {
+            return this.lossMultiplier;
+        }
+
+        public long createdAtMillis() {
+            return this.createdAtMillis;
+        }
+
+        public ChallengeCommand.ChallengeRequest menuRequest() {
+            return this.menuRequest;
+        }
+
+        public NPCEntity botEntity() {
+            return this.botEntity;
+        }
+
+        public NPCPartyStore botParty() {
+            return this.botParty;
+        }
+
+        private void setBotEntity(NPCEntity botEntity, NPCPartyStore botParty) {
+            this.botEntity = botEntity;
+            this.botParty = botParty;
+        }
+    }
+}

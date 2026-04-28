@@ -18,7 +18,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
-public class LeadPokemonSelectionSession {
+public class LeadPokemonSelectionSession implements LeadPokemonSelectionController {
     private final LeadPokemonMenuProvider challengerMenuProvider;
     private final LeadPokemonMenuProvider challengedMenuProvider;
     private final ChallengeCommand.ChallengeRequest originRequest;
@@ -113,6 +113,10 @@ public class LeadPokemonSelectionSession {
 
     public int getMaxPokemonSelection() {
         return this.originRequest.format().getTotalPokemonSelected();
+    }
+
+    public long getCreationTimeMillis() {
+        return this.creationTime;
     }
 
     private LeadPokemonMenuProvider getOtherMenu(LeadPokemonMenuProvider menu) {
@@ -256,4 +260,3 @@ public class LeadPokemonSelectionSession {
         return fallback;
     }
 }
-

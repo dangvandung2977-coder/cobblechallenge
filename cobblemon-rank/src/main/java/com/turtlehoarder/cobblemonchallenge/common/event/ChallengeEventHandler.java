@@ -14,10 +14,12 @@ import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.gui.LeadPokemonSelectionSession;
 import com.turtlehoarder.cobblemonchallenge.common.matchmaking.ArenaMatchManager;
 import com.turtlehoarder.cobblemonchallenge.common.matchmaking.MatchmakingManager;
+import com.turtlehoarder.cobblemonchallenge.common.matchmaking.RankedBotMatchManager;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankManager;
 import com.turtlehoarder.cobblemonchallenge.common.rank.RankedBattleContext;
 import com.turtlehoarder.cobblemonchallenge.common.rank.RankedBattleOutcome;
 import com.turtlehoarder.cobblemonchallenge.common.rank.RankedBattleResult;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamService;
 import com.turtlehoarder.cobblemonchallenge.common.util.ChallengeUtil;
 import dev.architectury.event.CompoundEventResult;
 import dev.architectury.event.EventResult;
@@ -49,12 +51,14 @@ public class ChallengeEventHandler {
         PlayerEvent.PLAYER_QUIT.register(ChallengeEventHandler::onPlayerLoggedOut);
         TickEvent.SERVER_POST.register(ChallengeEventHandler::onServerTick);
         LifecycleEvent.SERVER_STARTED.register(server -> {
+            BotTeamService.INSTANCE.initialize();
             CombatRankManager.INSTANCE.onServerStarted((MinecraftServer)server);
             ArenaMatchManager.INSTANCE.onServerStarted((MinecraftServer)server);
         });
         LifecycleEvent.SERVER_STOPPING.register(server -> {
             CombatRankManager.INSTANCE.onServerStopping();
             MatchmakingManager.INSTANCE.clearAll();
+            RankedBotMatchManager.INSTANCE.clearAll();
             ArenaMatchManager.INSTANCE.onServerStopping();
         });
     }
@@ -89,7 +93,21 @@ public class ChallengeEventHandler {
                     loser = player2;
                 }
                 RankedBattleContext battleContext = CombatRankManager.INSTANCE.removeBattleContext(battleId);
-                if (battleContext != null && battleContext.isRanked() && winner != null && loser != null) {
+                if (battleContext != null && battleContext.isRanked() && battleContext.isBotBattle()) {
+                    ServerPlayerEntity player = null;
+                    for (ServerPlayerEntity participant : participants) {
+                        if (!participant.getUuid().equals(battleContext.challengerId())) continue;
+                        player = participant;
+                        break;
+                    }
+                    if (player != null) {
+                        boolean playerWon = winnerUuids.contains(player.getUuid());
+                        RankedBattleResult rankedResult = CombatRankManager.INSTANCE.applyRankedBotResult(player, playerWon, battleContext);
+                        if (rankedResult != null) {
+                            ChallengeEventHandler.sendRankedResultMessage(player, playerWon, rankedResult);
+                        }
+                    }
+                } else if (battleContext != null && battleContext.isRanked() && winner != null && loser != null) {
                     RankedBattleOutcome rankedOutcome = CombatRankManager.INSTANCE.applyRankedResult(winner, loser, battleContext);
                     if (rankedOutcome != null) {
                         ChallengeEventHandler.sendRankedResultMessage(winner, true, rankedOutcome.winnerResult());
@@ -250,7 +268,12 @@ public class ChallengeEventHandler {
             if (!battle.getPlayers().contains(serverPlayer)) continue;
             CobblemonChallenge.LOGGER.debug(String.format("Found hanging battle! (%s)", battle.getBattleId()));
             RankedBattleContext battleContext = CombatRankManager.INSTANCE.removeBattleContext(battle.getBattleId());
-            if (battleContext != null && battleContext.isRanked()) {
+            if (battleContext != null && battleContext.isRanked() && battleContext.isBotBattle()) {
+                RankedBattleResult forfeitResult = CombatRankManager.INSTANCE.applyRankedBotResult(serverPlayer, false, battleContext);
+                if (forfeitResult != null) {
+                    ChallengeEventHandler.sendRankedResultMessage(serverPlayer, false, forfeitResult);
+                }
+            } else if (battleContext != null && battleContext.isRanked()) {
                 RankedBattleOutcome forfeitOutcome;
                 ServerPlayerEntity opponent = null;
                 for (ServerPlayerEntity participant : battle.getPlayers()) {
@@ -299,6 +322,7 @@ public class ChallengeEventHandler {
                 ChallengeCommand.ACTIVE_SELECTIONS.remove(session.getUuid());
                 cancelSessions.remove();
             }
+            RankedBotMatchManager.INSTANCE.tickSelections();
             MatchmakingManager.INSTANCE.tick(server, nowTime);
             ArenaMatchManager.INSTANCE.tickSecond(server);
         }

@@ -29,6 +29,7 @@ public class CombatRankPlayerData {
     private String duoHighestRank;
     private Map<String, SeasonStats> seasonStats = new HashMap<String, SeasonStats>();
     private Set<String> claimedRankRewards = new HashSet<String>();
+    private Map<String, Integer> botDailyWins = new HashMap<String, Integer>();
 
     public CombatRankPlayerData() {
     }
@@ -126,6 +127,34 @@ public class CombatRankPlayerData {
             this.claimedRankRewards = new HashSet<String>();
         }
         return this.claimedRankRewards;
+    }
+
+    public Map<String, Integer> getBotDailyWins() {
+        if (this.botDailyWins == null) {
+            this.botDailyWins = new HashMap<String, Integer>();
+        }
+        return this.botDailyWins;
+    }
+
+    public int getBotDailyWins(String key) {
+        if (key == null || key.isBlank()) {
+            return 0;
+        }
+        return Math.max(0, this.getBotDailyWins().getOrDefault(key, 0));
+    }
+
+    public void incrementBotDailyWins(String key) {
+        if (key == null || key.isBlank()) {
+            return;
+        }
+        this.getBotDailyWins().put(key, this.getBotDailyWins(key) + 1);
+    }
+
+    public void pruneBotDailyWins(String activeDayPrefix) {
+        if (activeDayPrefix == null || activeDayPrefix.isBlank()) {
+            return;
+        }
+        this.getBotDailyWins().keySet().removeIf(key -> key == null || !key.startsWith(activeDayPrefix));
     }
 
     public boolean hasClaimedReward(CombatRank rank) {
@@ -301,4 +330,3 @@ public class CombatRankPlayerData {
         return Math.max(0, Math.min(2000, raw));
     }
 }
-
