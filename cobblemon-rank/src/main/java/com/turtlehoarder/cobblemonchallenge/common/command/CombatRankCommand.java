@@ -4,11 +4,9 @@
 package com.turtlehoarder.cobblemonchallenge.common.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
 import com.turtlehoarder.cobblemonchallenge.common.gui.CombatRankMenuProvider;
 import com.turtlehoarder.cobblemonchallenge.common.gui.CombatRewardMenuProvider;
@@ -30,7 +28,47 @@ public class CombatRankCommand {
     }
 
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
-        dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"combatrank").executes(c -> CombatRankCommand.showSelf((ServerCommandSource)c.getSource()))).then(CommandManager.literal((String)"gui").executes(c -> CombatRankCommand.openGui((ServerCommandSource)c.getSource())))).then(CommandManager.literal((String)"rewards").executes(c -> CombatRankCommand.openRewardMenu((ServerCommandSource)c.getSource())))).then(CommandManager.literal((String)"claim").executes(c -> CombatRankCommand.claimRewards((ServerCommandSource)c.getSource())))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"top").executes(c -> CombatRankCommand.showTop((ServerCommandSource)c.getSource(), 10))).then(CommandManager.argument((String)"limit", (ArgumentType)IntegerArgumentType.integer((int)1, (int)50)).executes(c -> CombatRankCommand.showTop((ServerCommandSource)c.getSource(), IntegerArgumentType.getInteger((CommandContext)c, (String)"limit")))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"set").requires(source -> source.hasPermissionLevel(2))).then(CommandManager.argument((String)"player", (ArgumentType)EntityArgumentType.player()).then(CommandManager.argument((String)"rank", (ArgumentType)StringArgumentType.word()).executes(c -> CombatRankCommand.setRank((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player"), StringArgumentType.getString((CommandContext)c, (String)"rank"))))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"setelo").requires(source -> source.hasPermissionLevel(2))).then(CommandManager.argument((String)"player", (ArgumentType)EntityArgumentType.player()).then(CommandManager.argument((String)"value", (ArgumentType)IntegerArgumentType.integer((int)0)).executes(c -> CombatRankCommand.setElo((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player"), IntegerArgumentType.getInteger((CommandContext)c, (String)"value"))))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"addelo").requires(source -> source.hasPermissionLevel(2))).then(CommandManager.argument((String)"player", (ArgumentType)EntityArgumentType.player()).then(CommandManager.argument((String)"value", (ArgumentType)IntegerArgumentType.integer()).executes(c -> CombatRankCommand.addElo((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player"), IntegerArgumentType.getInteger((CommandContext)c, (String)"value"))))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"reset").requires(source -> source.hasPermissionLevel(2))).then(CommandManager.argument((String)"player", (ArgumentType)EntityArgumentType.player()).executes(c -> CombatRankCommand.resetPlayer((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player")))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"rankup").requires(source -> source.hasPermissionLevel(2))).then(CommandManager.argument((String)"player", (ArgumentType)EntityArgumentType.player()).executes(c -> CombatRankCommand.rankUpPlayer((ServerCommandSource)c.getSource(), EntityArgumentType.getPlayer((CommandContext)c, (String)"player")))))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"reload").requires(source -> source.hasPermissionLevel(2))).executes(c -> CombatRankCommand.reload((ServerCommandSource)c.getSource()))));
+        dispatcher.register(CombatRankCommand.buildRankCommand("combatrank"));
+        dispatcher.register(CombatRankCommand.buildRankCommand("cobblerank")
+            .then(BotTeamReloadCommand.buildTeamCommand()));
+    }
+
+    private static LiteralArgumentBuilder<ServerCommandSource> buildRankCommand(String commandName) {
+        return CommandManager.literal(commandName)
+            .executes(c -> CombatRankCommand.showSelf(c.getSource()))
+            .then(CommandManager.literal("gui").executes(c -> CombatRankCommand.openGui(c.getSource())))
+            .then(CommandManager.literal("rewards").executes(c -> CombatRankCommand.openRewardMenu(c.getSource())))
+            .then(CommandManager.literal("claim").executes(c -> CombatRankCommand.claimRewards(c.getSource())))
+            .then(CommandManager.literal("top")
+                .executes(c -> CombatRankCommand.showTop(c.getSource(), 10))
+                .then(CommandManager.argument("limit", IntegerArgumentType.integer(1, 50))
+                    .executes(c -> CombatRankCommand.showTop(c.getSource(), IntegerArgumentType.getInteger(c, "limit")))))
+            .then(CommandManager.literal("set")
+                .requires(source -> source.hasPermissionLevel(2))
+                .then(CommandManager.argument("player", EntityArgumentType.player())
+                    .then(CommandManager.argument("rank", StringArgumentType.word())
+                        .executes(c -> CombatRankCommand.setRank(c.getSource(), EntityArgumentType.getPlayer(c, "player"), StringArgumentType.getString(c, "rank"))))))
+            .then(CommandManager.literal("setelo")
+                .requires(source -> source.hasPermissionLevel(2))
+                .then(CommandManager.argument("player", EntityArgumentType.player())
+                    .then(CommandManager.argument("value", IntegerArgumentType.integer(0))
+                        .executes(c -> CombatRankCommand.setElo(c.getSource(), EntityArgumentType.getPlayer(c, "player"), IntegerArgumentType.getInteger(c, "value"))))))
+            .then(CommandManager.literal("addelo")
+                .requires(source -> source.hasPermissionLevel(2))
+                .then(CommandManager.argument("player", EntityArgumentType.player())
+                    .then(CommandManager.argument("value", IntegerArgumentType.integer())
+                        .executes(c -> CombatRankCommand.addElo(c.getSource(), EntityArgumentType.getPlayer(c, "player"), IntegerArgumentType.getInteger(c, "value"))))))
+            .then(CommandManager.literal("reset")
+                .requires(source -> source.hasPermissionLevel(2))
+                .then(CommandManager.argument("player", EntityArgumentType.player())
+                    .executes(c -> CombatRankCommand.resetPlayer(c.getSource(), EntityArgumentType.getPlayer(c, "player")))))
+            .then(CommandManager.literal("rankup")
+                .requires(source -> source.hasPermissionLevel(2))
+                .then(CommandManager.argument("player", EntityArgumentType.player())
+                    .executes(c -> CombatRankCommand.rankUpPlayer(c.getSource(), EntityArgumentType.getPlayer(c, "player")))))
+            .then(CommandManager.literal("reload")
+                .requires(source -> source.hasPermissionLevel(2))
+                .executes(c -> CombatRankCommand.reload(c.getSource())));
     }
 
     private static int showSelf(ServerCommandSource source) {
@@ -180,4 +218,3 @@ public class CombatRankCommand {
         return 1;
     }
 }
-

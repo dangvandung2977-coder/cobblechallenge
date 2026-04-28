@@ -36,6 +36,10 @@ public class BotTeamExampleGenerator {
 
     private List<ExampleTeam> examples() {
         return List.of(
+            new ExampleTeam("bronze-balanced-001", CombatRank.BRONZE, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "balance", 42, 45, List.of("lead", "pivot", "setup", "priority")),
+            new ExampleTeam("bronze-offense-001", CombatRank.BRONZE, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "offense", 44, 55, List.of("lead", "wall_break", "setup", "speed")),
+            new ExampleTeam("silver-balanced-001", CombatRank.SILVER, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "balance", 54, 55, List.of("lead", "pivot", "setup", "priority")),
+            new ExampleTeam("silver-offense-001", CombatRank.SILVER, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "offense", 56, 65, List.of("lead", "wall_break", "setup", "speed")),
             new ExampleTeam("gold-balanced-001", CombatRank.GOLD, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "balance", 68, 60, List.of("lead", "pivot", "setup", "priority")),
             new ExampleTeam("gold-offense-001", CombatRank.GOLD, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "offense", 70, 80, List.of("lead", "wall_break", "setup", "speed")),
             new ExampleTeam("platinum-balanced-001", CombatRank.PLATINUM, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "balance", 74, 65, List.of("pivot", "hazards", "setup", "priority")),
@@ -46,6 +50,10 @@ public class BotTeamExampleGenerator {
             new ExampleTeam("master-pressure-001", CombatRank.MASTER, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "pressure", 91, 105, List.of("pressure", "pivot", "setup", "priority")),
             new ExampleTeam("legend-brutal-001", CombatRank.LEGEND, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "brutal_balance", 95, 120, List.of("balance", "pivot", "setup", "priority")),
             new ExampleTeam("legend-brutal-002", CombatRank.LEGEND, BotTeam.BattleGroup.SINGLES, "STANDARD_6V6", "brutal_offense", 97, 130, List.of("lead", "wall_break", "setup", "priority")),
+            new ExampleTeam("bronze-tailwind-001", CombatRank.BRONZE, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind", 42, 45, List.of("doubles", "tailwind", "spread", "protect")),
+            new ExampleTeam("bronze-trickroom-001", CombatRank.BRONZE, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "trickroom", 43, 50, List.of("doubles", "trick_room", "bulk", "protect")),
+            new ExampleTeam("silver-tailwind-001", CombatRank.SILVER, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind", 54, 60, List.of("doubles", "tailwind", "spread", "protect")),
+            new ExampleTeam("silver-trickroom-001", CombatRank.SILVER, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "trickroom", 55, 65, List.of("doubles", "trick_room", "bulk", "protect")),
             new ExampleTeam("gold-tailwind-001", CombatRank.GOLD, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind", 68, 70, List.of("doubles", "tailwind", "spread", "protect")),
             new ExampleTeam("gold-trickroom-002", CombatRank.GOLD, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "trickroom", 69, 75, List.of("doubles", "trick_room", "bulk", "protect")),
             new ExampleTeam("diamond-tailwind-001", CombatRank.DIAMOND, BotTeam.BattleGroup.DOUBLES, "STANDARD_DOUBLES_6V6", "tailwind_pressure", 84, 95, List.of("doubles", "tailwind", "spread", "priority")),

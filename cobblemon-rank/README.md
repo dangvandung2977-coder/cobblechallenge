@@ -24,17 +24,19 @@ config/cobblemonchallenge/rank-bots/teams/
     legend/
 ```
 
-The mod creates the folder structure automatically. On first load it also creates one-team-per-file examples such as `singles/gold/gold-balanced-001.json`, `singles/diamond/diamond-hyper-offense-001.json`, `doubles/gold/gold-tailwind-001.json`, and `doubles/gold/gold-trickroom-002.json` when they are missing. Existing admin files are not overwritten unless `overwriteExampleTeams` is enabled in `config/cobblemonchallenge/rank-bots/config.json`.
+The mod creates the folder structure automatically. On first load it also creates one-team-per-file examples such as `singles/bronze/bronze-balanced-001.json`, `singles/gold/gold-balanced-001.json`, `doubles/bronze/bronze-tailwind-001.json`, and `doubles/gold/gold-trickroom-002.json` when they are missing. Existing admin files are not overwritten unless `overwriteExampleTeams` is enabled in `config/cobblemonchallenge/rank-bots/config.json`.
 
 Admins can add, edit, or remove team JSON files while the server is running, then use:
 
 ```text
-/rankbot team reload
-/rankbot team validate
-/rankbot team list LEGEND
-/rankbot team info legend-brutal-001
-/rankbot team picktest LEGEND STANDARD_6V6 ALWAYS_HARD
+/cobblerank team reload
+/cobblerank team validate
+/cobblerank team list LEGEND
+/cobblerank team info legend-brutal-001
+/cobblerank team picktest LEGEND STANDARD_6V6 ALWAYS_HARD
 ```
+
+`/cobblerank` is the main command namespace for rank, rewards, admin rank tools, and bot team tools. Legacy `/combatrank` and `/rankbot` commands remain as aliases, while `/matchmake` stays separate for queue/menu actions.
 
 Each team file uses one team object. Put singles formats like `STANDARD_6V6` under `singles/<rank>/`, and doubles formats like `STANDARD_DOUBLES_6V6` under `doubles/<rank>/`. Files placed in the wrong group are skipped with a warning. Important fields:
 
