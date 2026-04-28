@@ -61,7 +61,7 @@ public class BotLeadPokemonSelectionSession implements LeadPokemonSelectionContr
             this.beginBattle();
             return;
         }
-        this.request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.AQUA) + "All Pokemon selected. Bot battle starts in " + String.valueOf(Formatting.GOLD) + this.battleCountdownSeconds + String.valueOf(Formatting.AQUA) + " second(s)...")), true);
+        this.request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.AQUA) + "All Pokemon selected. Match starts in " + String.valueOf(Formatting.GOLD) + this.battleCountdownSeconds + String.valueOf(Formatting.AQUA) + " second(s)...")), true);
         --this.battleCountdownSeconds;
     }
 
@@ -129,7 +129,7 @@ public class BotLeadPokemonSelectionSession implements LeadPokemonSelectionContr
             }
             return false;
         }
-        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.AQUA) + "Lead selection menu opened for bot battle.")), true);
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.AQUA) + "Lead selection menu opened.")), true);
         return true;
     }
 
@@ -182,9 +182,9 @@ public class BotLeadPokemonSelectionSession implements LeadPokemonSelectionContr
         }
         this.closedOut = true;
         if (player != null) {
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "You have cancelled the bot battle.")), false);
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "You have cancelled the match.")), false);
         }
         this.playerMenuProvider.forceCloseMenu();
-        ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(this.request, "Bot battle cancelled before start.");
+        ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(this.request, "Match cancelled before start.");
     }
 }

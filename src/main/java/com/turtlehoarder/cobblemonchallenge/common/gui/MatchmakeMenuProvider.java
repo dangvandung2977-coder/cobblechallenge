@@ -386,9 +386,9 @@ implements NamedScreenHandlerFactory {
         player.sendMessage((Text)message, false);
         player.sendMessage((Text)message);
         if (!queueType.isRanked()) {
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "If no player is found, an unranked bot trainer can start after the fallback wait. No ELO is counted.")), false);
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.YELLOW) + "If matchmaking takes too long, the queue can pair you with an unranked trainer. No ELO is counted.")), false);
         } else {
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "If no same-rank player is found, a ranked bot trainer can start after the fallback wait.")), false);
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "If matchmaking takes too long, the queue can pair you with a same-rank trainer.")), false);
         }
         player.closeHandledScreen();
     }

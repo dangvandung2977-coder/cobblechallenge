@@ -66,7 +66,7 @@ Each team file uses one team object. Put singles formats like `STANDARD_6V6` und
       "level": 50,
       "ability": "roughskin",
       "nature": "jolly",
-      "item": "rockyhelmet",
+      "item": "cobblemon:rocky_helmet",
       "role": "physical_sweeper",
       "tags": ["ground", "dragon", "setup", "win_condition"],
       "moves": ["earthquake", "dragonclaw", "swordsdance", "protect"],
@@ -87,6 +87,8 @@ Each team file uses one team object. Put singles formats like `STANDARD_6V6` und
 
 `estimatedStrength` is a 0-100 admin estimate used as a minimum quality filter for each rank. Defaults are BRONZE 40, SILVER 50, GOLD 65, PLATINUM 72, DIAMOND 80, MASTER 88, LEGEND 92. `difficultyWeight` controls preference after filtering: higher weight teams are more likely to be selected from the top candidate pool.
 
+Use real Minecraft/Cobblemon item ids for `item`, preferably with namespace and underscores, such as `cobblemon:life_orb`, `cobblemon:rocky_helmet`, `cobblemon:sitrus_berry`, or `minecraft:shield`. The loader accepts many compact legacy ids like `lifeorb`, `rockyhelmet`, `sitrusberry`, and `focussash`, but canonical ids are easier to debug. Pokemon forms can be written with a base `species` plus `form`, for example `"species": "rotom", "form": "wash"`; common Rotom compact aliases such as `rotomwash` are also normalized.
+
 Optional gimmick metadata can be configured per Pokemon with `teraType`, `canTerastallize`, `zMove`, `zCrystal`, `canUseZMove`, `megaStone`, `canMegaEvolve`, and `gimmickPriority`. Toggle planner support in `config/cobblemonchallenge/rank-bots/config.json` with `enableTera`, `enableMega`, and `enableZMove`. If the server/modpack does not support a mechanic, leave the flag off; the loader keeps the metadata but battle startup ignores it.
 
 Before a bot battle starts, the team is reordered by a lightweight strategy planner. Singles teams prefer Pokemon tagged as `lead`, `pivot`, hazard users, or early pressure roles. Doubles teams prefer proper opener pairs: Tailwind teams lead with a Tailwind or speed-control user plus an attacker, while Trick Room teams lead with a Trick Room setter plus a slow or bulky partner. This uses `strategyTags`, `preferredLeadTags`, Pokemon `role`, Pokemon `tags`, moves, EV spread, and enabled gimmick metadata. Move and switch choices after the battle starts are still handled by Cobblemon's NPC battle AI.
@@ -100,5 +102,6 @@ Common mistakes:
 - Wrong rank name, such as `LEGENDARY` instead of `LEGEND`.
 - Invalid JSON commas.
 - Missing `species`.
+- Invalid `item` id. Prefer canonical ids like `cobblemon:focus_sash`; invalid items are ignored at battle startup.
 - Wrong format name; use values like `STANDARD_6V6` or `STANDARD_DOUBLES_2v2`.
 - Putting a doubles format in `singles/`, or a singles format in `doubles/`.
