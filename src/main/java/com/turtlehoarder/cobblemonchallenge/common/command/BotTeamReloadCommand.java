@@ -1,10 +1,8 @@
 package com.turtlehoarder.cobblemonchallenge.common.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
 import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeam;
 import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamSelectionContext;
@@ -23,14 +21,27 @@ public class BotTeamReloadCommand {
     }
 
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
-        dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"rankbot")
-            .requires(source -> source.hasPermissionLevel(2)))
-            .then(((LiteralArgumentBuilder)CommandManager.literal((String)"team"))
-                .then(CommandManager.literal((String)"reload").executes(c -> BotTeamReloadCommand.reload((ServerCommandSource)c.getSource())))
-                .then(CommandManager.literal((String)"validate").executes(c -> BotTeamReloadCommand.validate((ServerCommandSource)c.getSource())))
-                .then(CommandManager.literal((String)"list").then(CommandManager.argument((String)"rank", (ArgumentType)StringArgumentType.word()).executes(c -> BotTeamReloadCommand.list((ServerCommandSource)c.getSource(), StringArgumentType.getString((CommandContext)c, (String)"rank")))))
-                .then(CommandManager.literal((String)"info").then(CommandManager.argument((String)"teamId", (ArgumentType)StringArgumentType.word()).executes(c -> BotTeamReloadCommand.info((ServerCommandSource)c.getSource(), StringArgumentType.getString((CommandContext)c, (String)"teamId")))))
-                .then(CommandManager.literal((String)"picktest").then(CommandManager.argument((String)"rank", (ArgumentType)StringArgumentType.word()).then(CommandManager.argument((String)"format", (ArgumentType)StringArgumentType.word()).then(CommandManager.argument((String)"difficultyMode", (ArgumentType)StringArgumentType.word()).executes(c -> BotTeamReloadCommand.pickTest((ServerCommandSource)c.getSource(), StringArgumentType.getString((CommandContext)c, (String)"rank"), StringArgumentType.getString((CommandContext)c, (String)"format"), StringArgumentType.getString((CommandContext)c, (String)"difficultyMode")))))))));
+        dispatcher.register(CommandManager.literal("rankbot")
+            .requires(source -> source.hasPermissionLevel(2))
+            .then(BotTeamReloadCommand.buildTeamCommand()));
+    }
+
+    public static LiteralArgumentBuilder<ServerCommandSource> buildTeamCommand() {
+        return CommandManager.literal("team")
+            .requires(source -> source.hasPermissionLevel(2))
+            .then(CommandManager.literal("reload").executes(c -> BotTeamReloadCommand.reload(c.getSource())))
+            .then(CommandManager.literal("validate").executes(c -> BotTeamReloadCommand.validate(c.getSource())))
+            .then(CommandManager.literal("list")
+                .then(CommandManager.argument("rank", StringArgumentType.word())
+                    .executes(c -> BotTeamReloadCommand.list(c.getSource(), StringArgumentType.getString(c, "rank")))))
+            .then(CommandManager.literal("info")
+                .then(CommandManager.argument("teamId", StringArgumentType.word())
+                    .executes(c -> BotTeamReloadCommand.info(c.getSource(), StringArgumentType.getString(c, "teamId")))))
+            .then(CommandManager.literal("picktest")
+                .then(CommandManager.argument("rank", StringArgumentType.word())
+                    .then(CommandManager.argument("format", StringArgumentType.word())
+                        .then(CommandManager.argument("difficultyMode", StringArgumentType.word())
+                            .executes(c -> BotTeamReloadCommand.pickTest(c.getSource(), StringArgumentType.getString(c, "rank"), StringArgumentType.getString(c, "format"), StringArgumentType.getString(c, "difficultyMode")))))));
     }
 
     private static int reload(ServerCommandSource source) {

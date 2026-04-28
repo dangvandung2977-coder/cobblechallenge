@@ -81,17 +81,19 @@ Sai folder hoac sai format thi file bi skip va log warning, server khong crash.
 Sau khi sua file JSON:
 
 ```text
-/rankbot team reload
-/rankbot team validate
+/cobblerank team reload
+/cobblerank team validate
 ```
 
 Kiem tra team:
 
 ```text
-/rankbot team list GOLD
-/rankbot team info gold-vgc-tailwind-balance-001
-/rankbot team picktest GOLD STANDARD_DOUBLES_6V6 NORMAL
+/cobblerank team list GOLD
+/cobblerank team info gold-vgc-tailwind-balance-001
+/cobblerank team picktest GOLD STANDARD_DOUBLES_6V6 NORMAL
 ```
+
+Namespace chuan moi la `/cobblerank`. Cac lenh cu `/combatrank` va `/rankbot` van duoc giu nhu alias de khong pha server cu. `/matchmake` van giu rieng cho queue/menu.
 
 ## 4. Cau truc team khuyen dung
 
