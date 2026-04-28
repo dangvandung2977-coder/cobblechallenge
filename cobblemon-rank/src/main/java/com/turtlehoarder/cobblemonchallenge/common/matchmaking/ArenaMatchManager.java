@@ -648,7 +648,7 @@ public class ArenaMatchManager {
     }
 
     private String getBotBattleLabel(RankedBotMatchManager.BotChallengeRequest request) {
-        return request != null && request.queueType() != null && request.queueType().isRanked() ? "ranked bot battle" : "bot battle";
+        return request != null && request.queueType() != null && request.queueType().isRanked() ? "ranked match" : "match";
     }
 
     private String toUuidSelector(UUID uuid) {

@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
 import com.cobblemon.mod.common.api.npc.NPCClasses;
 import com.cobblemon.mod.common.api.storage.party.NPCPartyStore;
 import com.cobblemon.mod.common.entity.npc.NPCEntity;
+import com.cobblemon.mod.common.pokemon.FormData;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.turtlehoarder.cobblemonchallenge.common.CobblemonChallenge;
 import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeBattleBuilder;
@@ -29,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -44,19 +46,29 @@ public class RankedBotMatchManager {
     private final Map<UUID, BotLeadPokemonSelectionSession> activeSelections = new ConcurrentHashMap<UUID, BotLeadPokemonSelectionSession>();
     private final Map<UUID, NPCEntity> activeBotEntities = new ConcurrentHashMap<UUID, NPCEntity>();
     private final Set<String> missingTeamWarnings = ConcurrentHashMap.newKeySet();
+    private static final double OPPONENT_SPAWN_DISTANCE = 15.0;
+    private static final String[] TRAINER_BASE_NAMES = new String[] {
+        "Alex", "Minh", "Kuro", "Kai", "TuanAnh", "Red", "Blue", "Zane", "Noctis", "Kenji",
+        "Mira", "Luna", "Shadow", "Huy", "Dango", "Linh", "Bao", "Rin", "Nora", "Sora",
+        "Khoa", "Vy", "Duy", "Aria", "Nova", "Pixel", "Tess", "Ren", "Milo", "Iris"
+    };
+    private static final String[] TRAINER_SECONDARY_NAMES = new String[] {
+        "VN", "MC", "Craft", "Pixel", "Kai", "Nova", "Fox", "Blue", "Red", "Moon",
+        "Star", "Ace", "PvP", "Noir", "Storm", "Cloud", "Night", "Zero"
+    };
 
     private RankedBotMatchManager() {
     }
 
     public BotStartResult startDirectBotBattle(ServerPlayerEntity player, CombatRank rank, ChallengeFormat format, int level, boolean preview) {
         if (player == null) {
-            return BotStartResult.failure("Only players can start a ranked bot test.");
+            return BotStartResult.failure("Only players can start a trainer test.");
         }
         if (format == null) {
             return BotStartResult.failure("Missing battle format.");
         }
         if (ChallengeUtil.isPlayerInAnyBattle(player)) {
-            return BotStartResult.failure("Cannot start bot test while in battle.");
+            return BotStartResult.failure("Cannot start trainer test while in battle.");
         }
         CombatRank safeRank = rank == null ? CombatRankManager.INSTANCE.getRankForQueue(player, format) : rank;
         CombatRankConfig rankConfig = CombatRankManager.INSTANCE.getConfig();
@@ -91,7 +103,7 @@ public class RankedBotMatchManager {
             BattleQueueType.RANKED,
             safeRank,
             CombatRankManager.INSTANCE.getEloForQueue(player, format),
-            team.getDisplayName(),
+            this.randomTrainerName(),
             team,
             botConfig.getAiSkill(safeRank),
             botConfig.getEloWinMultiplier(),
@@ -105,10 +117,10 @@ public class RankedBotMatchManager {
         boolean scheduled = ArenaMatchManager.INSTANCE.scheduleBotMatch(request);
         if (!scheduled) {
             this.discardBot(request);
-            return BotStartResult.failure("Unable to schedule bot battle. Check arena/server state.");
+            return BotStartResult.failure("Unable to schedule match. Check arena/server state.");
         }
-        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Starting ranked bot test: " + String.valueOf(Formatting.AQUA) + request.botName() + String.valueOf(Formatting.GRAY) + " (" + safeRank.name() + " " + format.name() + ")")), false);
-        return BotStartResult.success(team.getId());
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Starting practice match against " + String.valueOf(Formatting.AQUA) + request.botName() + String.valueOf(Formatting.GRAY) + " (" + safeRank.name() + " " + format.name() + ")")), false);
+        return BotStartResult.success(request.botName());
     }
 
     public boolean tryStartBotFallback(ServerPlayerEntity player, MatchmakingManager.QueueKey queue, long nowMillis) {
@@ -154,7 +166,7 @@ public class RankedBotMatchManager {
             queue.queueType(),
             rank,
             CombatRankManager.INSTANCE.getEloForQueue(player, queue.format()),
-            team.getDisplayName(),
+            this.randomTrainerName(),
             team,
             botConfig.getAiSkill(rank),
             botConfig.getEloWinMultiplier(),
@@ -168,13 +180,11 @@ public class RankedBotMatchManager {
         boolean scheduled = ArenaMatchManager.INSTANCE.scheduleBotMatch(request);
         if (!scheduled) {
             this.discardBot(request);
-            String matchLabel = queue.queueType().isRanked() ? "ranked bot match" : "bot match";
+            String matchLabel = queue.queueType().isRanked() ? "ranked match" : "match";
             player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Unable to start " + matchLabel + " right now.")), false);
             return false;
         }
-        String searchLabel = queue.queueType().isRanked() ? "same-rank opponent" : "opponent";
-        String trainerLabel = queue.queueType().isRanked() ? "ranked bot trainer" : "unranked bot trainer";
-        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "No " + searchLabel + " found. Preparing " + trainerLabel + ": " + String.valueOf(Formatting.AQUA) + request.botName())), false);
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GREEN) + "Match found against " + String.valueOf(Formatting.AQUA) + request.botName() + String.valueOf(Formatting.GREEN) + "! Preparing battle...")), false);
         return true;
     }
 
@@ -183,7 +193,7 @@ public class RankedBotMatchManager {
             return;
         }
         if (!this.ensureBotSpawnedNearPlayer(request)) {
-            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Could not spawn ranked bot trainer.")), false);
+            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Could not prepare the opponent.")), false);
             return;
         }
         BotLeadPokemonSelectionSession session = new BotLeadPokemonSelectionSession(UUID.randomUUID(), System.currentTimeMillis(), request);
@@ -227,8 +237,8 @@ public class RankedBotMatchManager {
             return;
         }
         if (ChallengeUtil.isPlayerInAnyBattle(player)) {
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Bot battle cancelled because you entered another battle.")), false);
-            ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(request, "Bot battle cancelled.");
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Match cancelled because you entered another battle.")), false);
+            ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(request, "Match cancelled.");
             return;
         }
         try {
@@ -236,8 +246,8 @@ public class RankedBotMatchManager {
             builder.lvlxpvbot(player, request.botEntity(), request.botParty(), request.level(), playerSelection, request.format(), request);
         }
         catch (ChallengeBuilderException exception) {
-            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "There was an error initializing the ranked bot battle.")), false);
-            ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(request, "Bot battle initialization failed.");
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "There was an error initializing the match.")), false);
+            ArenaMatchManager.INSTANCE.cancelBotSelectionAndReturn(request, "Match initialization failed.");
         }
     }
 
@@ -300,7 +310,8 @@ public class RankedBotMatchManager {
             return false;
         }
         NPCEntity npc = request.botEntity();
-        Vec3d base = player.getPos().add(2.0, 0.0, 0.0);
+        Vec3d look = Vec3d.fromPolar(0.0f, player.getYaw()).multiply(OPPONENT_SPAWN_DISTANCE);
+        Vec3d base = player.getPos().add(look.x, 0.0, look.z);
         npc.refreshPositionAndAngles(base.x, base.y, base.z, player.getYaw() + 180.0f, 0.0f);
         if (!world.getEntitiesByClass(NPCEntity.class, npc.getBoundingBox().expand(0.1), candidate -> candidate.getUuid().equals(npc.getUuid())).isEmpty()) {
             return true;
@@ -317,9 +328,12 @@ public class RankedBotMatchManager {
                 request.botEntity().discard();
             }
             NPCEntity npc = new NPCEntity(world);
-            npc.setNpc(NPCClasses.INSTANCE.dummy());
+            var npcClass = NPCClasses.INSTANCE.getByName("standard");
+            npc.setNpc(npcClass == null ? NPCClasses.INSTANCE.dummy() : npcClass);
             npc.setCustomName((Text)Text.literal((String)request.botName()));
             npc.setCustomNameVisible(true);
+            npc.setMovable(Boolean.FALSE);
+            npc.setInvulnerable(Boolean.TRUE);
             npc.setSkill(Integer.valueOf(request.aiSkill()));
             NPCPartyStore party = new NPCPartyStore(npc);
             int index = 0;
@@ -328,6 +342,7 @@ public class RankedBotMatchManager {
                     break;
                 }
                 Pokemon pokemon = PokemonProperties.Companion.parse(pokemonSpec.toPokemonPropertiesString(request.level())).create(request.player());
+                this.applyResolvedForm(pokemon, pokemonSpec);
                 pokemon.setLevel(request.level());
                 pokemon.heal();
                 party.set(index, pokemon);
@@ -353,6 +368,42 @@ public class RankedBotMatchManager {
         }
         ServerPlayerEntity online = fallback.getServer().getPlayerManager().getPlayer(fallback.getUuid());
         return online == null ? fallback : online;
+    }
+
+    private void applyResolvedForm(Pokemon pokemon, BotPokemonSpec pokemonSpec) {
+        if (pokemon == null || pokemonSpec == null) {
+            return;
+        }
+        String formId = pokemonSpec.getResolvedForm();
+        if (formId == null || formId.isBlank()) {
+            return;
+        }
+        FormData form = pokemon.getSpecies().getFormByShowdownId(formId);
+        if (form == null) {
+            form = pokemon.getSpecies().getFormByName(formId);
+        }
+        if (form == null) {
+            CobblemonChallenge.LOGGER.warn("Could not resolve form {} for ranked opponent Pokemon {}", formId, pokemonSpec.getResolvedSpecies());
+            return;
+        }
+        pokemon.setForm(form);
+        pokemon.updateAspects();
+    }
+
+    private String randomTrainerName() {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        String base = TRAINER_BASE_NAMES[random.nextInt(TRAINER_BASE_NAMES.length)];
+        String secondary = TRAINER_SECONDARY_NAMES[random.nextInt(TRAINER_SECONDARY_NAMES.length)];
+        return switch (random.nextInt(8)) {
+            case 0 -> base + secondary;
+            case 1 -> base + "_" + secondary;
+            case 2 -> base + secondary + random.nextInt(2, 100);
+            case 3 -> base + "_" + secondary + random.nextInt(2, 100);
+            case 4 -> secondary + base;
+            case 5 -> secondary + base + random.nextInt(2, 100);
+            case 6 -> base + random.nextInt(7, 1000);
+            default -> base;
+        };
     }
 
     private ServerWorld resolveWorld(MinecraftServer server, String dimensionKey) {
@@ -386,12 +437,12 @@ public class RankedBotMatchManager {
     }
 
     public record BotStartResult(boolean success, String message) {
-        private static BotStartResult success(String teamId) {
-            return new BotStartResult(true, "Selected team " + teamId + ".");
+        private static BotStartResult success(String opponentName) {
+            return new BotStartResult(true, "Matched against " + opponentName + ".");
         }
 
         private static BotStartResult failure(String message) {
-            return new BotStartResult(false, message == null || message.isBlank() ? "Unable to start bot battle." : message);
+            return new BotStartResult(false, message == null || message.isBlank() ? "Unable to start match." : message);
         }
     }
 

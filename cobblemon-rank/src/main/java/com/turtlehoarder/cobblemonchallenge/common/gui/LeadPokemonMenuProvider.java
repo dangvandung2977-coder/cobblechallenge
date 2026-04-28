@@ -72,7 +72,7 @@ implements NamedScreenHandlerFactory {
         this.selector = selector;
         this.rival = null;
         this.botRivalParty = rivalParty;
-        this.botRivalName = rivalName == null || rivalName.isBlank() ? "Ranked Bot" : rivalName;
+        this.botRivalName = rivalName == null || rivalName.isBlank() ? "Opponent" : rivalName;
         this.selectionSession = wrapper;
         this.request = request;
     }

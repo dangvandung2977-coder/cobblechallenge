@@ -242,7 +242,7 @@ Moi Pokemon nen co:
   "level": 50,
   "ability": "galewings",
   "nature": "jolly",
-  "item": "sharpbeak",
+  "item": "cobblemon:sharp_beak",
   "role": "tailwind_lead",
   "tags": ["fire", "flying", "tailwind", "speed_control", "lead", "priority"],
   "moves": ["tailwind", "bravebird", "flareblitz", "protect"],
@@ -262,11 +262,13 @@ Moi Pokemon nen co:
 Quan trong:
 
 - `species` khong duoc rong.
+- Pokemon co form nen viet ro `species` + `form`, vi du `"species": "rotom", "form": "wash"`. Loader van tu normalize mot so alias cu cua Rotom nhu `rotomwash`, `rotomheat`, `rotomfrost`, `rotomfan`, `rotommow`.
 - `moves` khong duoc rong.
 - Tong EV <= 510.
 - Moi EV tu 0 den 252.
 - Moi IV tu 0 den 31.
 - `role` va `tags` nen viet ro vi planner doc hai field nay.
+- `item` nen dung item id that trong registry, tot nhat co namespace va dau gach duoi, vi du `cobblemon:life_orb`, `cobblemon:rocky_helmet`, `cobblemon:sitrus_berry`, `cobblemon:focus_sash`, `minecraft:shield`. Loader co ho tro normalize nhieu id viet lien cu nhu `lifeorb`, `rockyhelmet`, `sitrusberry`, `focussash`, nhung id canonical de debug hon. Neu item khong ton tai, battle startup se bo qua held item do thay vi fail ca bot party.
 
 ### Optional gimmick fields
 
@@ -635,7 +637,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "level": 50,
       "ability": "galewings",
       "nature": "jolly",
-      "item": "sharpbeak",
+      "item": "cobblemon:sharp_beak",
       "role": "tailwind_lead",
       "tags": ["fire", "flying", "tailwind", "speed_control", "lead", "priority"],
       "moves": ["tailwind", "bravebird", "flareblitz", "protect"],
@@ -653,7 +655,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "level": 50,
       "ability": "roughskin",
       "nature": "jolly",
-      "item": "lifeorb",
+      "item": "cobblemon:life_orb",
       "role": "spread_attacker",
       "tags": ["ground", "dragon", "spread", "attacker", "tailwind_partner"],
       "moves": ["earthquake", "dragonclaw", "rockslide", "protect"],
@@ -664,11 +666,12 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "ivs": { "hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31 }
     },
     {
-      "species": "rotomwash",
+      "species": "rotom",
+      "form": "wash",
       "level": 50,
       "ability": "levitate",
       "nature": "modest",
-      "item": "sitrusberry",
+      "item": "cobblemon:sitrus_berry",
       "role": "bulky_pivot",
       "tags": ["water", "electric", "pivot", "bulky", "ground_immune"],
       "moves": ["hydropump", "thunderbolt", "voltswitch", "protect"],
@@ -680,7 +683,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "level": 50,
       "ability": "serenegrace",
       "nature": "bold",
-      "item": "leftovers",
+      "item": "cobblemon:leftovers",
       "role": "redirection_support",
       "tags": ["fairy", "flying", "support", "follow_me", "bulky", "ground_immune"],
       "moves": ["airslash", "dazzlinggleam", "followme", "protect"],
@@ -692,7 +695,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "level": 50,
       "ability": "innerfocus",
       "nature": "jolly",
-      "item": "focussash",
+      "item": "cobblemon:focus_sash",
       "role": "fakeout_pressure",
       "tags": ["steel", "fighting", "fakeout", "priority", "lead", "attacker"],
       "moves": ["fakeout", "closecombat", "meteormash", "protect"],
@@ -707,7 +710,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
       "level": 50,
       "ability": "competitive",
       "nature": "calm",
-      "item": "leftovers",
+      "item": "cobblemon:leftovers",
       "role": "special_tank_cleanup",
       "tags": ["water", "bulky", "anti_intimidate", "late_game", "cleanup"],
       "moves": ["scald", "icebeam", "recover", "protect"],
@@ -762,6 +765,8 @@ Pokemon nen co:
 - Sai format: vi du `STANDARD_DOUBLES_6V6` phai dung chinh xac.
 - Pokemon thieu `species`.
 - Pokemon thieu `moves`.
+- `item` sai id registry. Nen dung `cobblemon:life_orb` thay vi doan ten tu do; cac id viet lien pho bien van duoc normalize nhung khong nen dua vao khi tao team moi.
+- Form viet gop vao species khong chuan. Nen dung `"species": "rotom", "form": "wash"` thay vi `rotomwash`.
 - EV tong vuot 510.
 - Mot stat EV vuot 252.
 - IV nam ngoai 0 den 31.

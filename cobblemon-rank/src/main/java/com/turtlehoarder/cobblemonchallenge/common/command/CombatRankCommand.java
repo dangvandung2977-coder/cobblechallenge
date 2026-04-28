@@ -223,7 +223,7 @@ public class CombatRankCommand {
     private static int startBotTest(ServerCommandSource source, String rankValue, String formatValue) {
         ServerPlayerEntity player = source.getPlayer();
         if (player == null) {
-            source.sendError((Text)Text.literal((String)"Only players can start bot tests."));
+            source.sendError((Text)Text.literal((String)"Only players can start trainer tests."));
             return 0;
         }
         CombatRank rank = CombatRankCommand.parseRank(rankValue);
@@ -238,10 +238,10 @@ public class CombatRankCommand {
         }
         RankedBotMatchManager.BotStartResult result = RankedBotMatchManager.INSTANCE.startDirectBotBattle(player, rank, format, 50, false);
         if (!result.success()) {
-            source.sendError((Text)Text.literal((String)("Bot test failed: " + result.message())));
+            source.sendError((Text)Text.literal((String)("Trainer test failed: " + result.message())));
             return 0;
         }
-        source.sendFeedback(() -> Text.literal((String)("Bot test started. " + result.message())), true);
+        source.sendFeedback(() -> Text.literal((String)("Trainer test started. " + result.message())), true);
         return 1;
     }
 
