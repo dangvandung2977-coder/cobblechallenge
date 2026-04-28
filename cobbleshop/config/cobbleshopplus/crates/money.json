@@ -1,0 +1,42 @@
+{
+  "id": "money_crate",
+  "displayName": "Money Crate",
+  "icon": "minecraft:gold_ingot",
+  "slot": 31,
+  "requiredKey": "money_key",
+  "permission": "pokecrate.open.money",
+  "enabled": true,
+  "broadcastRareRewards": true,
+  "pity": {
+    "enabled": false,
+    "guaranteedRareAfter": 80,
+    "guaranteedShinyAfter": 150
+  },
+  "rewards": [
+    {
+      "id": "small_money",
+      "type": "money",
+      "amountMin": 500,
+      "amountMax": 1500,
+      "chance": 55.0,
+      "rarity": "common"
+    },
+    {
+      "id": "medium_money",
+      "type": "money",
+      "amountMin": 1500,
+      "amountMax": 5000,
+      "chance": 35.0,
+      "rarity": "uncommon"
+    },
+    {
+      "id": "jackpot",
+      "type": "money",
+      "amountMin": 25000,
+      "amountMax": 50000,
+      "chance": 1.0,
+      "rarity": "legendary",
+      "broadcast": true
+    }
+  ]
+}

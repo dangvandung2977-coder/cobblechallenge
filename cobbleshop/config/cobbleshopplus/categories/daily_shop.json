@@ -1,0 +1,12 @@
+﻿{
+    "id":  "daily_shop",
+    "displayName":  "Daily Shop",
+    "icon":  "minecraft:clock",
+    "slot":  23,
+    "rows":  6,
+    "permission":  "cobbleshop.category.daily_shop",
+    "enabled":  true,
+    "items":  [
+
+              ]
+}

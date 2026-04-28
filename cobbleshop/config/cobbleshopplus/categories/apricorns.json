@@ -1,0 +1,356 @@
+﻿{
+    "id":  "apricorns",
+    "displayName":  "Apricorns",
+    "icon":  "cobblemon:red_apricorn",
+    "slot":  12,
+    "rows":  6,
+    "permission":  "cobbleshop.category.apricorns",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "apricorn_boat",
+                      "slot":  10,
+                      "item":  "cobblemon:apricorn_boat",
+                      "displayName":  "Apricorn Boat",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "apricorn_chest_boat",
+                      "slot":  11,
+                      "item":  "cobblemon:apricorn_chest_boat",
+                      "displayName":  "Apricorn Chest Boat",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_black",
+                      "slot":  12,
+                      "item":  "cobblemon:aprijuice_black",
+                      "displayName":  "Aprijuice Black",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_blue",
+                      "slot":  13,
+                      "item":  "cobblemon:aprijuice_blue",
+                      "displayName":  "Aprijuice Blue",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_green",
+                      "slot":  14,
+                      "item":  "cobblemon:aprijuice_green",
+                      "displayName":  "Aprijuice Green",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_pink",
+                      "slot":  15,
+                      "item":  "cobblemon:aprijuice_pink",
+                      "displayName":  "Aprijuice Pink",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_red",
+                      "slot":  16,
+                      "item":  "cobblemon:aprijuice_red",
+                      "displayName":  "Aprijuice Red",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_white",
+                      "slot":  19,
+                      "item":  "cobblemon:aprijuice_white",
+                      "displayName":  "Aprijuice White",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aprijuice_yellow",
+                      "slot":  20,
+                      "item":  "cobblemon:aprijuice_yellow",
+                      "displayName":  "Aprijuice Yellow",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "black_apricorn",
+                      "slot":  21,
+                      "item":  "cobblemon:black_apricorn",
+                      "displayName":  "Black Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "black_apricorn_seed",
+                      "slot":  22,
+                      "item":  "cobblemon:black_apricorn_seed",
+                      "displayName":  "Black Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "blue_apricorn",
+                      "slot":  23,
+                      "item":  "cobblemon:blue_apricorn",
+                      "displayName":  "Blue Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "blue_apricorn_seed",
+                      "slot":  24,
+                      "item":  "cobblemon:blue_apricorn_seed",
+                      "displayName":  "Blue Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "green_apricorn",
+                      "slot":  25,
+                      "item":  "cobblemon:green_apricorn",
+                      "displayName":  "Green Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "green_apricorn_seed",
+                      "slot":  28,
+                      "item":  "cobblemon:green_apricorn_seed",
+                      "displayName":  "Green Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pink_apricorn",
+                      "slot":  29,
+                      "item":  "cobblemon:pink_apricorn",
+                      "displayName":  "Pink Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pink_apricorn_seed",
+                      "slot":  30,
+                      "item":  "cobblemon:pink_apricorn_seed",
+                      "displayName":  "Pink Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "red_apricorn",
+                      "slot":  31,
+                      "item":  "cobblemon:red_apricorn",
+                      "displayName":  "Red Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "red_apricorn_seed",
+                      "slot":  32,
+                      "item":  "cobblemon:red_apricorn_seed",
+                      "displayName":  "Red Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "white_apricorn",
+                      "slot":  33,
+                      "item":  "cobblemon:white_apricorn",
+                      "displayName":  "White Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "white_apricorn_seed",
+                      "slot":  34,
+                      "item":  "cobblemon:white_apricorn_seed",
+                      "displayName":  "White Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "yellow_apricorn",
+                      "slot":  37,
+                      "item":  "cobblemon:yellow_apricorn",
+                      "displayName":  "Yellow Apricorn",
+                      "amount":  1,
+                      "buyPrice":  100,
+                      "sellPrice":  25,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "yellow_apricorn_seed",
+                      "slot":  38,
+                      "item":  "cobblemon:yellow_apricorn_seed",
+                      "displayName":  "Yellow Apricorn Seed",
+                      "amount":  1,
+                      "buyPrice":  40,
+                      "sellPrice":  10,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

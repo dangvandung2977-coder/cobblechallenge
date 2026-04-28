@@ -162,7 +162,7 @@ public class BotTeamExampleGenerator {
                     mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "protect"), ev(0, 252, 0, 0, 4, 252)),
                     mon("lucario", "innerfocus", "jolly", "lifeorb", "setup_sweeper", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
                     mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
-                    mon("rotomwash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0)),
+                    mon("rotom", "wash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0), List.of("wash-appliance")),
                     mon("weavile", "pressure", "jolly", "focussash", "revenge_killer", List.of("iciclecrash", "nightslash", "iceshard", "swordsdance"), ev(0, 252, 0, 0, 4, 252)),
                     mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "protect"), ev(252, 0, 80, 0, 176, 0))
                 );
@@ -173,15 +173,25 @@ public class BotTeamExampleGenerator {
                     mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
                     mon("lucario", "innerfocus", "jolly", "lifeorb", "priority_cleanup", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
                     mon("spiritomb", "pressure", "careful", "sitrusberry", "utility", List.of("shadowball", "darkpulse", "willowisp", "protect"), ev(252, 0, 80, 0, 176, 0)),
-                    mon("rotomwash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0))
+                    mon("rotom", "wash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0), List.of("wash-appliance"))
                 );
             }
             return this.format.contains("_4v4") ? pokemon.subList(0, 4) : pokemon;
         }
 
         private static Map<String, Object> mon(String species, String ability, String nature, String item, String role, List<String> moves, Map<String, Integer> evs) {
+            return mon(species, null, ability, nature, item, role, moves, evs, List.of());
+        }
+
+        private static Map<String, Object> mon(String species, String form, String ability, String nature, String item, String role, List<String> moves, Map<String, Integer> evs, List<String> aspects) {
             LinkedHashMap<String, Object> mon = new LinkedHashMap<>();
             mon.put("species", species);
+            if (form != null && !form.isBlank()) {
+                mon.put("form", form);
+            }
+            if (aspects != null && !aspects.isEmpty()) {
+                mon.put("aspects", aspects);
+            }
             mon.put("level", 50);
             mon.put("ability", ability);
             mon.put("nature", nature);

@@ -1,0 +1,59 @@
+{
+  "id": "legend_crate",
+  "displayName": "Legend Crate",
+  "icon": "minecraft:nether_star",
+  "slot": 23,
+  "requiredKey": "legend_key",
+  "permission": "pokecrate.open.legend",
+  "enabled": true,
+  "broadcastRareRewards": true,
+  "pity": {
+    "enabled": true,
+    "guaranteedRareAfter": 80,
+    "guaranteedShinyAfter": 150
+  },
+  "rewards": [
+    {
+      "id": "legendary_random",
+      "type": "pokemon",
+      "pool": "legendary",
+      "chance": 85.0,
+      "levelMin": 50,
+      "levelMax": 70,
+      "shiny": false,
+      "minIvs": 20,
+      "rarity": "legendary",
+      "broadcast": true
+    },
+    {
+      "id": "legendary_shiny",
+      "type": "pokemon",
+      "pool": "legendary",
+      "chance": 1.0,
+      "levelMin": 70,
+      "levelMax": 70,
+      "shiny": true,
+      "minIvs": 25,
+      "perfectIvs": 2,
+      "rarity": "legendary_shiny",
+      "broadcast": true
+    },
+    {
+      "id": "master_ball",
+      "type": "item",
+      "item": "cobblemon:master_ball",
+      "amount": 1,
+      "chance": 5.0,
+      "rarity": "rare",
+      "broadcast": true
+    },
+    {
+      "id": "money_reward",
+      "type": "money",
+      "amountMin": 5000,
+      "amountMax": 15000,
+      "chance": 9.0,
+      "rarity": "rare"
+    }
+  ]
+}

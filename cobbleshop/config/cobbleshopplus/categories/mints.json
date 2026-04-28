@@ -1,0 +1,416 @@
+﻿{
+    "id":  "mints",
+    "displayName":  "Mints",
+    "icon":  "cobblemon:adamant_mint",
+    "slot":  24,
+    "rows":  6,
+    "permission":  "cobbleshop.category.mints",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "adamant_mint",
+                      "slot":  10,
+                      "item":  "cobblemon:adamant_mint",
+                      "displayName":  "Adamant Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "blue_mint_leaf",
+                      "slot":  11,
+                      "item":  "cobblemon:blue_mint_leaf",
+                      "displayName":  "Blue Mint Leaf",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "bold_mint",
+                      "slot":  12,
+                      "item":  "cobblemon:bold_mint",
+                      "displayName":  "Bold Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "brave_mint",
+                      "slot":  13,
+                      "item":  "cobblemon:brave_mint",
+                      "displayName":  "Brave Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "calm_mint",
+                      "slot":  14,
+                      "item":  "cobblemon:calm_mint",
+                      "displayName":  "Calm Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "careful_mint",
+                      "slot":  15,
+                      "item":  "cobblemon:careful_mint",
+                      "displayName":  "Careful Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "cyan_mint_leaf",
+                      "slot":  16,
+                      "item":  "cobblemon:cyan_mint_leaf",
+                      "displayName":  "Cyan Mint Leaf",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "gentle_mint",
+                      "slot":  19,
+                      "item":  "cobblemon:gentle_mint",
+                      "displayName":  "Gentle Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "green_mint_leaf",
+                      "slot":  20,
+                      "item":  "cobblemon:green_mint_leaf",
+                      "displayName":  "Green Mint Leaf",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "hasty_mint",
+                      "slot":  21,
+                      "item":  "cobblemon:hasty_mint",
+                      "displayName":  "Hasty Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "impish_mint",
+                      "slot":  22,
+                      "item":  "cobblemon:impish_mint",
+                      "displayName":  "Impish Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "jolly_mint",
+                      "slot":  23,
+                      "item":  "cobblemon:jolly_mint",
+                      "displayName":  "Jolly Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "lax_mint",
+                      "slot":  24,
+                      "item":  "cobblemon:lax_mint",
+                      "displayName":  "Lax Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "lonely_mint",
+                      "slot":  25,
+                      "item":  "cobblemon:lonely_mint",
+                      "displayName":  "Lonely Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "mild_mint",
+                      "slot":  28,
+                      "item":  "cobblemon:mild_mint",
+                      "displayName":  "Mild Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "modest_mint",
+                      "slot":  29,
+                      "item":  "cobblemon:modest_mint",
+                      "displayName":  "Modest Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "naive_mint",
+                      "slot":  30,
+                      "item":  "cobblemon:naive_mint",
+                      "displayName":  "Naive Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "naughty_mint",
+                      "slot":  31,
+                      "item":  "cobblemon:naughty_mint",
+                      "displayName":  "Naughty Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pink_mint_leaf",
+                      "slot":  32,
+                      "item":  "cobblemon:pink_mint_leaf",
+                      "displayName":  "Pink Mint Leaf",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "quiet_mint",
+                      "slot":  33,
+                      "item":  "cobblemon:quiet_mint",
+                      "displayName":  "Quiet Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rash_mint",
+                      "slot":  34,
+                      "item":  "cobblemon:rash_mint",
+                      "displayName":  "Rash Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "red_mint_leaf",
+                      "slot":  37,
+                      "item":  "cobblemon:red_mint_leaf",
+                      "displayName":  "Red Mint Leaf",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "relaxed_mint",
+                      "slot":  38,
+                      "item":  "cobblemon:relaxed_mint",
+                      "displayName":  "Relaxed Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "sassy_mint",
+                      "slot":  39,
+                      "item":  "cobblemon:sassy_mint",
+                      "displayName":  "Sassy Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "serious_mint",
+                      "slot":  40,
+                      "item":  "cobblemon:serious_mint",
+                      "displayName":  "Serious Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "timid_mint",
+                      "slot":  41,
+                      "item":  "cobblemon:timid_mint",
+                      "displayName":  "Timid Mint",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "white_mint_leaf",
+                      "slot":  42,
+                      "item":  "cobblemon:white_mint_leaf",
+                      "displayName":  "White Mint Leaf",
+                      "amount":  1,
+                      "buyPrice":  5000,
+                      "sellPrice":  1250,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

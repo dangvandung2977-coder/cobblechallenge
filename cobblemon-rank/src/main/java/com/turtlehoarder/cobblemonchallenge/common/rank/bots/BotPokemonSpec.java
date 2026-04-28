@@ -17,6 +17,7 @@ public class BotPokemonSpec {
     private String item;
     private String role;
     private List<String> tags = List.of();
+    private List<String> aspects = List.of();
     private List<String> moves = List.of();
     private EVs evs = new EVs();
     private IVs ivs = IVs.perfect();
@@ -59,6 +60,10 @@ public class BotPokemonSpec {
 
     public List<String> getTags() {
         return this.tags == null ? List.of() : this.tags;
+    }
+
+    public List<String> getAspects() {
+        return this.aspects == null ? List.of() : this.aspects;
     }
 
     public List<String> getMoves() {

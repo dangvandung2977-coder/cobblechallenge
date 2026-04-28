@@ -15,6 +15,8 @@ import com.turtlehoarder.cobblemonchallenge.common.matchmaking.RankedBotMatchMan
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRank;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankManager;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankPlayerData;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamService;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamValidationReport;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.command.argument.EntityArgumentType;
@@ -80,7 +82,10 @@ public class CombatRankCommand {
             .then(CommandManager.literal("test")
                 .then(CommandManager.argument("rank", StringArgumentType.word())
                     .then(CommandManager.argument("format", StringArgumentType.word())
-                        .executes(c -> CombatRankCommand.startBotTest(c.getSource(), StringArgumentType.getString(c, "rank"), StringArgumentType.getString(c, "format"))))));
+                        .executes(c -> CombatRankCommand.startBotTest(c.getSource(), StringArgumentType.getString(c, "rank"), StringArgumentType.getString(c, "format"))))))
+            .then(CommandManager.literal("testteam")
+                .then(CommandManager.argument("teamId", StringArgumentType.word())
+                    .executes(c -> CombatRankCommand.startBotTeamTest(c.getSource(), StringArgumentType.getString(c, "teamId")))));
     }
 
     private static int showSelf(ServerCommandSource source) {
@@ -221,28 +226,57 @@ public class CombatRankCommand {
     }
 
     private static int startBotTest(ServerCommandSource source, String rankValue, String formatValue) {
-        ServerPlayerEntity player = source.getPlayer();
-        if (player == null) {
-            source.sendError((Text)Text.literal((String)"Only players can start trainer tests."));
+        try {
+            ServerPlayerEntity player = source.getPlayer();
+            if (player == null) {
+                source.sendError((Text)Text.literal((String)"Only players can start trainer tests."));
+                return 0;
+            }
+            CombatRank rank = CombatRankCommand.parseRank(rankValue);
+            if (rank == null) {
+                source.sendError((Text)Text.literal((String)"Invalid rank. Use: BRONZE, SILVER, GOLD, PLATINUM, DIAMOND, MASTER, LEGEND"));
+                return 0;
+            }
+            ChallengeFormat format = CombatRankCommand.parseFormat(formatValue);
+            if (format == null) {
+                source.sendError((Text)Text.literal((String)"Invalid format. Examples: STANDARD_6V6, STANDARD_DOUBLES_4v4, STANDARD_DOUBLES_6V6"));
+                return 0;
+            }
+            RankedBotMatchManager.BotStartResult result = RankedBotMatchManager.INSTANCE.startDirectBotBattle(player, rank, format, 50, false);
+            if (!result.success()) {
+                source.sendError((Text)Text.literal((String)("Trainer test failed: " + result.message())));
+                return 0;
+            }
+            source.sendFeedback(() -> Text.literal((String)("Trainer test started. " + result.message())), true);
+            return 1;
+        }
+        catch (Exception exception) {
+            CobblemonChallenge.LOGGER.error("Trainer test command failed for rank={} format={}", rankValue, formatValue, exception);
+            source.sendError((Text)Text.literal((String)("Trainer test crashed: " + exception.getClass().getSimpleName() + " - " + String.valueOf(exception.getMessage()))));
             return 0;
         }
-        CombatRank rank = CombatRankCommand.parseRank(rankValue);
-        if (rank == null) {
-            source.sendError((Text)Text.literal((String)"Invalid rank. Use: BRONZE, SILVER, GOLD, PLATINUM, DIAMOND, MASTER, LEGEND"));
+    }
+
+    private static int startBotTeamTest(ServerCommandSource source, String teamId) {
+        try {
+            ServerPlayerEntity player = source.getPlayer();
+            if (player == null) {
+                source.sendError((Text)Text.literal((String)"Only players can start trainer tests."));
+                return 0;
+            }
+            RankedBotMatchManager.BotStartResult result = RankedBotMatchManager.INSTANCE.startDirectBotTeamBattle(player, teamId, 50, false);
+            if (!result.success()) {
+                source.sendError((Text)Text.literal((String)("Trainer team test failed: " + result.message())));
+                return 0;
+            }
+            source.sendFeedback(() -> Text.literal((String)("Trainer team test started. " + result.message())), true);
+            return 1;
+        }
+        catch (Exception exception) {
+            CobblemonChallenge.LOGGER.error("Trainer team test command failed for team={}", teamId, exception);
+            source.sendError((Text)Text.literal((String)("Trainer team test crashed: " + exception.getClass().getSimpleName() + " - " + String.valueOf(exception.getMessage()))));
             return 0;
         }
-        ChallengeFormat format = CombatRankCommand.parseFormat(formatValue);
-        if (format == null) {
-            source.sendError((Text)Text.literal((String)"Invalid format. Examples: STANDARD_6V6, STANDARD_DOUBLES_4v4, STANDARD_DOUBLES_6V6"));
-            return 0;
-        }
-        RankedBotMatchManager.BotStartResult result = RankedBotMatchManager.INSTANCE.startDirectBotBattle(player, rank, format, 50, false);
-        if (!result.success()) {
-            source.sendError((Text)Text.literal((String)("Trainer test failed: " + result.message())));
-            return 0;
-        }
-        source.sendFeedback(() -> Text.literal((String)("Trainer test started. " + result.message())), true);
-        return 1;
     }
 
     private static CombatRank parseRank(String rankValue) {
@@ -272,7 +306,8 @@ public class CombatRankCommand {
             return 0;
         }
         CombatRankManager.INSTANCE.reloadConfig(CobblemonChallenge.getImplementation());
-        source.sendFeedback(() -> Text.literal((String)"Combat Rank config reloaded."), true);
+        BotTeamValidationReport botTeamReport = BotTeamService.INSTANCE.reload();
+        source.sendFeedback(() -> Text.literal((String)("Combat Rank config reloaded. Rank bot teams: " + botTeamReport.getValidCount() + " valid, " + botTeamReport.getInvalidCount() + " invalid.")), true);
         return 1;
     }
 }

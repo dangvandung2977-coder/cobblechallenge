@@ -87,7 +87,19 @@ Each team file uses one team object. Put singles formats like `STANDARD_6V6` und
 
 `estimatedStrength` is a 0-100 admin estimate used as a minimum quality filter for each rank. Defaults are BRONZE 40, SILVER 50, GOLD 65, PLATINUM 72, DIAMOND 80, MASTER 88, LEGEND 92. `difficultyWeight` controls preference after filtering: higher weight teams are more likely to be selected from the top candidate pool.
 
-Use real Minecraft/Cobblemon item ids for `item`, preferably with namespace and underscores, such as `cobblemon:life_orb`, `cobblemon:rocky_helmet`, `cobblemon:sitrus_berry`, or `minecraft:shield`. The loader accepts many compact legacy ids like `lifeorb`, `rockyhelmet`, `sitrusberry`, and `focussash`, but canonical ids are easier to debug. Pokemon forms can be written with a base `species` plus `form`, for example `"species": "rotom", "form": "wash"`; common Rotom compact aliases such as `rotomwash` are also normalized.
+Use real Minecraft/Cobblemon item ids for `item`, preferably with namespace and underscores, such as `cobblemon:life_orb`, `cobblemon:rocky_helmet`, `cobblemon:sitrus_berry`, or `minecraft:shield`. The loader accepts many compact legacy ids like `lifeorb`, `rockyhelmet`, `sitrusberry`, and `focussash`, but canonical ids are easier to debug. Pokemon forms should be written with a base `species` plus `form`, for example `"species": "rotom", "form": "wash"`. The loader also forces that form's Cobblemon visual aspects, so Rotom-Wash gets `wash-appliance` before it is sent into battle. You can add explicit `aspects` for edge cases or custom datapacks:
+
+```json
+{
+  "species": "rotom",
+  "form": "wash",
+  "aspects": ["wash-appliance"],
+  "ability": "levitate",
+  "moves": ["hydropump", "voltswitch", "willowisp", "protect"]
+}
+```
+
+Common Rotom compact aliases such as `rotomwash`, `rotomheat`, `rotomfrost`, `rotomfan`, and `rotommow` are still normalized, but new config should prefer `species` + `form`.
 
 Optional gimmick metadata can be configured per Pokemon with `teraType`, `canTerastallize`, `zMove`, `zCrystal`, `canUseZMove`, `megaStone`, `canMegaEvolve`, and `gimmickPriority`. Toggle planner support in `config/cobblemonchallenge/rank-bots/config.json` with `enableTera`, `enableMega`, and `enableZMove`. If the server/modpack does not support a mechanic, leave the flag off; the loader keeps the metadata but battle startup ignores it.
 

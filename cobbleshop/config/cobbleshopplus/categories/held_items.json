@@ -1,0 +1,806 @@
+﻿{
+    "id":  "held_items",
+    "displayName":  "Held Items",
+    "icon":  "cobblemon:leftovers",
+    "slot":  13,
+    "rows":  6,
+    "permission":  "cobbleshop.category.held_items",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "absorb_bulb",
+                      "slot":  10,
+                      "item":  "cobblemon:absorb_bulb",
+                      "displayName":  "Absorb Bulb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "air_balloon",
+                      "slot":  11,
+                      "item":  "cobblemon:air_balloon",
+                      "displayName":  "Air Balloon",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "assault_vest",
+                      "slot":  12,
+                      "item":  "cobblemon:assault_vest",
+                      "displayName":  "Assault Vest",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "binding_band",
+                      "slot":  13,
+                      "item":  "cobblemon:binding_band",
+                      "displayName":  "Binding Band",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "black_belt",
+                      "slot":  14,
+                      "item":  "cobblemon:black_belt",
+                      "displayName":  "Black Belt",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "black_sludge",
+                      "slot":  15,
+                      "item":  "cobblemon:black_sludge",
+                      "displayName":  "Black Sludge",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "blunder_policy",
+                      "slot":  16,
+                      "item":  "cobblemon:blunder_policy",
+                      "displayName":  "Blunder Policy",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "charcoal_stick",
+                      "slot":  19,
+                      "item":  "cobblemon:charcoal_stick",
+                      "displayName":  "Charcoal Stick",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "choice_band",
+                      "slot":  20,
+                      "item":  "cobblemon:choice_band",
+                      "displayName":  "Choice Band",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "choice_scarf",
+                      "slot":  21,
+                      "item":  "cobblemon:choice_scarf",
+                      "displayName":  "Choice Scarf",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "choice_specs",
+                      "slot":  22,
+                      "item":  "cobblemon:choice_specs",
+                      "displayName":  "Choice Specs",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "electric_seed",
+                      "slot":  23,
+                      "item":  "cobblemon:electric_seed",
+                      "displayName":  "Electric Seed",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "eviolite",
+                      "slot":  24,
+                      "item":  "cobblemon:eviolite",
+                      "displayName":  "Eviolite",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "expert_belt",
+                      "slot":  25,
+                      "item":  "cobblemon:expert_belt",
+                      "displayName":  "Expert Belt",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "flame_orb",
+                      "slot":  28,
+                      "item":  "cobblemon:flame_orb",
+                      "displayName":  "Flame Orb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "focus_band",
+                      "slot":  29,
+                      "item":  "cobblemon:focus_band",
+                      "displayName":  "Focus Band",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "focus_sash",
+                      "slot":  30,
+                      "item":  "cobblemon:focus_sash",
+                      "displayName":  "Focus Sash",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "grassy_seed",
+                      "slot":  31,
+                      "item":  "cobblemon:grassy_seed",
+                      "displayName":  "Grassy Seed",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "grip_claw",
+                      "slot":  32,
+                      "item":  "cobblemon:grip_claw",
+                      "displayName":  "Grip Claw",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "leftovers",
+                      "slot":  33,
+                      "item":  "cobblemon:leftovers",
+                      "displayName":  "Leftovers",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "life_orb",
+                      "slot":  34,
+                      "item":  "cobblemon:life_orb",
+                      "displayName":  "Life Orb",
+                      "amount":  1,
+                      "buyPrice":  20000,
+                      "sellPrice":  5000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "light_clay",
+                      "slot":  37,
+                      "item":  "cobblemon:light_clay",
+                      "displayName":  "Light Clay",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "magnet",
+                      "slot":  38,
+                      "item":  "cobblemon:magnet",
+                      "displayName":  "Magnet",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "mental_herb",
+                      "slot":  39,
+                      "item":  "cobblemon:mental_herb",
+                      "displayName":  "Mental Herb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "miracle_seed",
+                      "slot":  40,
+                      "item":  "cobblemon:miracle_seed",
+                      "displayName":  "Miracle Seed",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "mirror_herb",
+                      "slot":  41,
+                      "item":  "cobblemon:mirror_herb",
+                      "displayName":  "Mirror Herb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "misty_seed",
+                      "slot":  42,
+                      "item":  "cobblemon:misty_seed",
+                      "displayName":  "Misty Seed",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "muscle_band",
+                      "slot":  43,
+                      "item":  "cobblemon:muscle_band",
+                      "displayName":  "Muscle Band",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "mystic_water",
+                      "slot":  10,
+                      "item":  "cobblemon:mystic_water",
+                      "displayName":  "Mystic Water",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_anklet",
+                      "slot":  11,
+                      "item":  "cobblemon:power_anklet",
+                      "displayName":  "Power Anklet",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_band",
+                      "slot":  12,
+                      "item":  "cobblemon:power_band",
+                      "displayName":  "Power Band",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_belt",
+                      "slot":  13,
+                      "item":  "cobblemon:power_belt",
+                      "displayName":  "Power Belt",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_bracer",
+                      "slot":  14,
+                      "item":  "cobblemon:power_bracer",
+                      "displayName":  "Power Bracer",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_herb",
+                      "slot":  15,
+                      "item":  "cobblemon:power_herb",
+                      "displayName":  "Power Herb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_lens",
+                      "slot":  16,
+                      "item":  "cobblemon:power_lens",
+                      "displayName":  "Power Lens",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "power_weight",
+                      "slot":  19,
+                      "item":  "cobblemon:power_weight",
+                      "displayName":  "Power Weight",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "psychic_seed",
+                      "slot":  20,
+                      "item":  "cobblemon:psychic_seed",
+                      "displayName":  "Psychic Seed",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "quick_claw",
+                      "slot":  21,
+                      "item":  "cobblemon:quick_claw",
+                      "displayName":  "Quick Claw",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "razor_claw",
+                      "slot":  22,
+                      "item":  "cobblemon:razor_claw",
+                      "displayName":  "Razor Claw",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "revival_herb",
+                      "slot":  23,
+                      "item":  "cobblemon:revival_herb",
+                      "displayName":  "Revival Herb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rocky_helmet",
+                      "slot":  24,
+                      "item":  "cobblemon:rocky_helmet",
+                      "displayName":  "Rocky Helmet",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "room_service",
+                      "slot":  25,
+                      "item":  "cobblemon:room_service",
+                      "displayName":  "Room Service",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "scope_lens",
+                      "slot":  28,
+                      "item":  "cobblemon:scope_lens",
+                      "displayName":  "Scope Lens",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "shell_helmet",
+                      "slot":  29,
+                      "item":  "cobblemon:shell_helmet",
+                      "displayName":  "Shell Helmet",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "silk_scarf",
+                      "slot":  30,
+                      "item":  "cobblemon:silk_scarf",
+                      "displayName":  "Silk Scarf",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "terrain_extender",
+                      "slot":  31,
+                      "item":  "cobblemon:terrain_extender",
+                      "displayName":  "Terrain Extender",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "throat_spray",
+                      "slot":  32,
+                      "item":  "cobblemon:throat_spray",
+                      "displayName":  "Throat Spray",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "toxic_orb",
+                      "slot":  33,
+                      "item":  "cobblemon:toxic_orb",
+                      "displayName":  "Toxic Orb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "vivichoke_seeds",
+                      "slot":  34,
+                      "item":  "cobblemon:vivichoke_seeds",
+                      "displayName":  "Vivichoke Seeds",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "weakness_policy",
+                      "slot":  37,
+                      "item":  "cobblemon:weakness_policy",
+                      "displayName":  "Weakness Policy",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "white_herb",
+                      "slot":  38,
+                      "item":  "cobblemon:white_herb",
+                      "displayName":  "White Herb",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "wide_lens",
+                      "slot":  39,
+                      "item":  "cobblemon:wide_lens",
+                      "displayName":  "Wide Lens",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "zoom_lens",
+                      "slot":  40,
+                      "item":  "cobblemon:zoom_lens",
+                      "displayName":  "Zoom Lens",
+                      "amount":  1,
+                      "buyPrice":  8000,
+                      "sellPrice":  2000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

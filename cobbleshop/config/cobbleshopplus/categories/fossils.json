@@ -1,0 +1,236 @@
+﻿{
+    "id":  "fossils",
+    "displayName":  "Fossils",
+    "icon":  "cobblemon:helix_fossil",
+    "slot":  28,
+    "rows":  6,
+    "permission":  "cobbleshop.category.fossils",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "armor_fossil",
+                      "slot":  10,
+                      "item":  "cobblemon:armor_fossil",
+                      "displayName":  "Armor Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "claw_fossil",
+                      "slot":  11,
+                      "item":  "cobblemon:claw_fossil",
+                      "displayName":  "Claw Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "cover_fossil",
+                      "slot":  12,
+                      "item":  "cobblemon:cover_fossil",
+                      "displayName":  "Cover Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "dome_fossil",
+                      "slot":  13,
+                      "item":  "cobblemon:dome_fossil",
+                      "displayName":  "Dome Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fossilized_bird",
+                      "slot":  14,
+                      "item":  "cobblemon:fossilized_bird",
+                      "displayName":  "Fossilized Bird",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fossilized_dino",
+                      "slot":  15,
+                      "item":  "cobblemon:fossilized_dino",
+                      "displayName":  "Fossilized Dino",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fossilized_drake",
+                      "slot":  16,
+                      "item":  "cobblemon:fossilized_drake",
+                      "displayName":  "Fossilized Drake",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fossilized_fish",
+                      "slot":  19,
+                      "item":  "cobblemon:fossilized_fish",
+                      "displayName":  "Fossilized Fish",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "helix_fossil",
+                      "slot":  20,
+                      "item":  "cobblemon:helix_fossil",
+                      "displayName":  "Helix Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "jaw_fossil",
+                      "slot":  21,
+                      "item":  "cobblemon:jaw_fossil",
+                      "displayName":  "Jaw Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "old_amber_fossil",
+                      "slot":  22,
+                      "item":  "cobblemon:old_amber_fossil",
+                      "displayName":  "Old Amber Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "plume_fossil",
+                      "slot":  23,
+                      "item":  "cobblemon:plume_fossil",
+                      "displayName":  "Plume Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "root_fossil",
+                      "slot":  24,
+                      "item":  "cobblemon:root_fossil",
+                      "displayName":  "Root Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "sail_fossil",
+                      "slot":  25,
+                      "item":  "cobblemon:sail_fossil",
+                      "displayName":  "Sail Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "skull_fossil",
+                      "slot":  28,
+                      "item":  "cobblemon:skull_fossil",
+                      "displayName":  "Skull Fossil",
+                      "amount":  1,
+                      "buyPrice":  12000,
+                      "sellPrice":  3000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

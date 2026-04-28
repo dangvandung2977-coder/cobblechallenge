@@ -1,0 +1,26 @@
+﻿{
+    "id":  "tms_trs",
+    "displayName":  "TMs / TRs",
+    "icon":  "minecraft:paper",
+    "slot":  25,
+    "rows":  6,
+    "permission":  "cobbleshop.category.tms_trs",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "automaton_armor_trim_smithing_template",
+                      "slot":  10,
+                      "item":  "cobblemon:automaton_armor_trim_smithing_template",
+                      "displayName":  "Automaton Armor Trim Smithing Template",
+                      "amount":  1,
+                      "buyPrice":  7500,
+                      "sellPrice":  1875,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

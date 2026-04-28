@@ -1,0 +1,53 @@
+﻿{
+    "id":  "minecraft_blocks",
+    "displayName":  "Minecraft Blocks",
+    "icon":  "minecraft:stone",
+    "slot":  22,
+    "rows":  6,
+    "permission":  "cobbleshop.category.minecraft_blocks",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "stone",
+                      "slot":  10,
+                      "item":  "minecraft:stone",
+                      "displayName":  "Stone",
+                      "amount":  64,
+                      "buyPrice":  320,
+                      "sellPrice":  64,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "oak_log",
+                      "slot":  11,
+                      "item":  "minecraft:oak_log",
+                      "displayName":  "Oak Log",
+                      "amount":  32,
+                      "buyPrice":  480,
+                      "sellPrice":  96,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "glass",
+                      "slot":  12,
+                      "item":  "minecraft:glass",
+                      "displayName":  "Glass",
+                      "amount":  32,
+                      "buyPrice":  400,
+                      "sellPrice":  80,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

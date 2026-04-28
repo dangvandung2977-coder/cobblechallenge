@@ -1,0 +1,26 @@
+﻿{
+    "id":  "fossil",
+    "species":  [
+                    "aerodactyl",
+                    "amaura",
+                    "anorith",
+                    "archen",
+                    "archeops",
+                    "armaldo",
+                    "aurorus",
+                    "bastiodon",
+                    "carracosta",
+                    "cradily",
+                    "cranidos",
+                    "kabuto",
+                    "kabutops",
+                    "lileep",
+                    "omanyte",
+                    "omastar",
+                    "rampardos",
+                    "shieldon",
+                    "tirtouga",
+                    "tyrantrum",
+                    "tyrunt"
+                ]
+}

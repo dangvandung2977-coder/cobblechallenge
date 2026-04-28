@@ -262,7 +262,8 @@ Moi Pokemon nen co:
 Quan trong:
 
 - `species` khong duoc rong.
-- Pokemon co form nen viet ro `species` + `form`, vi du `"species": "rotom", "form": "wash"`. Loader van tu normalize mot so alias cu cua Rotom nhu `rotomwash`, `rotomheat`, `rotomfrost`, `rotomfan`, `rotommow`.
+- Pokemon co form nen viet ro `species` + `form`, vi du `"species": "rotom", "form": "wash"`. Loader se ep ca form va visual aspects cua form do, nen Rotom-Wash se co `wash-appliance` khi nem ra battle. Neu datapack/custom model can aspect rieng, them field `aspects`, vi du `"aspects": ["wash-appliance"]`.
+- Loader van tu normalize mot so alias cu cua Rotom nhu `rotomwash`, `rotomheat`, `rotomfrost`, `rotomfan`, `rotommow`, nhung team moi nen dung `species` + `form` cho de debug.
 - `moves` khong duoc rong.
 - Tong EV <= 510.
 - Moi EV tu 0 den 252.
@@ -668,6 +669,7 @@ config/cobblemonchallenge/rank-bots/teams/doubles/gold/gold-vgc-tailwind-balance
     {
       "species": "rotom",
       "form": "wash",
+      "aspects": ["wash-appliance"],
       "level": 50,
       "ability": "levitate",
       "nature": "modest",
@@ -766,7 +768,7 @@ Pokemon nen co:
 - Pokemon thieu `species`.
 - Pokemon thieu `moves`.
 - `item` sai id registry. Nen dung `cobblemon:life_orb` thay vi doan ten tu do; cac id viet lien pho bien van duoc normalize nhung khong nen dua vao khi tao team moi.
-- Form viet gop vao species khong chuan. Nen dung `"species": "rotom", "form": "wash"` thay vi `rotomwash`.
+- Form viet gop vao species khong chuan. Nen dung `"species": "rotom", "form": "wash"` thay vi `rotomwash`. Neu model van ra base form, them dung aspect cua Cobblemon vao `aspects`, vi du Rotom-Wash la `["wash-appliance"]`, Rotom-Heat la `["heat-appliance"]`, Rotom-Frost la `["frost-appliance"]`, Rotom-Fan la `["fan-appliance"]`, Rotom-Mow la `["mow-appliance"]`.
 - EV tong vuot 510.
 - Mot stat EV vuot 252.
 - IV nam ngoai 0 den 31.

@@ -1,0 +1,58 @@
+{
+  "id": "gen1_crate",
+  "displayName": "Gen 1 Crate",
+  "icon": "cobblemon:poke_ball",
+  "slot": 10,
+  "requiredKey": "gen1_key",
+  "permission": "pokecrate.open.gen1",
+  "enabled": true,
+  "broadcastRareRewards": true,
+  "pity": {
+    "enabled": true,
+    "guaranteedRareAfter": 80,
+    "guaranteedShinyAfter": 150
+  },
+  "rewards": [
+    {
+      "id": "gen1_random",
+      "type": "pokemon",
+      "pool": "gen1",
+      "chance": 78.0,
+      "levelMin": 5,
+      "levelMax": 35,
+      "shiny": false,
+      "shinyChance": 0.02,
+      "minIvs": 10,
+      "rarity": "common"
+    },
+    {
+      "id": "gen1_shiny",
+      "type": "pokemon",
+      "pool": "gen1",
+      "chance": 2.0,
+      "levelMin": 20,
+      "levelMax": 45,
+      "shiny": true,
+      "minIvs": 15,
+      "perfectIvs": 1,
+      "rarity": "shiny",
+      "broadcast": true
+    },
+    {
+      "id": "ultra_balls",
+      "type": "item",
+      "item": "cobblemon:ultra_ball",
+      "amount": 8,
+      "chance": 10.0,
+      "rarity": "uncommon"
+    },
+    {
+      "id": "gen_money",
+      "type": "money",
+      "amountMin": 500,
+      "amountMax": 2500,
+      "chance": 10.0,
+      "rarity": "common"
+    }
+  ]
+}

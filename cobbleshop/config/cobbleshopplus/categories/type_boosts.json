@@ -1,0 +1,281 @@
+﻿{
+    "id":  "type_boosts",
+    "displayName":  "Type Gems / Plates",
+    "icon":  "cobblemon:fire_gem",
+    "slot":  29,
+    "rows":  6,
+    "permission":  "cobbleshop.category.type_boosts",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "bug_gem",
+                      "slot":  10,
+                      "item":  "cobblemon:bug_gem",
+                      "displayName":  "Bug Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "dark_gem",
+                      "slot":  11,
+                      "item":  "cobblemon:dark_gem",
+                      "displayName":  "Dark Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "dragon_gem",
+                      "slot":  12,
+                      "item":  "cobblemon:dragon_gem",
+                      "displayName":  "Dragon Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "electric_gem",
+                      "slot":  13,
+                      "item":  "cobblemon:electric_gem",
+                      "displayName":  "Electric Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fairy_gem",
+                      "slot":  14,
+                      "item":  "cobblemon:fairy_gem",
+                      "displayName":  "Fairy Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fighting_gem",
+                      "slot":  15,
+                      "item":  "cobblemon:fighting_gem",
+                      "displayName":  "Fighting Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fire_gem",
+                      "slot":  16,
+                      "item":  "cobblemon:fire_gem",
+                      "displayName":  "Fire Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "flying_gem",
+                      "slot":  19,
+                      "item":  "cobblemon:flying_gem",
+                      "displayName":  "Flying Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ghost_gem",
+                      "slot":  20,
+                      "item":  "cobblemon:ghost_gem",
+                      "displayName":  "Ghost Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "grass_gem",
+                      "slot":  21,
+                      "item":  "cobblemon:grass_gem",
+                      "displayName":  "Grass Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ground_gem",
+                      "slot":  22,
+                      "item":  "cobblemon:ground_gem",
+                      "displayName":  "Ground Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ice_gem",
+                      "slot":  23,
+                      "item":  "cobblemon:ice_gem",
+                      "displayName":  "Ice Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "normal_gem",
+                      "slot":  24,
+                      "item":  "cobblemon:normal_gem",
+                      "displayName":  "Normal Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "poison_gem",
+                      "slot":  25,
+                      "item":  "cobblemon:poison_gem",
+                      "displayName":  "Poison Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "psychic_gem",
+                      "slot":  28,
+                      "item":  "cobblemon:psychic_gem",
+                      "displayName":  "Psychic Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rock_gem",
+                      "slot":  29,
+                      "item":  "cobblemon:rock_gem",
+                      "displayName":  "Rock Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "steel_gem",
+                      "slot":  30,
+                      "item":  "cobblemon:steel_gem",
+                      "displayName":  "Steel Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "water_gem",
+                      "slot":  31,
+                      "item":  "cobblemon:water_gem",
+                      "displayName":  "Water Gem",
+                      "amount":  1,
+                      "buyPrice":  3000,
+                      "sellPrice":  750,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

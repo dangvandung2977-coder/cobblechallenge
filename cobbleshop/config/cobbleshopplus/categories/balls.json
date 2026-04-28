@@ -1,0 +1,776 @@
+﻿{
+    "id":  "balls",
+    "displayName":  "Poke Balls",
+    "icon":  "cobblemon:poke_ball",
+    "slot":  10,
+    "rows":  6,
+    "permission":  "cobbleshop.category.balls",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "ancient_azure_ball",
+                      "slot":  10,
+                      "item":  "cobblemon:ancient_azure_ball",
+                      "displayName":  "Ancient Azure Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_citrine_ball",
+                      "slot":  11,
+                      "item":  "cobblemon:ancient_citrine_ball",
+                      "displayName":  "Ancient Citrine Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_feather_ball",
+                      "slot":  12,
+                      "item":  "cobblemon:ancient_feather_ball",
+                      "displayName":  "Ancient Feather Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_gigaton_ball",
+                      "slot":  13,
+                      "item":  "cobblemon:ancient_gigaton_ball",
+                      "displayName":  "Ancient Gigaton Ball",
+                      "amount":  1,
+                      "buyPrice":  1200,
+                      "sellPrice":  300,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_great_ball",
+                      "slot":  14,
+                      "item":  "cobblemon:ancient_great_ball",
+                      "displayName":  "Ancient Great Ball",
+                      "amount":  1,
+                      "buyPrice":  600,
+                      "sellPrice":  150,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_heavy_ball",
+                      "slot":  15,
+                      "item":  "cobblemon:ancient_heavy_ball",
+                      "displayName":  "Ancient Heavy Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_ivory_ball",
+                      "slot":  16,
+                      "item":  "cobblemon:ancient_ivory_ball",
+                      "displayName":  "Ancient Ivory Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_jet_ball",
+                      "slot":  19,
+                      "item":  "cobblemon:ancient_jet_ball",
+                      "displayName":  "Ancient Jet Ball",
+                      "amount":  1,
+                      "buyPrice":  1200,
+                      "sellPrice":  300,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_leaden_ball",
+                      "slot":  20,
+                      "item":  "cobblemon:ancient_leaden_ball",
+                      "displayName":  "Ancient Leaden Ball",
+                      "amount":  1,
+                      "buyPrice":  600,
+                      "sellPrice":  150,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_origin_ball",
+                      "slot":  21,
+                      "item":  "cobblemon:ancient_origin_ball",
+                      "displayName":  "Ancient Origin Ball",
+                      "amount":  1,
+                      "buyPrice":  100000,
+                      "sellPrice":  25000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_poke_ball",
+                      "slot":  22,
+                      "item":  "cobblemon:ancient_poke_ball",
+                      "displayName":  "Ancient Poke Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_roseate_ball",
+                      "slot":  23,
+                      "item":  "cobblemon:ancient_roseate_ball",
+                      "displayName":  "Ancient Roseate Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_slate_ball",
+                      "slot":  24,
+                      "item":  "cobblemon:ancient_slate_ball",
+                      "displayName":  "Ancient Slate Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_ultra_ball",
+                      "slot":  25,
+                      "item":  "cobblemon:ancient_ultra_ball",
+                      "displayName":  "Ancient Ultra Ball",
+                      "amount":  1,
+                      "buyPrice":  1200,
+                      "sellPrice":  300,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_verdant_ball",
+                      "slot":  28,
+                      "item":  "cobblemon:ancient_verdant_ball",
+                      "displayName":  "Ancient Verdant Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ancient_wing_ball",
+                      "slot":  29,
+                      "item":  "cobblemon:ancient_wing_ball",
+                      "displayName":  "Ancient Wing Ball",
+                      "amount":  1,
+                      "buyPrice":  600,
+                      "sellPrice":  150,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "azure_ball",
+                      "slot":  30,
+                      "item":  "cobblemon:azure_ball",
+                      "displayName":  "Azure Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "beast_ball",
+                      "slot":  31,
+                      "item":  "cobblemon:beast_ball",
+                      "displayName":  "Beast Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "cherish_ball",
+                      "slot":  32,
+                      "item":  "cobblemon:cherish_ball",
+                      "displayName":  "Cherish Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "citrine_ball",
+                      "slot":  33,
+                      "item":  "cobblemon:citrine_ball",
+                      "displayName":  "Citrine Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "dive_ball",
+                      "slot":  34,
+                      "item":  "cobblemon:dive_ball",
+                      "displayName":  "Dive Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "dream_ball",
+                      "slot":  37,
+                      "item":  "cobblemon:dream_ball",
+                      "displayName":  "Dream Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "dusk_ball",
+                      "slot":  38,
+                      "item":  "cobblemon:dusk_ball",
+                      "displayName":  "Dusk Ball",
+                      "amount":  1,
+                      "buyPrice":  1500,
+                      "sellPrice":  375,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "fast_ball",
+                      "slot":  39,
+                      "item":  "cobblemon:fast_ball",
+                      "displayName":  "Fast Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "friend_ball",
+                      "slot":  40,
+                      "item":  "cobblemon:friend_ball",
+                      "displayName":  "Friend Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "great_ball",
+                      "slot":  41,
+                      "item":  "cobblemon:great_ball",
+                      "displayName":  "Great Ball",
+                      "amount":  1,
+                      "buyPrice":  600,
+                      "sellPrice":  150,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "heal_ball",
+                      "slot":  42,
+                      "item":  "cobblemon:heal_ball",
+                      "displayName":  "Heal Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "heavy_ball",
+                      "slot":  43,
+                      "item":  "cobblemon:heavy_ball",
+                      "displayName":  "Heavy Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "iron_ball",
+                      "slot":  10,
+                      "item":  "cobblemon:iron_ball",
+                      "displayName":  "Iron Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "level_ball",
+                      "slot":  11,
+                      "item":  "cobblemon:level_ball",
+                      "displayName":  "Level Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "light_ball",
+                      "slot":  12,
+                      "item":  "cobblemon:light_ball",
+                      "displayName":  "Light Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "love_ball",
+                      "slot":  13,
+                      "item":  "cobblemon:love_ball",
+                      "displayName":  "Love Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "lure_ball",
+                      "slot":  14,
+                      "item":  "cobblemon:lure_ball",
+                      "displayName":  "Lure Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "luxury_ball",
+                      "slot":  15,
+                      "item":  "cobblemon:luxury_ball",
+                      "displayName":  "Luxury Ball",
+                      "amount":  1,
+                      "buyPrice":  1500,
+                      "sellPrice":  375,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "master_ball",
+                      "slot":  16,
+                      "item":  "cobblemon:master_ball",
+                      "displayName":  "Master Ball",
+                      "amount":  1,
+                      "buyPrice":  100000,
+                      "sellPrice":  25000,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "moon_ball",
+                      "slot":  19,
+                      "item":  "cobblemon:moon_ball",
+                      "displayName":  "Moon Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "nest_ball",
+                      "slot":  20,
+                      "item":  "cobblemon:nest_ball",
+                      "displayName":  "Nest Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "net_ball",
+                      "slot":  21,
+                      "item":  "cobblemon:net_ball",
+                      "displayName":  "Net Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "park_ball",
+                      "slot":  22,
+                      "item":  "cobblemon:park_ball",
+                      "displayName":  "Park Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "poke_ball",
+                      "slot":  23,
+                      "item":  "cobblemon:poke_ball",
+                      "displayName":  "Poke Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "premier_ball",
+                      "slot":  24,
+                      "item":  "cobblemon:premier_ball",
+                      "displayName":  "Premier Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "quick_ball",
+                      "slot":  25,
+                      "item":  "cobblemon:quick_ball",
+                      "displayName":  "Quick Ball",
+                      "amount":  1,
+                      "buyPrice":  1500,
+                      "sellPrice":  375,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "repeat_ball",
+                      "slot":  28,
+                      "item":  "cobblemon:repeat_ball",
+                      "displayName":  "Repeat Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "roseate_ball",
+                      "slot":  29,
+                      "item":  "cobblemon:roseate_ball",
+                      "displayName":  "Roseate Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "safari_ball",
+                      "slot":  30,
+                      "item":  "cobblemon:safari_ball",
+                      "displayName":  "Safari Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "slate_ball",
+                      "slot":  31,
+                      "item":  "cobblemon:slate_ball",
+                      "displayName":  "Slate Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "smoke_ball",
+                      "slot":  32,
+                      "item":  "cobblemon:smoke_ball",
+                      "displayName":  "Smoke Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "sport_ball",
+                      "slot":  33,
+                      "item":  "cobblemon:sport_ball",
+                      "displayName":  "Sport Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "timer_ball",
+                      "slot":  34,
+                      "item":  "cobblemon:timer_ball",
+                      "displayName":  "Timer Ball",
+                      "amount":  1,
+                      "buyPrice":  1500,
+                      "sellPrice":  375,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ultra_ball",
+                      "slot":  37,
+                      "item":  "cobblemon:ultra_ball",
+                      "displayName":  "Ultra Ball",
+                      "amount":  1,
+                      "buyPrice":  1200,
+                      "sellPrice":  300,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "verdant_ball",
+                      "slot":  38,
+                      "item":  "cobblemon:verdant_ball",
+                      "displayName":  "Verdant Ball",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

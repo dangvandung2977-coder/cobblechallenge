@@ -1,0 +1,32 @@
+﻿{
+    "id":  "starter",
+    "species":  [
+                    "bulbasaur",
+                    "charmander",
+                    "chespin",
+                    "chikorita",
+                    "chimchar",
+                    "cyndaquil",
+                    "fennekin",
+                    "froakie",
+                    "fuecoco",
+                    "grookey",
+                    "litten",
+                    "mudkip",
+                    "oshawott",
+                    "piplup",
+                    "popplio",
+                    "quaxly",
+                    "rowlet",
+                    "scorbunny",
+                    "snivy",
+                    "sobble",
+                    "sprigatito",
+                    "squirtle",
+                    "tepig",
+                    "torchic",
+                    "totodile",
+                    "treecko",
+                    "turtwig"
+                ]
+}

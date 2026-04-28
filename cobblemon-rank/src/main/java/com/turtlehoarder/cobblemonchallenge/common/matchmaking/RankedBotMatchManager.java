@@ -25,7 +25,9 @@ import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotTeamStrategyPlan
 import com.turtlehoarder.cobblemonchallenge.common.util.ChallengeUtil;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -120,6 +122,62 @@ public class RankedBotMatchManager {
             return BotStartResult.failure("Unable to schedule match. Check arena/server state.");
         }
         player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Starting practice match against " + String.valueOf(Formatting.AQUA) + request.botName() + String.valueOf(Formatting.GRAY) + " (" + safeRank.name() + " " + format.name() + ")")), false);
+        return BotStartResult.success(request.botName());
+    }
+
+    public BotStartResult startDirectBotTeamBattle(ServerPlayerEntity player, String teamId, int level, boolean preview) {
+        if (player == null) {
+            return BotStartResult.failure("Only players can start a trainer test.");
+        }
+        if (teamId == null || teamId.isBlank()) {
+            return BotStartResult.failure("Missing team id.");
+        }
+        if (ChallengeUtil.isPlayerInAnyBattle(player)) {
+            return BotStartResult.failure("Cannot start trainer test while in battle.");
+        }
+        CombatRankConfig rankConfig = CombatRankManager.INSTANCE.getConfig();
+        if (rankConfig == null || !rankConfig.isEnabled()) {
+            return BotStartResult.failure("Combat Rank is disabled or not initialized.");
+        }
+        BotTeam team = BotTeamService.INSTANCE.getTeam(teamId);
+        if (team == null) {
+            return BotStartResult.failure("No loaded valid rank bot team found for id " + teamId + ".");
+        }
+        ChallengeFormat format = this.parseTeamFormat(team.getFormat());
+        if (format == null) {
+            return BotStartResult.failure("Team " + team.getId() + " has an invalid format.");
+        }
+        if (team.getPokemon().size() < format.getTotalPokemonSelected()) {
+            return BotStartResult.failure("Team " + team.getId() + " does not contain enough Pokemon for " + format.name() + ".");
+        }
+        CombatRank safeRank = team.getRank() == null ? CombatRankManager.INSTANCE.getRankForQueue(player, format) : team.getRank();
+        CombatRankConfig.BotFallbackConfig botConfig = rankConfig.getBotFallbackConfig();
+        BotChallengeRequest request = new BotChallengeRequest(
+            UUID.randomUUID().toString().replace("-", ""),
+            player,
+            Math.max(1, level),
+            preview,
+            format,
+            BattleQueueType.RANKED,
+            safeRank,
+            CombatRankManager.INSTANCE.getEloForQueue(player, format),
+            this.randomTrainerName(),
+            team,
+            botConfig.getAiSkill(safeRank),
+            botConfig.getEloWinMultiplier(),
+            botConfig.getEloLossMultiplier(),
+            System.currentTimeMillis()
+        );
+        if (!this.prepareBotEntity(request, (ServerWorld)player.getWorld())) {
+            return BotStartResult.failure("Could not prepare team " + team.getId() + ". Check species/forms/moves/items.");
+        }
+        MatchmakingManager.INSTANCE.removeFromQueue(player.getUuid());
+        boolean scheduled = ArenaMatchManager.INSTANCE.scheduleBotMatch(request);
+        if (!scheduled) {
+            this.discardBot(request);
+            return BotStartResult.failure("Unable to schedule match. Check arena/server state.");
+        }
+        player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.GOLD) + "Starting practice match against " + String.valueOf(Formatting.AQUA) + request.botName() + String.valueOf(Formatting.GRAY) + " using team " + team.getId())), false);
         return BotStartResult.success(request.botName());
     }
 
@@ -370,24 +428,71 @@ public class RankedBotMatchManager {
         return online == null ? fallback : online;
     }
 
+    private ChallengeFormat parseTeamFormat(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        for (ChallengeFormat format : ChallengeFormat.values()) {
+            if (format.name().equals(value) || format.name().equalsIgnoreCase(value)) {
+                return format;
+            }
+        }
+        return null;
+    }
+
     private void applyResolvedForm(Pokemon pokemon, BotPokemonSpec pokemonSpec) {
         if (pokemon == null || pokemonSpec == null) {
             return;
         }
         String formId = pokemonSpec.getResolvedForm();
-        if (formId == null || formId.isBlank()) {
-            return;
+        FormData form = this.resolvePokemonForm(pokemon, formId);
+        LinkedHashSet<String> forcedAspects = new LinkedHashSet<>(pokemon.getForcedAspects());
+        for (String aspect : pokemonSpec.getAspects()) {
+            if (aspect != null && !aspect.isBlank()) {
+                forcedAspects.add(aspect.trim());
+            }
         }
-        FormData form = pokemon.getSpecies().getFormByShowdownId(formId);
-        if (form == null) {
-            form = pokemon.getSpecies().getFormByName(formId);
-        }
-        if (form == null) {
+        if (form != null) {
+            pokemon.setForm(form);
+            forcedAspects.addAll(form.getAspects());
+        } else if (formId != null && !formId.isBlank()) {
             CobblemonChallenge.LOGGER.warn("Could not resolve form {} for ranked opponent Pokemon {}", formId, pokemonSpec.getResolvedSpecies());
-            return;
         }
-        pokemon.setForm(form);
+        if (!forcedAspects.isEmpty()) {
+            pokemon.setForcedAspects(forcedAspects);
+        }
         pokemon.updateAspects();
+        pokemon.updateForm();
+    }
+
+    private FormData resolvePokemonForm(Pokemon pokemon, String formId) {
+        if (pokemon == null || formId == null || formId.isBlank()) {
+            return null;
+        }
+        String normalized = compactKey(formId);
+        if (normalized.isBlank() || "normal".equals(normalized) || "base".equals(normalized) || "standard".equals(normalized)) {
+            return pokemon.getSpecies().getStandardForm();
+        }
+        for (FormData candidate : pokemon.getSpecies().getForms()) {
+            if (candidate == null) {
+                continue;
+            }
+            if (compactKey(candidate.formOnlyShowdownId()).equals(normalized)
+                || compactKey(candidate.showdownId()).equals(normalized)
+                || compactKey(candidate.getName()).equals(normalized)) {
+                return candidate;
+            }
+            for (String aspect : candidate.getAspects()) {
+                if (compactKey(aspect).equals(normalized)) {
+                    return candidate;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String compactKey(String value) {
+        return value == null ? "" : value.toLowerCase(Locale.ROOT).replace(":", "").replace("_", "").replace("-", "").replace(" ", "");
     }
 
     private String randomTrainerName() {

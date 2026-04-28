@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleshopplus",
+  "version": "${version}",
+  "name": "CobbleShopPlus",
+  "description": "Server-side vanilla chest GUI shops and crates for Cobblemon servers.",
+  "authors": [
+    "Codex"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.yourname.cobbleshopplus.CobbleShopPlusMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "cobblemon": ">=1.7.3",
+    "cobbledollars": "*"
+  }
+}

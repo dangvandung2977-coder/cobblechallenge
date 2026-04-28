@@ -1,0 +1,26 @@
+﻿{
+    "id":  "mythical",
+    "species":  [
+                    "arceus",
+                    "celebi",
+                    "darkrai",
+                    "deoxys",
+                    "diancie",
+                    "genesect",
+                    "hoopa",
+                    "jirachi",
+                    "keldeo",
+                    "magearna",
+                    "manaphy",
+                    "marshadow",
+                    "meloetta",
+                    "mew",
+                    "pecharunt",
+                    "phione",
+                    "shaymin",
+                    "victini",
+                    "volcanion",
+                    "zarude",
+                    "zeraora"
+                ]
+}

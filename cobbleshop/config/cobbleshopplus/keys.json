@@ -1,0 +1,34 @@
+{
+  "keys": {
+    "gen1_key": {
+      "displayName": "Gen 1 Crate Key",
+      "icon": "minecraft:tripwire_hook",
+      "virtual": true
+    },
+    "shiny_key": {
+      "displayName": "Shiny Crate Key",
+      "icon": "minecraft:amethyst_shard",
+      "virtual": true
+    },
+    "legend_key": {
+      "displayName": "Legend Crate Key",
+      "icon": "minecraft:nether_star",
+      "virtual": true
+    },
+    "money_key": {
+      "displayName": "Money Crate Key",
+      "icon": "minecraft:gold_ingot",
+      "virtual": true
+    },
+    "ball_key": {
+      "displayName": "Ball Crate Key",
+      "icon": "cobblemon:poke_ball",
+      "virtual": true
+    },
+    "item_key": {
+      "displayName": "Item Crate Key",
+      "icon": "minecraft:chest",
+      "virtual": true
+    }
+  }
+}

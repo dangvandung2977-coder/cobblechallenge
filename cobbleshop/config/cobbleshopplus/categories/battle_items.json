@@ -1,0 +1,131 @@
+﻿{
+    "id":  "battle_items",
+    "displayName":  "Battle Items",
+    "icon":  "cobblemon:x_attack",
+    "slot":  15,
+    "rows":  6,
+    "permission":  "cobbleshop.category.battle_items",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "dire_hit",
+                      "slot":  10,
+                      "item":  "cobblemon:dire_hit",
+                      "displayName":  "Dire Hit",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "guard_spec",
+                      "slot":  11,
+                      "item":  "cobblemon:guard_spec",
+                      "displayName":  "Guard Spec",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "x_accuracy",
+                      "slot":  12,
+                      "item":  "cobblemon:x_accuracy",
+                      "displayName":  "X Accuracy",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "x_attack",
+                      "slot":  13,
+                      "item":  "cobblemon:x_attack",
+                      "displayName":  "X Attack",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "x_defence",
+                      "slot":  14,
+                      "item":  "cobblemon:x_defence",
+                      "displayName":  "X Defence",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "x_special_attack",
+                      "slot":  15,
+                      "item":  "cobblemon:x_special_attack",
+                      "displayName":  "X Special Attack",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "x_special_defence",
+                      "slot":  16,
+                      "item":  "cobblemon:x_special_defence",
+                      "displayName":  "X Special Defence",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "x_speed",
+                      "slot":  19,
+                      "item":  "cobblemon:x_speed",
+                      "displayName":  "X Speed",
+                      "amount":  1,
+                      "buyPrice":  800,
+                      "sellPrice":  200,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}

@@ -1,0 +1,1121 @@
+﻿{
+    "id":  "berries",
+    "displayName":  "Berries",
+    "icon":  "cobblemon:oran_berry",
+    "slot":  11,
+    "rows":  6,
+    "permission":  "cobbleshop.category.berries",
+    "enabled":  true,
+    "items":  [
+                  {
+                      "id":  "aguav_berry",
+                      "slot":  10,
+                      "item":  "cobblemon:aguav_berry",
+                      "displayName":  "Aguav Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "apicot_berry",
+                      "slot":  11,
+                      "item":  "cobblemon:apicot_berry",
+                      "displayName":  "Apicot Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "aspear_berry",
+                      "slot":  12,
+                      "item":  "cobblemon:aspear_berry",
+                      "displayName":  "Aspear Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "babiri_berry",
+                      "slot":  13,
+                      "item":  "cobblemon:babiri_berry",
+                      "displayName":  "Babiri Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "belue_berry",
+                      "slot":  14,
+                      "item":  "cobblemon:belue_berry",
+                      "displayName":  "Belue Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "berry_juice",
+                      "slot":  15,
+                      "item":  "cobblemon:berry_juice",
+                      "displayName":  "Berry Juice",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "berry_sweet",
+                      "slot":  16,
+                      "item":  "cobblemon:berry_sweet",
+                      "displayName":  "Berry Sweet",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "bluk_berry",
+                      "slot":  19,
+                      "item":  "cobblemon:bluk_berry",
+                      "displayName":  "Bluk Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "candied_berry",
+                      "slot":  20,
+                      "item":  "cobblemon:candied_berry",
+                      "displayName":  "Candied Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "charti_berry",
+                      "slot":  21,
+                      "item":  "cobblemon:charti_berry",
+                      "displayName":  "Charti Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "cheri_berry",
+                      "slot":  22,
+                      "item":  "cobblemon:cheri_berry",
+                      "displayName":  "Cheri Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "chesto_berry",
+                      "slot":  23,
+                      "item":  "cobblemon:chesto_berry",
+                      "displayName":  "Chesto Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "chilan_berry",
+                      "slot":  24,
+                      "item":  "cobblemon:chilan_berry",
+                      "displayName":  "Chilan Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "chople_berry",
+                      "slot":  25,
+                      "item":  "cobblemon:chople_berry",
+                      "displayName":  "Chople Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "coba_berry",
+                      "slot":  28,
+                      "item":  "cobblemon:coba_berry",
+                      "displayName":  "Coba Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "colbur_berry",
+                      "slot":  29,
+                      "item":  "cobblemon:colbur_berry",
+                      "displayName":  "Colbur Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "cornn_berry",
+                      "slot":  30,
+                      "item":  "cobblemon:cornn_berry",
+                      "displayName":  "Cornn Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "custap_berry",
+                      "slot":  31,
+                      "item":  "cobblemon:custap_berry",
+                      "displayName":  "Custap Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "durin_berry",
+                      "slot":  32,
+                      "item":  "cobblemon:durin_berry",
+                      "displayName":  "Durin Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "eggant_berry",
+                      "slot":  33,
+                      "item":  "cobblemon:eggant_berry",
+                      "displayName":  "Eggant Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "enigma_berry",
+                      "slot":  34,
+                      "item":  "cobblemon:enigma_berry",
+                      "displayName":  "Enigma Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "figy_berry",
+                      "slot":  37,
+                      "item":  "cobblemon:figy_berry",
+                      "displayName":  "Figy Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "ganlon_berry",
+                      "slot":  38,
+                      "item":  "cobblemon:ganlon_berry",
+                      "displayName":  "Ganlon Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "grepa_berry",
+                      "slot":  39,
+                      "item":  "cobblemon:grepa_berry",
+                      "displayName":  "Grepa Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "haban_berry",
+                      "slot":  40,
+                      "item":  "cobblemon:haban_berry",
+                      "displayName":  "Haban Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "hondew_berry",
+                      "slot":  41,
+                      "item":  "cobblemon:hondew_berry",
+                      "displayName":  "Hondew Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "hopo_berry",
+                      "slot":  42,
+                      "item":  "cobblemon:hopo_berry",
+                      "displayName":  "Hopo Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "iapapa_berry",
+                      "slot":  43,
+                      "item":  "cobblemon:iapapa_berry",
+                      "displayName":  "Iapapa Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "jaboca_berry",
+                      "slot":  10,
+                      "item":  "cobblemon:jaboca_berry",
+                      "displayName":  "Jaboca Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "kasib_berry",
+                      "slot":  11,
+                      "item":  "cobblemon:kasib_berry",
+                      "displayName":  "Kasib Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "kebia_berry",
+                      "slot":  12,
+                      "item":  "cobblemon:kebia_berry",
+                      "displayName":  "Kebia Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "kee_berry",
+                      "slot":  13,
+                      "item":  "cobblemon:kee_berry",
+                      "displayName":  "Kee Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "kelpsy_berry",
+                      "slot":  14,
+                      "item":  "cobblemon:kelpsy_berry",
+                      "displayName":  "Kelpsy Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "lansat_berry",
+                      "slot":  15,
+                      "item":  "cobblemon:lansat_berry",
+                      "displayName":  "Lansat Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "leppa_berry",
+                      "slot":  16,
+                      "item":  "cobblemon:leppa_berry",
+                      "displayName":  "Leppa Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "liechi_berry",
+                      "slot":  19,
+                      "item":  "cobblemon:liechi_berry",
+                      "displayName":  "Liechi Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "lum_berry",
+                      "slot":  20,
+                      "item":  "cobblemon:lum_berry",
+                      "displayName":  "Lum Berry",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "mago_berry",
+                      "slot":  21,
+                      "item":  "cobblemon:mago_berry",
+                      "displayName":  "Mago Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "magost_berry",
+                      "slot":  22,
+                      "item":  "cobblemon:magost_berry",
+                      "displayName":  "Magost Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "maranga_berry",
+                      "slot":  23,
+                      "item":  "cobblemon:maranga_berry",
+                      "displayName":  "Maranga Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "micle_berry",
+                      "slot":  24,
+                      "item":  "cobblemon:micle_berry",
+                      "displayName":  "Micle Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "nanab_berry",
+                      "slot":  25,
+                      "item":  "cobblemon:nanab_berry",
+                      "displayName":  "Nanab Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "nomel_berry",
+                      "slot":  28,
+                      "item":  "cobblemon:nomel_berry",
+                      "displayName":  "Nomel Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "occa_berry",
+                      "slot":  29,
+                      "item":  "cobblemon:occa_berry",
+                      "displayName":  "Occa Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "oran_berry",
+                      "slot":  30,
+                      "item":  "cobblemon:oran_berry",
+                      "displayName":  "Oran Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pamtre_berry",
+                      "slot":  31,
+                      "item":  "cobblemon:pamtre_berry",
+                      "displayName":  "Pamtre Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "passho_berry",
+                      "slot":  32,
+                      "item":  "cobblemon:passho_berry",
+                      "displayName":  "Passho Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "payapa_berry",
+                      "slot":  33,
+                      "item":  "cobblemon:payapa_berry",
+                      "displayName":  "Payapa Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pecha_berry",
+                      "slot":  34,
+                      "item":  "cobblemon:pecha_berry",
+                      "displayName":  "Pecha Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "persim_berry",
+                      "slot":  37,
+                      "item":  "cobblemon:persim_berry",
+                      "displayName":  "Persim Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "petaya_berry",
+                      "slot":  38,
+                      "item":  "cobblemon:petaya_berry",
+                      "displayName":  "Petaya Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pinap_berry",
+                      "slot":  39,
+                      "item":  "cobblemon:pinap_berry",
+                      "displayName":  "Pinap Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "pomeg_berry",
+                      "slot":  40,
+                      "item":  "cobblemon:pomeg_berry",
+                      "displayName":  "Pomeg Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "qualot_berry",
+                      "slot":  41,
+                      "item":  "cobblemon:qualot_berry",
+                      "displayName":  "Qualot Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rabuta_berry",
+                      "slot":  42,
+                      "item":  "cobblemon:rabuta_berry",
+                      "displayName":  "Rabuta Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rawst_berry",
+                      "slot":  43,
+                      "item":  "cobblemon:rawst_berry",
+                      "displayName":  "Rawst Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "razz_berry",
+                      "slot":  10,
+                      "item":  "cobblemon:razz_berry",
+                      "displayName":  "Razz Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rindo_berry",
+                      "slot":  11,
+                      "item":  "cobblemon:rindo_berry",
+                      "displayName":  "Rindo Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "roseli_berry",
+                      "slot":  12,
+                      "item":  "cobblemon:roseli_berry",
+                      "displayName":  "Roseli Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "rowap_berry",
+                      "slot":  13,
+                      "item":  "cobblemon:rowap_berry",
+                      "displayName":  "Rowap Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "salac_berry",
+                      "slot":  14,
+                      "item":  "cobblemon:salac_berry",
+                      "displayName":  "Salac Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "shuca_berry",
+                      "slot":  15,
+                      "item":  "cobblemon:shuca_berry",
+                      "displayName":  "Shuca Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "sitrus_berry",
+                      "slot":  16,
+                      "item":  "cobblemon:sitrus_berry",
+                      "displayName":  "Sitrus Berry",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "spelon_berry",
+                      "slot":  19,
+                      "item":  "cobblemon:spelon_berry",
+                      "displayName":  "Spelon Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "starf_berry",
+                      "slot":  20,
+                      "item":  "cobblemon:starf_berry",
+                      "displayName":  "Starf Berry",
+                      "amount":  1,
+                      "buyPrice":  300,
+                      "sellPrice":  75,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "strawberry_sweet",
+                      "slot":  21,
+                      "item":  "cobblemon:strawberry_sweet",
+                      "displayName":  "Strawberry Sweet",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "tamato_berry",
+                      "slot":  22,
+                      "item":  "cobblemon:tamato_berry",
+                      "displayName":  "Tamato Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "tanga_berry",
+                      "slot":  23,
+                      "item":  "cobblemon:tanga_berry",
+                      "displayName":  "Tanga Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "touga_berry",
+                      "slot":  24,
+                      "item":  "cobblemon:touga_berry",
+                      "displayName":  "Touga Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "wacan_berry",
+                      "slot":  25,
+                      "item":  "cobblemon:wacan_berry",
+                      "displayName":  "Wacan Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "watmel_berry",
+                      "slot":  28,
+                      "item":  "cobblemon:watmel_berry",
+                      "displayName":  "Watmel Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "wepear_berry",
+                      "slot":  29,
+                      "item":  "cobblemon:wepear_berry",
+                      "displayName":  "Wepear Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "wiki_berry",
+                      "slot":  30,
+                      "item":  "cobblemon:wiki_berry",
+                      "displayName":  "Wiki Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  },
+                  {
+                      "id":  "yache_berry",
+                      "slot":  31,
+                      "item":  "cobblemon:yache_berry",
+                      "displayName":  "Yache Berry",
+                      "amount":  1,
+                      "buyPrice":  80,
+                      "sellPrice":  20,
+                      "currency":  "COBBLEDOLLARS",
+                      "enabled":  true,
+                      "lore":  [
+                                   "Auto-generated from Cobblemon 1.7.3 item list",
+                                   "Admin can edit this price"
+                               ]
+                  }
+              ]
+}
