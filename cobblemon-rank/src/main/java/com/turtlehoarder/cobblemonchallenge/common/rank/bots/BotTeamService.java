@@ -21,7 +21,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class BotTeamService {
     public static final BotTeamService INSTANCE = new BotTeamService();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path ROOT = Path.of("config", "cobblemonchallenge", "rank-bots");
+    private static final Path ROOT = Path.of("config", CobblemonChallenge.MODID, "rank-bots");
     private static final Path CONFIG_PATH = ROOT.resolve("config.json");
     private static final Path TEAMS_ROOT = ROOT.resolve("teams");
     private final BotTeamLoader loader = new BotTeamLoader();
@@ -123,11 +123,91 @@ public class BotTeamService {
         if (!nonRecent.isEmpty()) {
             candidates = new ArrayList<>(nonRecent);
         }
-        candidates.sort(Comparator.comparingInt(BotTeam::getDifficultyWeight).reversed());
-        int topSize = Math.min(candidates.size(), Math.max(1, Math.min(5, Math.max(3, candidates.size() / 3))));
-        BotTeam selected = candidates.get(ThreadLocalRandom.current().nextInt(topSize));
-        String reason = (fallback ? "Selected one rank lower from " + rank.name() : "Selected from requested rank " + rank.name()) + " using top weighted candidates.";
+        candidates.sort(Comparator.comparingInt((BotTeam team) -> this.selectionScore(context, team)).reversed());
+        int topSize = this.topCandidateWindow(rank, candidates.size());
+        BotTeam selected = this.pickWeighted(candidates.subList(0, topSize), context);
+        String reason = (fallback ? "Selected one rank lower from " + rank.name() : "Selected from requested rank " + rank.name()) + " using top " + topSize + " weighted candidates.";
         return BotTeamSelectionResult.success(selected, reason, candidates.size());
+    }
+
+    private int selectionScore(BotTeamSelectionContext context, BotTeam team) {
+        int score = Math.max(0, team.getDifficultyWeight()) * 4 + Math.max(0, team.getEstimatedStrength()) * 3;
+        String requestedFormat = normalize(context.battleFormat());
+        String teamFormat = normalize(team.getFormat());
+        if (requestedFormat != null) {
+            score += requestedFormat.equals(teamFormat) ? 40 : 15;
+        }
+        String requestedDifficulty = normalize(context.difficultyMode());
+        String teamDifficulty = normalize(team.getMinDifficultyMode());
+        if (requestedDifficulty != null && requestedDifficulty.equals(teamDifficulty)) {
+            score += 20;
+        }
+        score += Math.min(25, team.getStrategyTags().size() * 4);
+        if (team.getAiPlan() != null) {
+            score += Math.min(18, team.getAiPlan().getOpenerTags().size() * 6);
+            score += Math.min(18, team.getAiPlan().getMoveRules().getMoveWeights().size() * 2);
+            score += Math.min(15, team.getAiPlan().getEarlyTurnPriorities().size() * 3);
+        }
+        if (groupForFormat(teamFormat) == BotTeam.BattleGroup.SINGLES) {
+            int protectCount = this.countTeamMove(team, "protect");
+            score -= protectCount * 18;
+            if (protectCount > 1) {
+                score -= (protectCount - 1) * 35;
+            }
+        }
+        return score;
+    }
+
+    private int topCandidateWindow(CombatRank rank, int candidateCount) {
+        if (candidateCount <= 1) {
+            return 1;
+        }
+        CombatRank safeRank = rank == null ? CombatRank.BRONZE : rank;
+        return Math.max(1, Math.min(candidateCount, switch (safeRank) {
+            case BRONZE -> 5;
+            case SILVER -> 4;
+            case GOLD, PLATINUM -> 3;
+            case DIAMOND, MASTER -> 2;
+            case LEGEND -> 1;
+        }));
+    }
+
+    private BotTeam pickWeighted(List<BotTeam> shortlist, BotTeamSelectionContext context) {
+        if (shortlist == null || shortlist.isEmpty()) {
+            return null;
+        }
+        if (shortlist.size() == 1) {
+            return shortlist.get(0);
+        }
+        int totalWeight = 0;
+        for (BotTeam team : shortlist) {
+            totalWeight += Math.max(1, this.selectionScore(context, team));
+        }
+        int roll = ThreadLocalRandom.current().nextInt(totalWeight);
+        int cumulative = 0;
+        for (BotTeam team : shortlist) {
+            cumulative += Math.max(1, this.selectionScore(context, team));
+            if (roll < cumulative) {
+                return team;
+            }
+        }
+        return shortlist.get(0);
+    }
+
+    private int countTeamMove(BotTeam team, String moveId) {
+        if (team == null || moveId == null || moveId.isBlank()) {
+            return 0;
+        }
+        String normalizedMove = normalize(moveId);
+        int count = 0;
+        for (BotPokemonSpec pokemon : team.getPokemon()) {
+            for (String move : pokemon.getMoves()) {
+                if (normalizedMove.equals(normalize(move))) {
+                    count++;
+                }
+            }
+        }
+        return count;
     }
 
     private Map<String, BotTeam> indexById(Map<CombatRank, List<BotTeam>> teamsByRank) {

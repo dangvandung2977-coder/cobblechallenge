@@ -98,6 +98,7 @@ public class BotTeamStrategyPlanner {
         if (this.hasTagOrRole(mon, "pivot")) {
             score += 30;
         }
+        score += this.teamPlanScore(team, mon);
         return score;
     }
 
@@ -112,7 +113,8 @@ public class BotTeamStrategyPlanner {
         if (this.hasTagOrRole(mon, "wall_break", "wallbreaker", "pressure")) {
             score += 30;
         }
-        return score;
+        score += this.openingTempoScore(team, mon, false);
+        return score - this.leadCommitmentPenalty(mon, false);
     }
 
     private int doublesLeadScore(BotTeam team, BotPokemonSpec mon) {
@@ -126,7 +128,8 @@ public class BotTeamStrategyPlanner {
         if (this.hasTagOrRole(mon, "support", "speed_control", "pivot")) {
             score += 45;
         }
-        return score;
+        score += this.openingTempoScore(team, mon, true);
+        return score - this.leadCommitmentPenalty(mon, true);
     }
 
     private int doublesPartnerScore(BotTeam team, BotPokemonSpec mon, BotPokemonSpec first) {
@@ -140,6 +143,7 @@ public class BotTeamStrategyPlanner {
         if (first != null && this.hasAnyMove(first, "earthquake") && this.hasTagOrRole(mon, "flying", "levitate")) {
             score += 45;
         }
+        score += this.teamPlanScore(team, mon) / 2;
         return score;
     }
 
@@ -212,8 +216,115 @@ public class BotTeamStrategyPlanner {
         if (this.hasAnyMove(mon, "protect")) {
             score += 10;
         }
+        score += this.teamPlanScore(team, mon);
         score += this.gimmickScore(mon);
         return score;
+    }
+
+    private int teamPlanScore(BotTeam team, BotPokemonSpec mon) {
+        int score = 0;
+        if (team.getAiPlan() != null) {
+            for (String priority : team.getAiPlan().getEarlyTurnPriorities()) {
+                if (this.hasTagOrRole(mon, priority)) {
+                    score += 16;
+                }
+            }
+            for (String priority : team.getAiPlan().getMidGamePriorities()) {
+                if (this.hasTagOrRole(mon, priority)) {
+                    score += 10;
+                }
+            }
+            for (String priority : team.getAiPlan().getLateGamePriorities()) {
+                if (this.hasTagOrRole(mon, priority)) {
+                    score += 8;
+                }
+            }
+            for (String role : team.getAiPlan().getPreserveRoles()) {
+                if (this.hasTagOrRole(mon, role)) {
+                    score += 12;
+                }
+            }
+            if (this.hasAnyListedMove(mon, team.getAiPlan().getMoveRules().getEarlySetupMoves())) {
+                score += 24;
+            }
+            if (this.hasAnyListedMove(mon, team.getAiPlan().getMoveRules().getPriorityMoves())) {
+                score += 14;
+            }
+            if (this.hasAnyListedMove(mon, team.getAiPlan().getMoveRules().getSpreadMoves())) {
+                score += 18;
+            }
+            String battleStyle = normalize(team.getAiPlan().getBattleStyle());
+            if (battleStyle.contains("aggressive")) {
+                if (this.hasTagOrRole(mon, "attacker", "wall_break", "pressure", "speed", "priority")) {
+                    score += 24;
+                }
+                score += this.speedEvScore(mon) / 2;
+            } else if (battleStyle.contains("tempo") || battleStyle.contains("balance")) {
+                if (this.hasTagOrRole(mon, "pivot", "support", "bulky")) {
+                    score += 18;
+                }
+                if (this.hasAnyMove(mon, "uturn", "voltswitch", "flipturn", "partingshot", "stealthrock", "spikes")) {
+                    score += 16;
+                }
+            }
+        }
+        if (team.getWinPlan() != null) {
+            for (String phase : team.getWinPlan().getEarlyGame()) {
+                if (this.hasTagOrRole(mon, phase)) {
+                    score += 10;
+                }
+            }
+            for (String phase : team.getWinPlan().getLateGame()) {
+                if (this.hasTagOrRole(mon, phase)) {
+                    score += 6;
+                }
+            }
+        }
+        return score;
+    }
+
+    private int openingTempoScore(BotTeam team, BotPokemonSpec mon, boolean doubles) {
+        int score = 0;
+        if (doubles) {
+            if (this.hasAnyMove(mon, "fakeout", "followme", "ragepowder", "tailwind", "trickroom")) {
+                score += 35;
+            }
+            if (this.hasAnyMove(mon, "protect", "wideguard", "quickguard")) {
+                score += 15;
+            }
+            if (team.getAiPlan() != null && team.getAiPlan().getProtectRules().useProtectInDoubles() && this.hasAnyMove(mon, "protect")) {
+                score += 12;
+            }
+            if (this.hasTagOrRole(mon, "support", "speed_control", "spread")) {
+                score += 18;
+            }
+            return score;
+        }
+        if (this.hasAnyMove(mon, "taunt", "encore", "trick", "rapidspin")) {
+            score += 20;
+        }
+        if (this.hasTagOrRole(mon, "speed", "attacker", "pressure")) {
+            score += 16;
+        }
+        score += this.speedEvScore(mon) / 2;
+        return score;
+    }
+
+    private int leadCommitmentPenalty(BotPokemonSpec mon, boolean doubles) {
+        boolean setupHeavy = this.hasAnyMove(mon, "swordsdance", "nastyplot", "dragondance", "calmmind", "quiverdance", "shellsmash", "bulkup", "curse");
+        boolean hasOpeningUtility = this.hasAnyMove(mon,
+            "stealthrock", "spikes", "toxicspikes", "stickyweb",
+            "uturn", "voltswitch", "flipturn", "partingshot",
+            "taunt", "encore", "fakeout", "tailwind", "trickroom",
+            "followme", "ragepowder", "protect");
+        int penalty = 0;
+        if (setupHeavy && !hasOpeningUtility && this.hasTagOrRole(mon, "win_condition", "cleanup", "late_game", "sweeper", "setup")) {
+            penalty += doubles ? 18 : 35;
+        }
+        if (!doubles && this.speedEvScore(mon) <= 8 && !this.hasTagOrRole(mon, "bulky", "pivot", "lead", "hazards")) {
+            penalty += 15;
+        }
+        return penalty;
     }
 
     private int gimmickScore(BotPokemonSpec mon) {
@@ -337,6 +448,13 @@ public class BotTeamStrategyPlanner {
             }
         }
         return false;
+    }
+
+    private boolean hasAnyListedMove(BotPokemonSpec mon, List<String> moves) {
+        if (moves == null || moves.isEmpty()) {
+            return false;
+        }
+        return this.hasAnyMove(mon, moves.toArray(String[]::new));
     }
 
     private boolean isDoubles(ChallengeFormat format) {

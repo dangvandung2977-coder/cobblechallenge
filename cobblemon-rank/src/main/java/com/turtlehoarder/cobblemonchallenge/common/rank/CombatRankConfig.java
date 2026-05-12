@@ -495,7 +495,7 @@ public class CombatRankConfig {
         }
 
         private static BotFallbackConfig from(CobblemonChallengeCommonInterface implementation) {
-            Map<CombatRank, Integer> skills = CombatRankConfig.parseIntegerMap(implementation.getStringConfig("combatRankBotFallbackRankAiSkill"), Map.of(CombatRank.BRONZE, 1, CombatRank.SILVER, 2, CombatRank.GOLD, 3, CombatRank.PLATINUM, 4, CombatRank.DIAMOND, 5, CombatRank.MASTER, 6, CombatRank.LEGEND, 7));
+            Map<CombatRank, Integer> skills = CombatRankConfig.parseIntegerMap(implementation.getStringConfig("combatRankBotFallbackRankAiSkill"), Map.of(CombatRank.BRONZE, 1, CombatRank.SILVER, 2, CombatRank.GOLD, 4, CombatRank.PLATINUM, 5, CombatRank.DIAMOND, 6, CombatRank.MASTER, 7, CombatRank.LEGEND, 8));
             return new BotFallbackConfig(
                 implementation.getBooleanConfig("combatRankBotFallbackEnabled"),
                 implementation.getIntConfig("combatRankBotFallbackWaitMinSeconds"),

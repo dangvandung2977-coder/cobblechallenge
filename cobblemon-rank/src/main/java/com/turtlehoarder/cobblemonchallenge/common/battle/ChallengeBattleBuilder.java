@@ -10,9 +10,15 @@ import com.cobblemon.mod.common.api.net.NetworkPacket;
 import com.cobblemon.mod.common.api.storage.party.NPCPartyStore;
 import com.cobblemon.mod.common.api.storage.party.PartyStore;
 import com.cobblemon.mod.common.api.storage.party.PlayerPartyStore;
+import com.cobblemon.mod.common.battles.BattleRegistry;
+import com.cobblemon.mod.common.battles.BattleSide;
+import com.cobblemon.mod.common.battles.BattleStartResult;
 import com.cobblemon.mod.common.battles.BattleBuilder;
 import com.cobblemon.mod.common.battles.BattleFormat;
+import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
+import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.entity.npc.NPCEntity;
+import com.cobblemon.mod.common.entity.npc.NPCBattleActor;
 import com.cobblemon.mod.common.net.messages.client.storage.party.InitializePartyPacket;
 import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeBuilderException;
 import com.turtlehoarder.cobblemonchallenge.common.battle.ChallengeFormat;
@@ -21,6 +27,7 @@ import com.turtlehoarder.cobblemonchallenge.common.command.ChallengeCommand;
 import com.turtlehoarder.cobblemonchallenge.common.matchmaking.ArenaMatchManager;
 import com.turtlehoarder.cobblemonchallenge.common.matchmaking.RankedBotMatchManager;
 import com.turtlehoarder.cobblemonchallenge.common.rank.CombatRankManager;
+import com.turtlehoarder.cobblemonchallenge.common.rank.bots.BotBattleAI;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -65,11 +72,12 @@ public class ChallengeBattleBuilder {
                 throw new ChallengeBuilderException();
             }
             PartyStore playerBattleParty = this.createSelectedPartyStore(player, playerSelection, format);
-            botEntity.setParty(botParty);
+            NPCPartyStore botBattleParty = this.createBotBattleParty(botEntity, botParty, format);
+            botEntity.setParty(botBattleParty);
             Set<String> rules = Set.of("Obtainable", "+Past", "+Unobtainable");
             BattleFormat bf = new BattleFormat("cobblemon", format.getBattleType(), rules, 9, level);
             AtomicBoolean started = new AtomicBoolean(false);
-            BattleBuilder.INSTANCE.pvn(player, botEntity, null, bf, true, true, playerBattleParty).ifSuccessful(battle -> {
+            this.startBotBattleWithCustomAi(player, botEntity, botBattleParty, bf, playerBattleParty, botRequest).ifSuccessful(battle -> {
                 started.set(true);
                 challengeBattles.add((PokemonBattle)battle);
                 CombatRankManager.INSTANCE.registerBotBattleContext(battle.getBattleId(), player.getUuid(), botRequest.queueType(), botRequest.format().name(), botRequest.botRank(), botRequest.virtualOpponentElo(), botRequest.botName(), botRequest.winMultiplier(), botRequest.lossMultiplier());
@@ -85,6 +93,24 @@ public class ChallengeBattleBuilder {
             exc.printStackTrace();
             throw new ChallengeBuilderException();
         }
+    }
+
+    private NPCPartyStore createBotBattleParty(NPCEntity botEntity, NPCPartyStore originalParty, ChallengeFormat format) throws ChallengeBuilderException {
+        NPCPartyStore battleParty = new NPCPartyStore(botEntity);
+        DynamicRegistryManager.Immutable registryAccess = botEntity.getServer() == null ? null : botEntity.getServer().getRegistryManager();
+        int maxPartySize = Math.max(1, format.getTotalPokemonSlots());
+        int added = 0;
+        for (int slot = 0; slot < originalParty.size() && added < maxPartySize; ++slot) {
+            if (originalParty.get(slot) == null || registryAccess == null) {
+                continue;
+            }
+            battleParty.set(added, originalParty.get(slot).clone(true, (DynamicRegistryManager)registryAccess));
+            ++added;
+        }
+        if (added < Math.max(1, format.getTotalPokemonSelected())) {
+            throw new ChallengeBuilderException();
+        }
+        return battleParty;
     }
 
     private PartyStore createSelectedPartyStore(ServerPlayerEntity player, List<Integer> selectedSlots, ChallengeFormat format) {
@@ -115,5 +141,36 @@ public class ChallengeBattleBuilder {
             }
         }
         return challengeBattleStore;
+    }
+
+    private BattleStartResult startBotBattleWithCustomAi(ServerPlayerEntity player, NPCEntity botEntity, NPCPartyStore botParty, BattleFormat battleFormat, PartyStore playerBattleParty, RankedBotMatchManager.BotChallengeRequest botRequest) {
+        List<BattlePokemon> playerTeam = playerBattleParty.toBattleTeam(true, true, null);
+        List<BattlePokemon> npcTeam = botParty.toBattleTeam(false, false, null);
+        PlayerPartyStore adjustedPlayerParty = null;
+        int adjustLevel = battleFormat.getAdjustLevel();
+        if (adjustLevel > 0) {
+            adjustedPlayerParty = new PlayerPartyStore(player.getUuid());
+            for (int index = 0; index < playerTeam.size(); ++index) {
+                BattlePokemon battlePokemon = playerTeam.get(index);
+                battlePokemon.getEffectedPokemon().setLevel(adjustLevel);
+                battlePokemon.getEffectedPokemon().heal();
+                adjustedPlayerParty.set(index, battlePokemon.getEffectedPokemon());
+            }
+            for (BattlePokemon battlePokemon : npcTeam) {
+                battlePokemon.getEffectedPokemon().setLevel(adjustLevel);
+                battlePokemon.getEffectedPokemon().heal();
+            }
+        }
+        PlayerBattleActor playerActor = new PlayerBattleActor(player.getUuid(), playerTeam);
+        playerActor.setBattleTheme(botEntity.getBattleTheme());
+        int npcSkill = botEntity.getSkill() == null ? 1 : botEntity.getSkill().intValue();
+        NPCBattleActor npcActor = new NPCBattleActor(botEntity, npcTeam, npcSkill, new BotBattleAI(botRequest.team(), botRequest.format(), botRequest.aiSkill()));
+        PlayerPartyStore finalAdjustedPlayerParty = adjustedPlayerParty;
+        return BattleRegistry.startBattle(battleFormat, new BattleSide(playerActor), new BattleSide(npcActor), true).ifSuccessful(battle -> {
+            if (finalAdjustedPlayerParty != null) {
+                battle.getBattlePartyStores().add(finalAdjustedPlayerParty);
+            }
+            return Unit.INSTANCE;
+        });
     }
 }

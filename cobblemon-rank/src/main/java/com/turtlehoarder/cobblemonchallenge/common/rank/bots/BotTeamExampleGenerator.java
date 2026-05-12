@@ -117,7 +117,7 @@ public class BotTeamExampleGenerator {
         private Map<String, Object> moveRules(boolean doubles) {
             LinkedHashMap<String, Object> rules = new LinkedHashMap<>();
             LinkedHashMap<String, Integer> weights = new LinkedHashMap<>();
-            weights.put("protect", doubles ? 70 : 20);
+            weights.put("protect", doubles ? 70 : 5);
             weights.put("swordsdance", 45);
             weights.put("voltswitch", 50);
             weights.put("earthquake", doubles ? 45 : 65);
@@ -149,7 +149,7 @@ public class BotTeamExampleGenerator {
         private Map<String, Object> protectRules(boolean doubles) {
             LinkedHashMap<String, Object> rules = new LinkedHashMap<>();
             rules.put("useProtectInDoubles", doubles);
-            rules.put("protectBelowHpPercent", doubles ? 45 : 25);
+            rules.put("protectBelowHpPercent", doubles ? 45 : 10);
             rules.put("protectKeySetupPartner", doubles);
             rules.put("punishExpectedDoubleTarget", doubles);
             return rules;
@@ -159,21 +159,21 @@ public class BotTeamExampleGenerator {
             List<Map<String, Object>> pokemon;
             if (this.style.contains("hyper") || this.style.contains("offense")) {
                 pokemon = List.of(
-                    mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "protect"), ev(0, 252, 0, 0, 4, 252)),
+                    mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "stoneedge"), ev(0, 252, 0, 0, 4, 252)),
                     mon("lucario", "innerfocus", "jolly", "lifeorb", "setup_sweeper", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
                     mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
-                    mon("rotom", "wash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0), List.of("wash-appliance")),
+                    mon("rotom", "wash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "painsplit"), ev(252, 0, 196, 0, 60, 0), List.of("wash-appliance")),
                     mon("weavile", "pressure", "jolly", "focussash", "revenge_killer", List.of("iciclecrash", "nightslash", "iceshard", "swordsdance"), ev(0, 252, 0, 0, 4, 252)),
-                    mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "protect"), ev(252, 0, 80, 0, 176, 0))
+                    mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "haze"), ev(252, 0, 80, 0, 176, 0))
                 );
             } else {
                 pokemon = List.of(
-                    mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "protect"), ev(0, 252, 0, 0, 4, 252)),
-                    mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "protect"), ev(252, 0, 80, 0, 176, 0)),
+                    mon("garchomp", "roughskin", "jolly", "rockyhelmet", "physical_sweeper", List.of("earthquake", "dragonclaw", "swordsdance", "stealthrock"), ev(0, 252, 0, 0, 4, 252)),
+                    mon("milotic", "marvelscale", "calm", "leftovers", "bulky_water", List.of("scald", "recover", "icebeam", "haze"), ev(252, 0, 80, 0, 176, 0)),
                     mon("togekiss", "serenegrace", "timid", "leftovers", "special_attacker", List.of("airslash", "aurasphere", "nastyplot", "roost"), ev(0, 0, 4, 252, 0, 252)),
                     mon("lucario", "innerfocus", "jolly", "lifeorb", "priority_cleanup", List.of("closecombat", "meteormash", "swordsdance", "extremespeed"), ev(0, 252, 0, 0, 4, 252)),
-                    mon("spiritomb", "pressure", "careful", "sitrusberry", "utility", List.of("shadowball", "darkpulse", "willowisp", "protect"), ev(252, 0, 80, 0, 176, 0)),
-                    mon("rotom", "wash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "protect"), ev(252, 0, 196, 0, 60, 0), List.of("wash-appliance"))
+                    mon("spiritomb", "pressure", "careful", "sitrusberry", "utility", List.of("shadowball", "darkpulse", "willowisp", "suckerpunch"), ev(252, 0, 80, 0, 176, 0)),
+                    mon("rotom", "wash", "levitate", "bold", "sitrusberry", "pivot", List.of("hydropump", "voltswitch", "willowisp", "painsplit"), ev(252, 0, 196, 0, 60, 0), List.of("wash-appliance"))
                 );
             }
             return this.format.contains("_4v4") ? pokemon.subList(0, 4) : pokemon;

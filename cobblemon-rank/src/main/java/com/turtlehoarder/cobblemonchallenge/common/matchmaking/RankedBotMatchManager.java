@@ -42,6 +42,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.world.World;
 
 public class RankedBotMatchManager {
     public static final RankedBotMatchManager INSTANCE = new RankedBotMatchManager();
@@ -250,8 +251,18 @@ public class RankedBotMatchManager {
         if (request == null || request.player() == null) {
             return;
         }
-        if (!this.ensureBotSpawnedNearPlayer(request)) {
-            request.player().sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Could not prepare the opponent.")), false);
+        ServerPlayerEntity player = this.resolvePlayer(request.player());
+        if (player == null) {
+            this.discardBot(request);
+            return;
+        }
+        if (!this.ensureBotReadyForLeadSelection(request, player)) {
+            player.sendMessage((Text)Text.literal((String)(String.valueOf(Formatting.RED) + "Could not prepare the opponent.")), false);
+            CobblemonChallenge.LOGGER.warn("Could not prepare ranked opponent {} for lead selection. world={}, botWorld={}, removed={}",
+                request.botName(),
+                player.getWorld().getRegistryKey().getValue(),
+                request.botEntity() == null || request.botEntity().getWorld() == null ? "null" : request.botEntity().getWorld().getRegistryKey().getValue(),
+                request.botEntity() == null || request.botEntity().isRemoved());
             return;
         }
         BotLeadPokemonSelectionSession session = new BotLeadPokemonSelectionSession(UUID.randomUUID(), System.currentTimeMillis(), request);
@@ -330,9 +341,14 @@ public class RankedBotMatchManager {
             npc.setHealth(npc.getMaxHealth());
         }
         if (!world.getEntitiesByClass(NPCEntity.class, npc.getBoundingBox().expand(0.1), candidate -> candidate.getUuid().equals(npc.getUuid())).isEmpty()) {
+            request.markBotSpawned(world);
             return true;
         }
-        return world.spawnEntity(npc);
+        boolean spawned = world.spawnEntity(npc);
+        if (spawned) {
+            request.markBotSpawned(world);
+        }
+        return spawned;
     }
 
     public void onBattleStarted(UUID battleId, BotChallengeRequest request) {
@@ -353,9 +369,28 @@ public class RankedBotMatchManager {
     }
 
     public void discardBot(BotChallengeRequest request) {
-        if (request != null && request.botEntity() != null) {
+        if (request == null) {
+            return;
+        }
+        request.clearBotSpawned();
+        if (request.botEntity() != null) {
             request.botEntity().discard();
         }
+    }
+
+    private boolean ensureBotReadyForLeadSelection(BotChallengeRequest request, ServerPlayerEntity player) {
+        if (request == null || player == null) {
+            return false;
+        }
+        NPCEntity npc = request.botEntity();
+        ServerWorld world = (ServerWorld)player.getWorld();
+        if (npc != null && request.botParty() != null && request.isBotSpawnedIn(world) && npc.getWorld() == world && !npc.isRemoved()) {
+            if (!npc.isAlive()) {
+                npc.setHealth(npc.getMaxHealth());
+            }
+            return true;
+        }
+        return this.ensureBotSpawnedNearPlayer(request);
     }
 
     private boolean ensureBotSpawnedNearPlayer(BotChallengeRequest request) {
@@ -372,9 +407,14 @@ public class RankedBotMatchManager {
         Vec3d base = player.getPos().add(look.x, 0.0, look.z);
         npc.refreshPositionAndAngles(base.x, base.y, base.z, player.getYaw() + 180.0f, 0.0f);
         if (!world.getEntitiesByClass(NPCEntity.class, npc.getBoundingBox().expand(0.1), candidate -> candidate.getUuid().equals(npc.getUuid())).isEmpty()) {
+            request.markBotSpawned(world);
             return true;
         }
-        return world.spawnEntity(npc);
+        boolean spawned = world.spawnEntity(npc);
+        if (spawned) {
+            request.markBotSpawned(world);
+        }
+        return spawned;
     }
 
     private boolean prepareBotEntity(BotChallengeRequest request, ServerWorld world) {
@@ -385,6 +425,7 @@ public class RankedBotMatchManager {
             if (request.botEntity() != null) {
                 request.botEntity().discard();
             }
+            request.clearBotSpawned();
             NPCEntity npc = new NPCEntity(world);
             var npcClass = NPCClasses.INSTANCE.getByName("standard");
             npc.setNpc(npcClass == null ? NPCClasses.INSTANCE.dummy() : npcClass);
@@ -392,7 +433,7 @@ public class RankedBotMatchManager {
             npc.setCustomNameVisible(true);
             npc.setMovable(Boolean.FALSE);
             npc.setInvulnerable(Boolean.TRUE);
-            npc.setSkill(Integer.valueOf(request.aiSkill()));
+            npc.setSkill(Integer.valueOf(this.resolveBattleSkill(request)));
             NPCPartyStore party = new NPCPartyStore(npc);
             int index = 0;
             for (BotPokemonSpec pokemonSpec : BotTeamStrategyPlanner.INSTANCE.orderForBattle(request.team(), request.format())) {
@@ -418,6 +459,27 @@ public class RankedBotMatchManager {
             this.warnInvalidTeam(request, exception);
             return false;
         }
+    }
+
+    private int resolveBattleSkill(BotChallengeRequest request) {
+        if (request == null) {
+            return 1;
+        }
+        int configured = Math.max(1, request.aiSkill());
+        CombatRank rank = request.botRank() == null ? CombatRank.BRONZE : request.botRank();
+        int floor = switch (rank) {
+            case BRONZE -> 1;
+            case SILVER -> 2;
+            case GOLD -> 4;
+            case PLATINUM -> 5;
+            case DIAMOND -> 6;
+            case MASTER -> 7;
+            case LEGEND -> 8;
+        };
+        if (request.team() != null && request.team().getEstimatedStrength() >= 90) {
+            floor += 1;
+        }
+        return Math.min(10, Math.max(configured, floor));
     }
 
     private ServerPlayerEntity resolvePlayer(ServerPlayerEntity fallback) {
@@ -569,6 +631,7 @@ public class RankedBotMatchManager {
         private final ChallengeCommand.ChallengeRequest menuRequest;
         private NPCEntity botEntity;
         private NPCPartyStore botParty;
+        private RegistryKey<World> spawnedWorldKey;
 
         private BotChallengeRequest(String id, ServerPlayerEntity player, int level, boolean preview, ChallengeFormat format, BattleQueueType queueType, CombatRank botRank, int virtualOpponentElo, String botName, BotTeam team, int aiSkill, double winMultiplier, double lossMultiplier, long createdAtMillis) {
             this.id = id;
@@ -659,6 +722,19 @@ public class RankedBotMatchManager {
         private void setBotEntity(NPCEntity botEntity, NPCPartyStore botParty) {
             this.botEntity = botEntity;
             this.botParty = botParty;
+            this.spawnedWorldKey = null;
+        }
+
+        private void markBotSpawned(ServerWorld world) {
+            this.spawnedWorldKey = world == null ? null : world.getRegistryKey();
+        }
+
+        private void clearBotSpawned() {
+            this.spawnedWorldKey = null;
+        }
+
+        private boolean isBotSpawnedIn(ServerWorld world) {
+            return world != null && this.spawnedWorldKey != null && this.spawnedWorldKey.equals(world.getRegistryKey());
         }
     }
 }

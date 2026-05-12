@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.OpenOption;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.FileAttribute;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,8 +25,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public final class CombatRankFileConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final String LEGACY_FILE_NAME = "cobblemonchallenge-combatrank.json";
-    private static final Path FILE_PATH = Path.of("cobblemonchallenge", "combatrank.json");
+    private static final Path FILE_PATH = Path.of(CobblemonChallenge.MODID, "combatrank.json");
     private static final List<String> RANK_ORDER = List.of("BRONZE", "SILVER", "GOLD", "PLATINUM", "DIAMOND", "MASTER", "LEGEND");
 
     private CombatRankFileConfig() {
@@ -85,11 +85,6 @@ public final class CombatRankFileConfig {
         try {
             Path configDir = FabricLoader.getInstance().getConfigDir();
             Path configPath = configDir.resolve(FILE_PATH);
-            Path legacyPath = configDir.resolve(LEGACY_FILE_NAME);
-            if (Files.notExists(configPath, new LinkOption[0]) && Files.exists(legacyPath, new LinkOption[0])) {
-                Files.createDirectories(configPath.getParent(), new FileAttribute[0]);
-                Files.move(legacyPath, configPath, new CopyOption[0]);
-            }
             if (Files.notExists(configPath, new LinkOption[0])) {
                 ConfigData defaults = CombatRankFileConfig.defaults();
                 CombatRankFileConfig.save(configPath, defaults);
@@ -214,11 +209,11 @@ public final class CombatRankFileConfig {
         botFallback.rankAiSkill = new LinkedHashMap<String, Integer>();
         botFallback.rankAiSkill.put("BRONZE", 1);
         botFallback.rankAiSkill.put("SILVER", 2);
-        botFallback.rankAiSkill.put("GOLD", 3);
-        botFallback.rankAiSkill.put("PLATINUM", 4);
-        botFallback.rankAiSkill.put("DIAMOND", 5);
-        botFallback.rankAiSkill.put("MASTER", 6);
-        botFallback.rankAiSkill.put("LEGEND", 7);
+        botFallback.rankAiSkill.put("GOLD", 4);
+        botFallback.rankAiSkill.put("PLATINUM", 5);
+        botFallback.rankAiSkill.put("DIAMOND", 6);
+        botFallback.rankAiSkill.put("MASTER", 7);
+        botFallback.rankAiSkill.put("LEGEND", 8);
         botFallback.teams = new LinkedHashMap<String, Map<String, List<BotTeamPreset>>>();
         botFallback.teams.put("BRONZE", CombatRankFileConfig.defaultTeams("Bronze Circuit", List.of("weedle level=50", "caterpie level=50", "wurmple level=50", "kakuna level=50", "metapod level=50", "silcoon level=50")));
         botFallback.teams.put("SILVER", CombatRankFileConfig.defaultTeams("Silver Circuit", List.of("beedrill level=50", "butterfree level=50", "dustox level=50", "kakuna level=50", "metapod level=50", "silcoon level=50")));
